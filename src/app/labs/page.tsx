@@ -23,6 +23,92 @@ interface LabItem {
   repo?: string;
 }
 
+interface LabFeaturedProject {
+  id: string;
+  name: string;
+  badge: string;
+  statusTag: string;
+  subtitle: string;
+  desc: string;
+  command: string;
+  commandBadge: string;
+  telemetry: { label: string; text: string; highlight?: boolean }[];
+  metrics: { value: string; label: string }[];
+  stack: string[];
+  caseStudyUrl: string;
+  dossierUrl?: string;
+  dossierLabel?: string;
+  githubUrl: string;
+}
+
+const LAB_FEATURED_PROJECTS: LabFeaturedProject[] = [
+  {
+    id: "aeon",
+    name: "ÆON Cognitive OS",
+    badge: "Flagship Monorepo",
+    statusTag: "Active Long-Term Build",
+    subtitle: "Autonomous AI Operating System & Sovereign Cognitive Runtime",
+    desc: "A 28-package personal AI operating system built from first principles to think alongside one person persistently over years without context drift or vacuous task completions. Features an acyclic uv monorepo, zero-leak SQLite WAL episodic memory, and local quantized SLM inference.",
+    command: "aeon.kernel --status",
+    commandBadge: "28 PACKAGES",
+    telemetry: [
+      { label: "[MONOREPO]", text: "28 packages acyclic (0 cycles)", highlight: true },
+      { label: "[INFERENCE]", text: "llama.cpp Q4_K_M · 5.4s turn latency" },
+      { label: "[MEMORY]", text: "CMMU SQLite WAL · 0 token leaks" },
+      { label: "[INVARIANT]", text: "181/181 passed · truth gate enforced", highlight: true },
+    ],
+    metrics: [
+      { value: "28 Packages", label: "Acyclic Monorepo Scale" },
+      { value: "5.4s Latency", label: "llama.cpp 6x Speedup" },
+      { value: "181 / 181", label: "Invariants Verified" },
+      { value: "Zero Token Leaks", label: "SQLite WAL Memory" },
+    ],
+    stack: [
+      "Python 3.12",
+      "llama.cpp",
+      "uv Monorepo",
+      "SQLite (WAL)",
+      "FastAPI",
+      "Docker",
+    ],
+    caseStudyUrl: "/projects/aeon",
+    dossierUrl: "/lab/aeon",
+    dossierLabel: "Lab Dossier",
+    githubUrl: "https://github.com/Ashish-Dhankecha",
+  },
+  {
+    id: "sih",
+    name: "SIH26117 Sovereign Workbench",
+    badge: "Air-Gapped Prototype",
+    statusTag: "Smart India Hackathon · 1-Day Sprint",
+    subtitle: "Confidential On-Premise Industrial AI Compliance & Real-Time SOP Validator",
+    desc: "A fully air-gapped, on-premise agentic AI workbench engineered during a rapid 1-day hackathon sprint for confidential industrial environments. Combines local quantized Qwen SLM inference, an EvidenceGate RAG boundary that prevents hallucinations, and Linux unshare sandbox execution with zero network egress.",
+    command: "sih.sandbox --audit",
+    commandBadge: "AIR-GAPPED",
+    telemetry: [
+      { label: "[NETWORK]", text: "0 bytes cloud egress (100% offline)", highlight: true },
+      { label: "[LOCAL_SLM]", text: "Qwen 2.5 local inference · OK" },
+      { label: "[SANDBOX]", text: "Linux unshare container · ACTIVE" },
+      { label: "[COMPLIANCE]", text: "100% SOP verification · zero leaks", highlight: true },
+    ],
+    metrics: [
+      { value: "100% Offline", label: "Zero Cloud Egress" },
+      { value: "1-Day Sprint", label: "137k Lines · 573 Modules" },
+      { value: "EvidenceGate", label: "Anti-Hallucination RAG" },
+      { value: "Linux unshare", label: "Sandbox Isolation" },
+    ],
+    stack: [
+      "Docker Sandboxes",
+      "Qwen 2.5",
+      "Python 3.11",
+      "Linux unshare",
+      "PostgreSQL",
+    ],
+    caseStudyUrl: "/projects/sih",
+    githubUrl: "https://github.com/Ashish-Dhankecha",
+  },
+];
+
 const LABS_PRODUCTS: LabItem[] = [
   {
     id: "aeon-kernel",
@@ -209,7 +295,10 @@ export default function LabsPage() {
 
           {/* Center Navigation Links (Anchor Jumps) */}
           <nav className="hidden md:flex items-center gap-6 font-mono text-xs text-neutral-400">
-            <a href="#experiments" className="text-white hover:text-emerald-400 transition-colors">
+            <a href="#projects" className="text-white hover:text-emerald-400 transition-colors">
+              Projects (2)
+            </a>
+            <a href="#experiments" className="hover:text-emerald-400 transition-colors">
               Experiments ({counts.all})
             </a>
             <a href="#products" className="hover:text-white transition-colors">
@@ -318,6 +407,176 @@ export default function LabsPage() {
                   Catalogued across local systems
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section: Projects (Sovereign Systems & Core Builds) */}
+        <section id="projects" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-800">
+          <div className="mx-auto max-w-7xl">
+            {/* Header */}
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-12">
+              <div>
+                <div className="flex items-center gap-2 mb-2 font-mono text-xs uppercase tracking-wider text-emerald-400">
+                  <span className="h-2 w-2 rounded-full bg-[#059669] animate-pulse" />
+                  <span>Sovereign Architectures // Core Builds</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-white">
+                  Projects
+                </h2>
+                <p className="mt-2 text-sm sm:text-base text-neutral-400 max-w-2xl leading-relaxed">
+                  Full-scale cognitive systems and air-gapped runtimes engineered from first principles. Each system is documented with architectural blueprints, invariant verification suites, and empirical failure post-mortems.
+                </p>
+              </div>
+
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-400 hover:text-emerald-400 transition-colors group"
+              >
+                <span>Full Systems Dossier</span>
+                <span className="text-[10px] group-hover:translate-x-0.5 transition-transform">→</span>
+              </Link>
+            </div>
+
+            {/* 2-Column Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {LAB_FEATURED_PROJECTS.map((project) => (
+                <article
+                  key={project.id}
+                  className="group relative flex flex-col justify-between rounded-3xl border border-neutral-800 bg-neutral-950/70 p-6 sm:p-8 lg:p-9 shadow-2xl hover:border-neutral-700 transition-all duration-300"
+                >
+                  {/* Subtle top-right ambient glow */}
+                  <div
+                    className="pointer-events-none absolute -top-16 -right-16 w-64 h-64 bg-[radial-gradient(circle,rgba(5,150,105,0.06)_0%,transparent_70%)] blur-2xl group-hover:opacity-100 opacity-60 transition-opacity"
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative z-10 space-y-6">
+                    {/* Top status bar */}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#059669] uppercase tracking-wider">
+                          {project.badge}
+                        </span>
+                        <span className="font-mono text-xs text-neutral-400">
+                          {project.statusTag}
+                        </span>
+                      </div>
+                      <span className="font-mono text-xs text-neutral-500">
+                        {"// 0"}{project.id === "aeon" ? "1" : "2"}
+                      </span>
+                    </div>
+
+                    {/* Title & Subtitle */}
+                    <div>
+                      <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white group-hover:text-emerald-300 transition-colors">
+                        {project.name}
+                      </h3>
+                      <p className="mt-1 font-mono text-xs text-[#059669] font-medium">
+                        {project.subtitle}
+                      </p>
+                      <p className="mt-3 text-sm text-neutral-300 leading-relaxed font-sans">
+                        {project.desc}
+                      </p>
+                    </div>
+
+                    {/* System Telemetry Terminal Box */}
+                    <div className="rounded-2xl border border-neutral-800/90 bg-[#070b09] p-4 sm:p-4.5 font-mono text-xs shadow-inner">
+                      <div className="flex items-center justify-between border-b border-neutral-800/80 pb-2 mb-2.5">
+                        <div className="flex items-center gap-1.5">
+                          <span className="h-2 w-2 rounded-full bg-[#059669]" />
+                          <span className="font-bold text-white text-[11px]">
+                            {project.command}
+                          </span>
+                        </div>
+                        <span className="text-[10px] text-[#059669] font-bold tracking-wider">
+                          {project.commandBadge}
+                        </span>
+                      </div>
+                      <div className="space-y-1.5 text-neutral-300">
+                        {project.telemetry.map((line, idx) => (
+                          <div key={idx} className="flex items-center gap-2">
+                            <span className="text-neutral-500 text-[10px] w-24 shrink-0 font-mono">
+                              {line.label}
+                            </span>
+                            <span
+                              className={`font-mono text-[11px] truncate ${
+                                line.highlight
+                                  ? "text-[#059669] font-semibold"
+                                  : "text-neutral-200"
+                              }`}
+                            >
+                              {line.text}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* 4 Key Metrics Grid */}
+                    <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-neutral-800/80 font-mono">
+                      {project.metrics.map((metric, idx) => (
+                        <div
+                          key={idx}
+                          className="p-3 rounded-xl border border-neutral-800/80 bg-neutral-900/60 flex flex-col justify-center"
+                        >
+                          <div className="text-white font-semibold text-xs sm:text-[13px]">
+                            {metric.value}
+                          </div>
+                          <div className="text-[10px] text-neutral-400 mt-0.5 leading-snug">
+                            {metric.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Stack tags */}
+                    <div className="flex flex-wrap gap-1.5 font-mono text-xs">
+                      {project.stack.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2 py-0.5 rounded-md text-[10px] bg-neutral-900 border border-neutral-800 text-neutral-300"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Actions Bar */}
+                  <div className="mt-8 pt-4 border-t border-neutral-800 flex flex-wrap items-center justify-between gap-3 relative z-10 font-mono text-xs">
+                    <div className="flex items-center gap-3">
+                      <Link
+                        href={project.caseStudyUrl}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#059669] hover:bg-[#047857] text-white px-4 py-2 font-semibold transition-all shadow-xs"
+                      >
+                        <span>Explore Case Study</span>
+                        <span className="text-[10px]">→</span>
+                      </Link>
+
+                      {project.dossierUrl && (
+                        <Link
+                          href={project.dossierUrl}
+                          className="hidden sm:inline-flex items-center gap-1 rounded-full border border-neutral-800 bg-neutral-900/80 hover:border-neutral-700 hover:text-white px-3.5 py-2 text-neutral-300 transition-colors"
+                        >
+                          <span>{project.dossierLabel}</span>
+                          <span className="text-[10px]">↗</span>
+                        </Link>
+                      )}
+                    </div>
+
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-neutral-400 hover:text-white transition-colors"
+                    >
+                      <span>GitHub</span>
+                      <span className="text-[10px]">↗</span>
+                    </a>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -757,6 +1016,11 @@ export default function LabsPage() {
               Directory
             </h4>
             <ul className="space-y-2.5 text-xs font-mono">
+              <li>
+                <a href="#projects" className="hover:text-emerald-400 transition-colors">
+                  Featured Projects (2)
+                </a>
+              </li>
               <li>
                 <a href="#experiments" className="hover:text-emerald-400 transition-colors">
                   All {counts.all} Experiments
