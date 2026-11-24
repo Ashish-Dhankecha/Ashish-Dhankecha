@@ -1,6 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Container } from "@/components/layout/container";
 import { ProjectDossierView } from "@/components/lab/project-dossier-view";
 import { ContentReader } from "@/components/lab/content-reader";
@@ -11,6 +11,7 @@ import {
   getAllLabPieces,
   getLabPieceBySlug,
 } from "@/lib/lab";
+import { getExperimentById } from "@/data/lab-experiments";
 
 interface Props {
   params: Promise<{ project: string }>;
@@ -35,8 +36,16 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project: segment } = await params;
-  const project = getProjectBySlug(segment);
 
+  const exp = getExperimentById(segment);
+  if (exp) {
+    return {
+      title: `${exp.name} (${exp.metric}) | Ashish Labs`,
+      description: exp.hypothesis,
+    };
+  }
+
+  const project = getProjectBySlug(segment);
   if (project) {
     return {
       title: `${project.name} — Project Dossier | Ashish Dhankecha Lab`,
@@ -65,9 +74,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectOrPiecePage({ params }: Props) {
   const { project: segment } = await params;
-  const project = getProjectBySlug(segment);
 
-  // If it's a project dossier route
+  // Check if it's an experiment ID in the lab section
+  const exp = getExperimentById(segment);
+  if (exp) {
+    redirect(`/labs/${segment}`);
+  }
+
+  const project = getProjectBySlug(segment);
   if (project) {
     const pieces = getLabPiecesByProject(project.id);
     return (

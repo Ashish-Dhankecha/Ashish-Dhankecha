@@ -1,14 +1,10 @@
 import { ProjectCaseStudy } from "@/types/project-case-study";
 import { ashiCaseStudy } from "./ashi";
-import { leoCaseStudy } from "./leo";
-import { vaniCaseStudy } from "./vani";
 import { sihCaseStudy } from "./sih";
 
 export const allProjects: ProjectCaseStudy[] = [
   ashiCaseStudy,
   sihCaseStudy,
-  vaniCaseStudy,
-  leoCaseStudy,
 ];
 
 export function getProjectBySlug(slug: string): ProjectCaseStudy | undefined {
@@ -45,4 +41,4 @@ export function getAdjacentProjects(currentSlug: string): {
   return { previous, next };
 }
 
-export { ashiCaseStudy, leoCaseStudy, vaniCaseStudy, sihCaseStudy };
+export { ashiCaseStudy, sihCaseStudy };

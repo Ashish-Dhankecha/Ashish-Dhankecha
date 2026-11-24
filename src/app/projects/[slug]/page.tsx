@@ -5,6 +5,8 @@ import {
   getAllProjectSlugs,
   getAdjacentProjects,
 } from "@/data/projects";
+import { siteConfig } from "@/config/site";
+import { ProjectJsonLd } from "@/components/seo/json-ld";
 import { ProjectPageView } from "@/components/projects/project-page-view";
 
 interface ProjectPageProps {
@@ -30,11 +32,18 @@ export async function generateMetadata({
 
   const title = `${project.title} — ${project.subtitle} | Technical Case Study`;
   const description = project.summary;
-  const canonicalUrl = `https://ashishlabs.com/projects/${project.slug}`;
+  const canonicalUrl = `${siteConfig.url}/projects/${project.slug}`;
 
   return {
     title,
     description,
+    keywords: [
+      "Ashish Dhankecha",
+      project.title,
+      project.subtitle,
+      ...(project.snapshot?.stack || []),
+      "AI Systems Case Study",
+    ],
     alternates: {
       canonical: canonicalUrl,
     },
@@ -43,12 +52,13 @@ export async function generateMetadata({
       description,
       url: canonicalUrl,
       type: "article",
-      siteName: "Ashish Labs",
+      siteName: siteConfig.name,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      creator: "@Ashishdhankecha",
     },
   };
 }
@@ -64,10 +74,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { previous, next } = getAdjacentProjects(project.slug);
 
   return (
-    <ProjectPageView
-      project={project}
-      previousProject={previous}
-      nextProject={next}
-    />
+    <>
+      <ProjectJsonLd project={project} />
+      <ProjectPageView
+        project={project}
+        previousProject={previous}
+        nextProject={next}
+      />
+    </>
   );
 }

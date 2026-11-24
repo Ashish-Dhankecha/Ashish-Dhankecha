@@ -2,9 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'GeistPixelSquare';
+  src: url('/fonts/GeistPixel_Square.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: 'GeistPixelGrid';
+  src: url('/fonts/GeistPixel_Grid.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 500;
+}
+
+.font-pixel-square {
+  font-family: 'GeistPixelSquare', monospace, system-ui;
+}
+
+.font-pixel-grid {
+  font-family: 'GeistPixelGrid', monospace, system-ui;
+}
+
 :root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-secondary: #fbfbfa;
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --panel: #ffffff;
+  --panel-hover: #f8fafc;
+  --panel-active: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  
+  /* Deep Emerald Green Signature (#059669) */
+  --accent-primary: #059669;
+  --accent-hover: #047857;
+  --accent-light: #ecfdf5;
+  --accent-border: #a7f3d0;
+  --accent-cyber: #059669;
+  --accent-brass: #0f172a;
+  --accent-brass-hover: #334155;
+  --accent-brass-dark: #000000;
+  --accent-gold: #059669;
+  --accent-violet: #059669;
+  --accent-cyan: #059669;
+  --accent-enamel: rgba(5, 150, 105, 0.12);
+  --accent-enamel-bright: #059669;
+  --accent-glow: rgba(5, 150, 105, 0.12);
+  --accent-glow-strong: rgba(5, 150, 105, 0.25);
+
+  --selection-bg: #059669;
+  --selection-text: #ffffff;
+  --scrollbar-thumb: rgba(15, 23, 42, 0.2);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.35);
+  --particle-opacity: 0.15;
+}
+
+:root[data-theme="dark"],
+html[data-theme="dark"],
+html.dark {
   color-scheme: dark;
   --bg: #050505;
+  --bg-secondary: #0a0a0a;
   --ink: #ffffff;
   --ink-secondary: rgba(255, 255, 255, 0.75);
   --muted: rgba(255, 255, 255, 0.55);
@@ -16,56 +80,27 @@
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.2);
   
-  /* Cyber / Minimalist Accents */
+  --accent-primary: #10b981;
+  --accent-hover: #059669;
+  --accent-light: rgba(16, 185, 129, 0.15);
+  --accent-border: rgba(16, 185, 129, 0.3);
+  --accent-cyber: #10b981;
   --accent-brass: #ffffff;
   --accent-brass-hover: #e5e5e5;
   --accent-brass-dark: #737373;
-  --accent-gold: #ffffff;
-  --accent-cyber: #10b981;
-  --accent-violet: #8b5cf6;
-  --accent-cyan: #06b6d4;
+  --accent-gold: #10b981;
+  --accent-violet: #10b981;
+  --accent-cyan: #10b981;
   --accent-enamel: rgba(16, 185, 129, 0.15);
   --accent-enamel-bright: #10b981;
-  --accent-glow: rgba(255, 255, 255, 0.1);
-  --accent-glow-strong: rgba(255, 255, 255, 0.25);
+  --accent-glow: rgba(16, 185, 129, 0.15);
+  --accent-glow-strong: rgba(16, 185, 129, 0.3);
 
-  --selection-bg: #ffffff;
+  --selection-bg: #10b981;
   --selection-text: #000000;
   --scrollbar-thumb: rgba(255, 255, 255, 0.15);
   --scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
   --particle-opacity: 0.25;
-}
-
-:root[data-theme="light"],
-html[data-theme="light"],
-html.light {
-  color-scheme: light;
-  --bg: #f8fafc;
-  --ink: #0f172a;
-  --muted: #64748b;
-  --line: rgba(15, 23, 42, 0.08);
-  --line-strong: rgba(15, 23, 42, 0.18);
-  --panel: rgba(255, 255, 255, 0.8);
-  --panel-hover: rgba(255, 255, 255, 0.95);
-  --panel-active: #ffffff;
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.2);
-  
-  --accent-brass: #0f172a;
-  --accent-brass-hover: #334155;
-  --accent-brass-dark: #000000;
-  --accent-gold: #0f172a;
-  --accent-cyber: #059669;
-  --accent-violet: #7c3aed;
-  --accent-cyan: #0891b2;
-  --accent-glow: rgba(15, 23, 42, 0.08);
-  --accent-glow-strong: rgba(15, 23, 42, 0.18);
-
-  --selection-bg: #0f172a;
-  --selection-text: #ffffff;
-  --scrollbar-thumb: rgba(15, 23, 42, 0.2);
-  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.35);
-  --particle-opacity: 0.15;
 }
 
 @layer base {
@@ -75,9 +110,7 @@ html.light {
   }
 
   html {
-    background-color: #050505;
     background-color: var(--bg);
-    color: #ffffff;
     color: var(--ink);
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
@@ -93,9 +126,7 @@ html.light {
     font-family: var(--font-body), Inter, system-ui, sans-serif;
     line-height: 1.65;
     min-height: 100vh;
-    background-color: #050505;
     background-color: var(--bg);
-    color: #ffffff;
     color: var(--ink);
     overflow-x: hidden;
     max-width: 100vw;
@@ -190,32 +221,55 @@ html.light {
   letter-spacing: 0.1em;
 }
 
-/* Glassmorphism & Cyber Utilities (mal1k.xyz aesthetic) */
+/* Glassmorphism & Modern Light Card Utilities */
 .glass {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(248, 250, 252, 0.85);
+  border: 1px solid rgba(226, 232, 240, 0.9);
 }
 
 .glass-card {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow: 0 0 35px rgba(255, 255, 255, 0.06);
+  background: #ffffff;
+  border-color: rgba(5, 150, 105, 0.5);
+  box-shadow: 0 4px 20px -2px rgba(5, 150, 105, 0.1);
 }
 
 .glass-dock {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+}
+
+html.dark .glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html.dark .glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .glass-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 35px rgba(255, 255, 255, 0.06);
+}
+
+html.dark .glass-dock {
   background: rgba(5, 5, 5, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.8);

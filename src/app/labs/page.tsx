@@ -1,0 +1,887 @@
+"use client";
+
+import React, { useState, useMemo } from "react";
+import Link from "next/link";
+import { LAB_EXPERIMENTS } from "@/data/lab-experiments";
+
+type ExperimentCategory =
+  | "all"
+  | "benchmarks"
+  | "chaos"
+  | "cognitive"
+  | "sandboxing"
+  | "edge";
+
+interface LabItem {
+  id: string;
+  name: string;
+  desc: string;
+  metric: string;
+  url: string;
+  badge?: string;
+  tag?: string;
+  repo?: string;
+}
+
+const LABS_PRODUCTS: LabItem[] = [
+  {
+    id: "aeon-kernel",
+    name: "aeon-kernel",
+    desc: "Autonomous AI operating system & sovereign cognitive execution unit with 28 acyclic packages.",
+    metric: "28 Packages · 5.4s Latency",
+    url: "/projects/ashi",
+    badge: "Flagship",
+    repo: "Ashish-Dhankecha/aeon",
+  },
+  {
+    id: "sih-workbench",
+    name: "sih-workbench",
+    desc: "Air-gapped on-premise industrial AI compliance workbench & real-time SOP validator.",
+    metric: "100% Offline · 0 Cloud Egress",
+    url: "/projects/sih",
+    badge: "Air-Gapped",
+    repo: "Ashish-Dhankecha/sih26117",
+  },
+  {
+    id: "ast-architecture-guardian",
+    name: "ast-architecture-guardian",
+    desc: "Python AST static analysis engine mechanically blocking circular dependencies and layer violations.",
+    metric: "100% Invariant Verified",
+    url: "/blog/architecture-guardian-ast-analysis",
+    badge: "Static CI",
+    repo: "Ashish-Dhankecha/ast-guardian",
+  },
+  {
+    id: "local-slm-runtime",
+    name: "local-slm-runtime",
+    desc: "Quantized llama.cpp GGUF inference pipeline with thread affinity tuning cutting latency from 32.8s to 5.4s.",
+    metric: "6x Latency Reduction",
+    url: "/blog/sub-2b-model-benchmark-ashi",
+    badge: "llama.cpp",
+    repo: "Ashish-Dhankecha/slm-runtime",
+  },
+  {
+    id: "cmmu-episodic-memory",
+    name: "cmmu-episodic-memory",
+    desc: "Cognitive Memory Management Unit with SQLite Write-Ahead Logging and zero-leak state machines.",
+    metric: "Zero Token Leaks",
+    url: "/projects/ashi",
+    badge: "Memory Unit",
+    repo: "Ashish-Dhankecha/cmmu",
+  },
+  {
+    id: "action-integrity-gate",
+    name: "action-integrity-gate",
+    desc: "Truth-boundary validator requiring empirical proof of work and eliminating empty vacuous completions.",
+    metric: "Zero Vacuous Passes",
+    url: "/blog/vacuous-success-bug-ashi",
+    badge: "Truth Guard",
+    repo: "Ashish-Dhankecha/action-integrity",
+  },
+];
+
+const PAST_EXPERIMENTS: LabItem[] = [
+  {
+    id: "ollama-soak-runner",
+    name: "ollama-soak-runner",
+    desc: "High-concurrency soak tester retired after 71 of 82 runs failed due to provider connection resets and 429 signals.",
+    metric: "Retired · Replaced by llama.cpp",
+    url: "/blog/ollama-removal-gemini-migration-ashi",
+    badge: "Post-Mortem",
+  },
+  {
+    id: "vacuous-success-bug",
+    name: "vacuous-success-bug",
+    desc: "Truth-value bug where empty plans were silently filed as completed achievements in 370ms.",
+    metric: "Patched · Evidence Required",
+    url: "/labs/vacuous-success-bug-elimination",
+    badge: "Post-Mortem",
+  },
+  {
+    id: "destructive-database-teardown",
+    name: "destructive-database-teardown",
+    desc: "Live database truncation incident during pytest teardown fixture execution.",
+    metric: "Interlocked · Safety Fixture",
+    url: "/labs/destructive-db-teardown-interlock",
+    badge: "Post-Mortem",
+  },
+  {
+    id: "llama-cpp-cancellation-segfault",
+    name: "llama-cpp-cancellation-segfault",
+    desc: "Segmentation fault in llama.cpp caused by abandoned token generation during mid-stream user cancellation.",
+    metric: "Resolved · Thread Handles",
+    url: "/blog/segfault-llama-cpp-cancellation-ashi",
+    badge: "Bug Audit",
+  },
+  {
+    id: "rate-limit-health-misinterpretation",
+    name: "rate-limit-health-misinterpretation",
+    desc: "Provider 429 rate-limit responses were misinterpreted as healthy endpoints in health checks.",
+    metric: "Resolved · Status Discriminated",
+    url: "/blog/rate-limit-health-signal-bug-ashi",
+    badge: "Bug Audit",
+  },
+  {
+    id: "benchmark-scorer-bugs",
+    name: "benchmark-scorer-bugs",
+    desc: "Discovery of three methodology flaws in accuracy scoring that skewed local SLM evaluations.",
+    metric: "Corrected · Ground-Truth",
+    url: "/blog/benchmark-scorer-bugs-ashi",
+    badge: "Audit",
+  },
+];
+
+export default function LabsPage() {
+  const [selectedCategory, setSelectedCategory] = useState<ExperimentCategory>("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText("ashishdhankecha256@gmail.com");
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
+
+  const filteredExperiments = useMemo(() => {
+    return LAB_EXPERIMENTS.filter((exp) => {
+      const matchesCategory =
+        selectedCategory === "all" || exp.category === selectedCategory;
+      if (!matchesCategory) return false;
+
+      if (!searchQuery.trim()) return true;
+      const cleanQ = searchQuery.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const fullText = [
+        exp.name,
+        exp.metric,
+        exp.target,
+        exp.dataset,
+        exp.hypothesis,
+        exp.findings.join(" "),
+        exp.categoryLabel,
+        exp.status,
+      ]
+        .join(" ")
+        .toLowerCase();
+      const cleanFullText = fullText.replace(/[^a-z0-9]/g, "");
+      const terms = searchQuery.toLowerCase().trim().split(/\s+/);
+
+      return (
+        fullText.includes(searchQuery.toLowerCase()) ||
+        cleanFullText.includes(cleanQ) ||
+        terms.every(
+          (t) =>
+            fullText.includes(t) ||
+            cleanFullText.includes(t.replace(/[^a-z0-9]/g, ""))
+        )
+      );
+    });
+  }, [selectedCategory, searchQuery]);
+
+  const counts = useMemo(() => {
+    return {
+      all: LAB_EXPERIMENTS.length,
+      benchmarks: LAB_EXPERIMENTS.filter((e) => e.category === "benchmarks").length,
+      chaos: LAB_EXPERIMENTS.filter((e) => e.category === "chaos").length,
+      cognitive: LAB_EXPERIMENTS.filter((e) => e.category === "cognitive").length,
+      sandboxing: LAB_EXPERIMENTS.filter((e) => e.category === "sandboxing").length,
+      edge: LAB_EXPERIMENTS.filter((e) => e.category === "edge").length,
+    };
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-black text-white selection:bg-white selection:text-black font-sans antialiased">
+      {/* Vercel Labs Dedicated Minimalist Top Navigation */}
+      <header className="sticky top-0 z-50 w-full border-b border-neutral-800 bg-black/85 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          {/* Left: Brand Mark */}
+          <div className="flex items-center gap-3">
+            <Link
+              href="/labs"
+              className="flex items-center gap-2 group font-mono text-sm font-bold tracking-tight text-white hover:text-neutral-300 transition-colors"
+            >
+              <span className="text-base text-[#059669]">▲</span>
+              <span>Ashish Labs</span>
+            </Link>
+            <span className="rounded-full border border-neutral-700 bg-neutral-900 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-400 uppercase tracking-wider">
+              {counts.all} Experiments
+            </span>
+          </div>
+
+          {/* Center Navigation Links (Anchor Jumps) */}
+          <nav className="hidden md:flex items-center gap-6 font-mono text-xs text-neutral-400">
+            <a href="#experiments" className="text-white hover:text-emerald-400 transition-colors">
+              Experiments ({counts.all})
+            </a>
+            <a href="#products" className="hover:text-white transition-colors">
+              Products
+            </a>
+            <a href="#classifications" className="hover:text-white transition-colors">
+              Classifications
+            </a>
+            <a href="#archive" className="hover:text-white transition-colors">
+              Post-Mortems
+            </a>
+          </nav>
+
+          {/* Right Action Hub */}
+          <div className="flex items-center gap-3 text-xs font-mono">
+            <Link
+              href="/"
+              className="hidden sm:inline-flex items-center gap-1 text-neutral-400 hover:text-white transition-colors"
+            >
+              <span>Portfolio</span>
+              <span className="text-[10px]">↗</span>
+            </Link>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1 text-neutral-400 hover:text-white transition-colors"
+            >
+              <span>Blog</span>
+              <span className="text-[10px]">↗</span>
+            </Link>
+            <a
+              href="https://github.com/Ashish-Dhankecha"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-neutral-700 bg-neutral-900 px-3 py-1 text-white hover:border-emerald-500 hover:text-emerald-400 transition-all font-semibold"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main className="relative">
+        {/* Hero Section with Massive Pixelated Wordmark */}
+        <section className="relative px-4 sm:px-6 lg:px-8 pt-20 pb-16 sm:pt-28 sm:pb-20 border-b border-neutral-800">
+          <div className="mx-auto max-w-7xl">
+            {/* Giant Pixelated Bitmap Wordmark */}
+            <div className="overflow-x-auto overflow-y-hidden py-4 scrollbar-none select-none">
+              <h1 className="font-pixel-square text-4xl sm:text-7xl md:text-8xl lg:text-[120px] font-medium tracking-tight text-white uppercase whitespace-nowrap leading-none">
+                Ashish Labs
+              </h1>
+            </div>
+
+            {/* Subtitle / Mission Statement */}
+            <div className="mt-8 sm:mt-12 max-w-4xl">
+              <p className="text-2xl sm:text-3xl md:text-4xl lg:text-[38px] font-normal tracking-tight text-white leading-tight">
+                Ashish Labs creates sovereign cognitive runtimes, empirical benchmarks, and invariant-verified architectures. Every experiment has documented proof of work, real trace lines, and zero fabricated metrics.
+              </p>
+            </div>
+
+            {/* 4-Stat Empirical Summary Strip */}
+            <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 border-t border-neutral-800 pt-8">
+              <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/60">
+                <div className="font-mono text-2xl sm:text-3xl font-extrabold text-[#059669]">
+                  67.8%
+                </div>
+                <div className="mt-1 font-mono text-xs text-neutral-400">
+                  SWE-bench Verified (339/500)
+                </div>
+                <div className="text-[11px] text-neutral-500 mt-0.5">
+                  Nemotron 3.5 Super MoE
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/60">
+                <div className="font-mono text-2xl sm:text-3xl font-extrabold text-[#059669]">
+                  0 Lost
+                </div>
+                <div className="mt-1 font-mono text-xs text-neutral-400">
+                  Events in kill -9 trials
+                </div>
+                <div className="text-[11px] text-neutral-500 mt-0.5">
+                  37,686 acked journal records
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/60">
+                <div className="font-mono text-2xl sm:text-3xl font-extrabold text-[#059669]">
+                  1ms
+                </div>
+                <div className="mt-1 font-mono text-xs text-neutral-400">
+                  Voice barge-in latency (p99)
+                </div>
+                <div className="text-[11px] text-neutral-500 mt-0.5">
+                  Full-duplex stream loopback
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/60">
+                <div className="font-mono text-2xl sm:text-3xl font-extrabold text-[#059669]">
+                  {counts.all}
+                </div>
+                <div className="mt-1 font-mono text-xs text-neutral-400">
+                  Empirical Experiments
+                </div>
+                <div className="text-[11px] text-neutral-500 mt-0.5">
+                  Catalogued across local systems
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section: Comprehensive Experiments Section (Every Genuine Experiment) */}
+        <section id="experiments" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-800">
+          <div className="mx-auto max-w-7xl">
+            {/* Header + Search & Category Filters */}
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-10">
+              <div>
+                <div className="flex items-center gap-2 mb-2 font-mono text-xs uppercase tracking-wider text-emerald-400">
+                  <span className="h-2 w-2 rounded-full bg-[#059669] animate-pulse" />
+                  <span>The Empirical Archive</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-white">
+                  Experiments
+                </h2>
+                <p className="mt-2 text-sm sm:text-base text-neutral-400 max-w-2xl leading-relaxed">
+                  Every benchmark, soak test, failure analysis, and invariant verification conducted across our local runtimes. Click any experiment to view its complete technical dossier with exact local proofs.
+                </p>
+              </div>
+
+              {/* Search Bar */}
+              <div className="w-full sm:w-80">
+                <label htmlFor="search-experiments" className="sr-only">
+                  Search experiments
+                </label>
+                <div className="relative">
+                  <input
+                    id="search-experiments"
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={`Search ${counts.all} experiments (e.g. kill -9, swe-bench, voice)...`}
+                    className="w-full rounded-full border border-neutral-800 bg-neutral-900/90 px-4 py-2 text-xs font-mono text-white placeholder-neutral-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-all"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery("")}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white font-mono text-xs"
+                      aria-label="Clear search"
+                    >
+                      ✕
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Filter Pills */}
+            <div className="flex flex-wrap items-center gap-2 border-b border-neutral-800 pb-6 mb-8 overflow-x-auto scrollbar-none">
+              {[
+                { id: "all", label: "All Experiments", count: counts.all },
+                { id: "benchmarks", label: "Benchmarks & Leaderboards", count: counts.benchmarks },
+                { id: "chaos", label: "Chaos & Soak Gauntlet", count: counts.chaos },
+                { id: "cognitive", label: "Cognitive & Memory", count: counts.cognitive },
+                { id: "sandboxing", label: "Sandboxing & Invariants", count: counts.sandboxing },
+                { id: "edge", label: "Edge & Sovereign", count: counts.edge },
+              ].map((tab) => {
+                const isActive = selectedCategory === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(tab.id as ExperimentCategory)}
+                    className={`rounded-full px-3.5 py-1.5 font-mono text-xs transition-all whitespace-nowrap flex items-center gap-1.5 ${
+                      isActive
+                        ? "bg-white text-black font-semibold shadow-sm"
+                        : "border border-neutral-800 bg-neutral-900/60 text-neutral-400 hover:border-neutral-700 hover:text-white"
+                    }`}
+                  >
+                    <span>{tab.label}</span>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                        isActive
+                          ? "bg-neutral-200 text-neutral-800 font-bold"
+                          : "bg-neutral-800 text-neutral-400"
+                      }`}
+                    >
+                      {tab.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Results Counter if Filtered */}
+            {(selectedCategory !== "all" || searchQuery) && (
+              <div className="mb-6 flex items-center justify-between text-xs font-mono text-neutral-400">
+                <p>
+                  Showing {filteredExperiments.length} of {LAB_EXPERIMENTS.length} experiments
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory("all");
+                    setSearchQuery("");
+                  }}
+                  className="text-emerald-400 hover:underline"
+                >
+                  Reset filters
+                </button>
+              </div>
+            )}
+
+            {/* Experiments Grid (Links to /labs/[id]) */}
+            {filteredExperiments.length === 0 ? (
+              <div className="py-16 text-center border border-dashed border-neutral-800 rounded-xl">
+                <p className="font-mono text-sm text-neutral-400">
+                  No experiments found matching &quot;{searchQuery}&quot;.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="mt-3 text-xs font-mono text-emerald-400 underline"
+                >
+                  Clear search query
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-neutral-800">
+                {filteredExperiments.map((exp, idx) => (
+                  <article
+                    key={exp.id}
+                    className={`group relative flex flex-col justify-between p-6 sm:p-8 border-b border-neutral-800 transition-colors hover:bg-neutral-950/80 cursor-pointer ${
+                      idx % 3 !== 0 ? "lg:border-l lg:border-neutral-800" : ""
+                    } ${idx % 2 !== 0 ? "md:max-lg:border-l md:max-lg:border-neutral-800" : ""}`}
+                  >
+                    {/* Stretched Link to Dedicated Lab Experiment Page */}
+                    <Link
+                      href={`/labs/${exp.id}`}
+                      className="absolute inset-0 z-10"
+                      aria-label={exp.name}
+                    />
+
+                    {/* Left edge white/emerald hover indicator slider */}
+                    <span
+                      className="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-[#059669] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 z-20"
+                      aria-hidden="true"
+                    />
+
+                    {/* Top Content */}
+                    <div className="relative z-0 pointer-events-none">
+                      {/* Category & Status Row */}
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span className="font-mono text-[11px] text-neutral-400 uppercase tracking-wider">
+                          {exp.categoryLabel}
+                        </span>
+
+                        {/* Status Badge */}
+                        <span
+                          className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                            exp.status === "VERIFIED"
+                              ? "border border-emerald-800/80 bg-emerald-950/50 text-emerald-400"
+                              : exp.status === "CERTIFIED"
+                              ? "border border-purple-800/80 bg-purple-950/50 text-purple-300"
+                              : exp.status === "AIR-GAPPED"
+                              ? "border border-cyan-800/80 bg-cyan-950/50 text-cyan-300"
+                              : exp.status === "POST-MORTEM"
+                              ? "border border-amber-800/80 bg-amber-950/50 text-amber-300"
+                              : "border border-neutral-700 bg-neutral-900 text-neutral-300"
+                          }`}
+                        >
+                          {exp.status}
+                        </span>
+                      </div>
+
+                      {/* Experiment Name */}
+                      <h3 className="text-xl font-medium tracking-tight text-white group-hover:text-emerald-300 transition-colors">
+                        {exp.name}
+                      </h3>
+
+                      {/* Prominent Monospace Metric Display */}
+                      <div className="mt-3 rounded-lg border border-neutral-800 bg-neutral-900/60 p-2.5 font-mono">
+                        <div className="text-[10px] text-neutral-500 uppercase tracking-wider">
+                          Measured Metric
+                        </div>
+                        <div
+                          className={`text-sm font-bold ${
+                            exp.metricHighlight
+                              ? "text-emerald-400"
+                              : "text-neutral-200"
+                          }`}
+                        >
+                          {exp.metric}
+                        </div>
+                      </div>
+
+                      {/* Finding & Description */}
+                      <p className="mt-4 text-xs text-neutral-400 leading-relaxed line-clamp-3">
+                        {exp.hypothesis}
+                      </p>
+
+                      {/* Target Model / Engine */}
+                      <div className="mt-4 pt-3 border-t border-neutral-900 flex flex-col gap-1 font-mono text-[11px] text-neutral-500">
+                        <p className="truncate">
+                          <span className="text-neutral-400">Target:</span> {exp.target}
+                        </p>
+                        <p className="truncate">
+                          <span className="text-neutral-400">Scope:</span> {exp.dataset}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Bottom Metadata & Source Link */}
+                    <div className="mt-6 pt-4 border-t border-neutral-900 flex items-center justify-between relative z-0 pointer-events-none">
+                      <span className="inline-flex items-center gap-1 font-mono text-xs text-neutral-300 group-hover:text-emerald-400 transition-colors">
+                        <span>View Details &amp; Proofs</span>
+                        <span className="text-[10px]">→</span>
+                      </span>
+
+                      <span
+                        className="font-mono text-[10px] text-neutral-500 truncate max-w-[150px]"
+                        title={exp.proof.filePath}
+                      >
+                        {exp.proof.filePath.split("/").filter(Boolean).pop()}
+                      </span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Section: Labs Products Grid */}
+        <section id="products" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-800">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-12">
+              <div className="flex items-center gap-2 mb-2 font-mono text-xs uppercase tracking-wider text-emerald-400">
+                <span>Production Kernels</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-white">
+                Labs products
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-neutral-400 max-w-2xl leading-relaxed">
+                Architectural kernels and invariant-backed tools that evolved out of empirical research and are actively maintained in CI.
+              </p>
+            </div>
+
+            {/* 3-Column Grid with Vercel Divider Lines & Left Hover Slider */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-neutral-800">
+              {LABS_PRODUCTS.map((prod, idx) => (
+                <article
+                  key={prod.id}
+                  className={`group relative flex flex-col justify-between p-6 sm:p-8 border-b border-neutral-800 transition-colors hover:bg-neutral-950 cursor-pointer ${
+                    idx % 3 !== 0 ? "lg:border-l lg:border-neutral-800" : ""
+                  } ${idx % 2 !== 0 ? "md:max-lg:border-l md:max-lg:border-neutral-800" : ""}`}
+                >
+                  <Link
+                    href={prod.url}
+                    className="absolute inset-0 z-10"
+                    aria-label={prod.name}
+                  />
+
+                  <span
+                    className="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-white opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 z-20"
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative z-0 pointer-events-none">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <h3 className="text-[22px] font-medium tracking-tight text-white group-hover:text-emerald-300 transition-colors">
+                        {prod.name}
+                      </h3>
+                      {prod.badge && (
+                        <span className="rounded-full border border-neutral-700 bg-neutral-900 px-2 py-0.5 font-mono text-[10px] text-neutral-300">
+                          {prod.badge}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm text-neutral-400 leading-relaxed max-w-[36ch]">
+                      {prod.desc}
+                    </p>
+                  </div>
+
+                  <div className="mt-8 flex items-center justify-between pt-4 relative z-0 pointer-events-none">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-800 bg-neutral-900/90 px-3 py-1 font-mono text-xs text-neutral-300 group-hover:border-emerald-600 group-hover:text-emerald-300 transition-all">
+                      <span>Explore</span>
+                      <span className="text-[10px]">→</span>
+                    </span>
+
+                    <span className="font-mono text-xs text-neutral-400 font-medium">
+                      {prod.metric}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Section: Classifications */}
+        <section id="classifications" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-800">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-white mb-3">
+              Classifications
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-400 max-w-2xl leading-relaxed mb-14">
+              Each project is classified by its current stage, so you know what&apos;s actively maintained, what&apos;s still taking shape, and what&apos;s no longer in development.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 border-t border-neutral-800 pt-8">
+              <div>
+                <h3 className="text-lg font-medium text-white mb-2">
+                  Labs products
+                </h3>
+                <p className="text-sm text-neutral-400 leading-relaxed">
+                  Projects that have proven useful and resilient over time. Maintained, invariant-verified in CI, and built to be relied on.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-medium text-white mb-2">
+                  Active experiments
+                </h3>
+                <p className="text-sm text-neutral-400 leading-relaxed">
+                  Projects we are building and learning from right now. Expect fast iteration, empirical benchmarks, and breaking changes.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-medium text-white mb-2">
+                  Past experiments &amp; audits
+                </h3>
+                <p className="text-sm text-neutral-400 leading-relaxed">
+                  Projects no longer in development. Some became foundational kernels, some folded into existing architectures, and some showed us what to avoid.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section: Past Experiments & Post-Mortems */}
+        <section id="archive" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-800">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-12">
+              <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-white">
+                Past experiments &amp; post-mortems
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-neutral-400 max-w-2xl leading-relaxed">
+                Failure mode audits and decommissioned approaches. Engineering breakthroughs come from facing failure directly and verifying fixes in production code.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-neutral-800">
+              {PAST_EXPERIMENTS.map((past, idx) => (
+                <article
+                  key={past.id}
+                  className={`group relative flex flex-col justify-between p-6 sm:p-8 border-b border-neutral-800 transition-colors hover:bg-neutral-950 cursor-pointer ${
+                    idx % 3 !== 0 ? "lg:border-l lg:border-neutral-800" : ""
+                  } ${idx % 2 !== 0 ? "md:max-lg:border-l md:max-lg:border-neutral-800" : ""}`}
+                >
+                  <Link
+                    href={past.url}
+                    className="absolute inset-0 z-10"
+                    aria-label={past.name}
+                  />
+
+                  <span
+                    className="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-amber-500 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 z-20"
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative z-0 pointer-events-none">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <h3 className="text-[22px] font-medium tracking-tight text-white group-hover:text-amber-300 transition-colors">
+                        {past.name}
+                      </h3>
+                      {past.badge && (
+                        <span className="rounded-full border border-amber-900/60 bg-amber-950/40 px-2 py-0.5 font-mono text-[10px] text-amber-400">
+                          {past.badge}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-2 text-sm text-neutral-400 leading-relaxed max-w-[36ch]">
+                      {past.desc}
+                    </p>
+                  </div>
+
+                  <div className="mt-8 flex items-center justify-between pt-4 relative z-0 pointer-events-none">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-300 group-hover:text-white underline decoration-neutral-600 underline-offset-4">
+                      <span>Read Post-Mortem</span>
+                      <span>→</span>
+                    </span>
+
+                    <span className="font-mono text-xs text-neutral-500 font-medium">
+                      {past.metric}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Section: Bottom Pixel Marquee ("Experiment in public.") */}
+        <section className="relative px-4 sm:px-6 lg:px-8 py-24 sm:py-36 overflow-hidden border-b border-neutral-800">
+          <div className="mx-auto max-w-7xl">
+            {/* Massive Pixel Text */}
+            <div className="overflow-x-auto overflow-y-hidden py-4 scrollbar-none select-none">
+              <p className="font-pixel-square text-4xl sm:text-6xl md:text-8xl lg:text-[100px] font-medium tracking-tight text-white uppercase whitespace-nowrap leading-none">
+                Experiment in public.
+              </p>
+            </div>
+
+            <p className="mt-6 font-mono text-sm sm:text-base text-neutral-400 max-w-xl">
+              Every failure mode documented. Every invariant verified in code.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                href="/blog"
+                className="rounded-full border border-neutral-700 bg-white text-black hover:bg-neutral-200 px-6 py-2.5 font-mono text-xs font-bold transition-all"
+              >
+                Read 62 Lab Notes in Blog ↗
+              </Link>
+              <a
+                href="https://github.com/Ashish-Dhankecha"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-neutral-700 bg-neutral-900 text-white hover:border-[#059669] hover:text-[#059669] px-6 py-2.5 font-mono text-xs font-bold transition-all"
+              >
+                GitHub Repositories ↗
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Dedicated Vercel Labs Directory Footer */}
+      <footer className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 text-sm text-neutral-500 font-sans">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-neutral-800">
+          <div>
+            <h4 className="font-mono text-xs font-semibold text-white uppercase tracking-wider mb-4">
+              Directory
+            </h4>
+            <ul className="space-y-2.5 text-xs font-mono">
+              <li>
+                <a href="#experiments" className="hover:text-emerald-400 transition-colors">
+                  All {counts.all} Experiments
+                </a>
+              </li>
+              <li>
+                <a href="#products" className="hover:text-white transition-colors">
+                  Labs Products
+                </a>
+              </li>
+              <li>
+                <a href="#classifications" className="hover:text-white transition-colors">
+                  Classifications
+                </a>
+              </li>
+              <li>
+                <a href="#archive" className="hover:text-white transition-colors">
+                  Past Experiments
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-mono text-xs font-semibold text-white uppercase tracking-wider mb-4">
+              Core Runtimes
+            </h4>
+            <ul className="space-y-2.5 text-xs font-mono">
+              <li>
+                <Link href="/projects/ashi" className="hover:text-white transition-colors">
+                  ÆON Cognitive OS
+                </Link>
+              </li>
+              <li>
+                <Link href="/projects/sih" className="hover:text-white transition-colors">
+                  SIH26117 Sovereign Workbench
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog/sub-2b-model-benchmark-ashi" className="hover:text-white transition-colors">
+                  llama.cpp Quantized SLMs
+                </Link>
+              </li>
+              <li>
+                <Link href="/labs/vacuous-success-bug-elimination" className="hover:text-white transition-colors">
+                  Truth Guard Invariants
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-mono text-xs font-semibold text-white uppercase tracking-wider mb-4">
+              Research &amp; Notes
+            </h4>
+            <ul className="space-y-2.5 text-xs font-mono">
+              <li>
+                <Link href="/blog" className="hover:text-white transition-colors">
+                  All 62 Lab Articles
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog/behavioral-integrity-audit-ashi" className="hover:text-white transition-colors">
+                  Behavioral Integrity Audits
+                </Link>
+              </li>
+              <li>
+                <Link href="/labs/destructive-db-teardown-interlock" className="hover:text-white transition-colors">
+                  Destructive Test Interlocks
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-mono text-xs font-semibold text-white uppercase tracking-wider mb-4">
+              Connect
+            </h4>
+            <ul className="space-y-2.5 text-xs font-mono">
+              <li>
+                <Link href="/" className="hover:text-white transition-colors">
+                  Main Portfolio
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Ashish-Dhankecha"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  GitHub (github.com/Ashish-Dhankecha)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/ashish-dhankecha"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  LinkedIn (linkedin.com/in/ashish-dhankecha)
+                </a>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="hover:text-emerald-400 transition-colors text-left"
+                >
+                  {copiedEmail ? "ashishdhankecha256@gmail.com copied! ✓" : "Copy ashishdhankecha256@gmail.com"}
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-neutral-500">
+          <p>© {new Date().getFullYear()} Ashish Labs · Surat, Gujarat, India</p>
+          <p className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+            <span>All invariants verified. Zero empty passes.</span>
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}

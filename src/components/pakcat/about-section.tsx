@@ -1,124 +1,126 @@
 "use client";
 
 import React from "react";
-import { TerminalCard } from "./terminal-card";
+
+const PRINCIPLES = [
+  {
+    num: "01",
+    title: "Evaluate before you celebrate",
+    desc: "A demo that works once is a hypothesis, not a result. Every system I ship comes with an eval harness and invariant verifiers.",
+  },
+  {
+    num: "02",
+    title: "Small models, sharp problems",
+    desc: "Reach for giant cloud models last. Sub-2B and 7B quantized SLMs run locally with zero latency, zero vendor lock-in, and full sovereign data privacy.",
+  },
+  {
+    num: "03",
+    title: "Agents need guardrails",
+    desc: "Autonomy is earned. Tool access, sandboxes, memory gatekeepers, and stop conditions are part of the architecture, not an afterthought.",
+  },
+  {
+    num: "04",
+    title: "Write it down",
+    desc: "Experiments without notes are just expensive random walks. Exhaustive lab notebooks and post-mortems are part of the pipeline.",
+  },
+];
 
 export function AboutSection() {
-  const labPrinciples = [
-    {
-      code: "01 // EMPIRICAL TRUTH OVER HYPE",
-      title: "Audited Failure Modes",
-      desc: "Documenting real system audits (like ÆON's initial 3/10 score and vacuous success bugs) rather than superficial wrapper demos.",
-    },
-    {
-      code: "02 // ARCHITECTURE ENFORCEMENT",
-      title: "Invariants in Code",
-      desc: "Using AST static analysis (VANI) and package cycle checks (ÆON) so architectural boundaries are mechanically verified.",
-    },
-    {
-      code: "03 // LOCAL FIRST SOVEREIGNTY",
-      title: "Independent Execution",
-      desc: "Optimizing sub-2B SLMs via llama.cpp and local SQLite/PostgreSQL schemas to run sovereign runtimes with zero vendor lock-in.",
-    },
-    {
-      code: "04 // RAPID ADAPTATION",
-      title: "Depth + Velocity",
-      desc: "Spending months engineering deep multi-agent kernels, while equally capable of shipping a complete on-premise workbench in a 1-day sprint.",
-    },
-  ];
-
   return (
-    <section id="about" aria-labelledby="about-heading" className="relative z-10 py-20 px-4 sm:px-6">
-      <div className="section-container">
-        {/* Section Header with mal1k.xyz signature gradient line */}
-        <div className="flex items-center gap-4 mb-12">
-          <span className="font-mono text-sm text-emerald-400 font-semibold tracking-wider">
-            01.
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 bg-white text-slate-900"
+    >
+      <div className="mx-auto max-w-6xl">
+        {/* Eyebrow and Heading */}
+        <div className="mb-16 text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200/90 bg-emerald-50 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#059669]">
+            <span className="h-2 w-2 rounded-full bg-[#059669]" aria-hidden="true" />
+            01 — About
           </span>
+
           <h2
             id="about-heading"
-            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-sans"
+            className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900"
           >
-            About Me
+            The person behind the systems
           </h2>
-          <div className="h-px flex-1 max-w-xs bg-gradient-to-r from-white/20 to-transparent" />
+
+          <div
+            className="mt-4 h-1 w-12 rounded-full bg-[#059669] mx-auto"
+            aria-hidden="true"
+          />
         </div>
 
-        {/* 2-Column Split: Narrative on Left, Terminal Simulator on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-14">
-          {/* Left Column: Human narrative & creed */}
-          <div className="lg:col-span-6 space-y-6">
-            <p className="text-lg sm:text-xl text-white/90 font-medium leading-relaxed">
-              I am an AI Developer &amp; Systems Builder based in Gujarat, India.
-              I build cognitive runtimes, autonomous agent swarms, and software from first principles.
-            </p>
-
-            <p className="text-sm sm:text-base text-white/60 leading-relaxed">
-              Rather than treating large language models as black-box magic or building superficial wrappers,
-              my interest is in the systems around the intelligence: deterministic execution kernels, structured
-              episodic memory, tool sandboxes, and behavioral invariant verifiers.
-            </p>
-
-            {/* Core Creed Glass Box */}
-            <div className="p-5 rounded-2xl glass-card border border-white/10 space-y-2.5 font-mono text-xs sm:text-sm text-white/90 shadow-xl">
-              <p className="text-white font-bold flex items-center gap-2">
-                <span className="text-emerald-400">✦</span>
-                <span>The Core Creed</span>
+        {/* 2-Column Split: Narrative on Left, Principles on Right */}
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-start">
+          {/* Left Column: Human narrative */}
+          <div className="space-y-6">
+            <div className="space-y-5 text-base sm:text-lg leading-relaxed text-slate-600">
+              <p>
+                I&apos;m an AI developer and systems builder focused on{" "}
+                <strong className="font-semibold text-slate-900">
+                  cognitive runtimes and autonomous agent architectures
+                </strong>{" "}
+                — the layer where models stop being prompt wrappers and start operating with stateful memory, tool sandboxes, and mathematical truth boundaries.
               </p>
-              <p className="text-white/60">
-                I don&apos;t restrict myself to one stack. When a project requires a technology I don&apos;t know,{" "}
-                <span className="text-white font-semibold">I learn it.</span>
+              <p>
+                Lately that means{" "}
+                <strong className="font-semibold text-slate-900">
+                  sovereign local inference
+                </strong>{" "}
+                — episodic memory management units, tool-using agents with strict token budgets, and verification invariants that keep them honest. I care about the unglamorous parts: package cycle elimination, failure modes, latency budgets, and what happens when the model hallucinates.
               </p>
-              <p className="text-white/60">
-                When an approach fails,{" "}
-                <span className="text-white font-semibold">I investigate why.</span>
-              </p>
-              <p className="text-white/60">
-                When the obvious solution isn&apos;t enough,{" "}
-                <span className="text-white font-semibold">I find another way.</span>
+              <p>
+                When I&apos;m not building, I write post-mortems and lab notes on what I learned — because{" "}
+                <strong className="font-semibold text-slate-900">
+                  explaining a system is the fastest way to find its gaps
+                </strong>
+                .
               </p>
             </div>
 
-            <p className="text-sm sm:text-base text-white/60 leading-relaxed">
-              Currently pursuing Computer Engineering at SSASIT, Surat.
-              I treat every project as an empirical engineering inquiry: measuring turn latencies, finding failure modes,
-              and eliminating vacuous successes.
-            </p>
-
-            <div className="pt-2 flex items-center gap-3">
-              <span className="text-emerald-400 font-mono text-xs">●</span>
-              <p className="font-sans font-bold text-base sm:text-lg text-white">
-                I WILL MAKE IT HAPPEN. No matter what.
+            {/* Signature Block */}
+            <div className="mt-8 border-t border-slate-200 pt-6">
+              <p className="font-serif text-2xl font-bold text-slate-900 italic tracking-wide">
+                Ashish Dhankecha
+              </p>
+              <p className="mt-1 font-mono text-xs tracking-wider text-slate-400 uppercase">
+                AI Developer &amp; Systems Builder · SSASIT Surat
               </p>
             </div>
           </div>
 
-          {/* Right Column: Interactive macOS Terminal Simulator */}
-          <div className="lg:col-span-6">
-            <TerminalCard />
-          </div>
-        </div>
-
-        {/* 4 Core Invariants Bento Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {labPrinciples.map((item, idx) => (
-            <div
-              key={idx}
-              className="glass-card p-5 rounded-2xl border border-white/[0.08] flex flex-col justify-between"
-            >
-              <div>
-                <span className="font-mono text-[10px] text-white/40 block mb-2 tracking-wider">
-                  {item.code}
-                </span>
-                <h3 className="text-sm font-bold text-white font-sans mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-white/60 leading-relaxed font-body">
-                  {item.desc}
-                </p>
-              </div>
+          {/* Right Column: How I Operate Principles */}
+          <div>
+            <h3 className="mb-6 font-sans text-xl font-bold text-slate-900">
+              How I Operate
+            </h3>
+            <div className="space-y-4">
+              {PRINCIPLES.map((item) => (
+                <div
+                  key={item.num}
+                  className="group flex gap-4 rounded-2xl border border-slate-200/90 bg-slate-50/50 p-5 shadow-xs hover:border-[#059669]/60 hover:bg-white hover:shadow-sm transition-all duration-200"
+                >
+                  <span
+                    className="font-mono text-2xl font-extrabold text-[#059669] select-none"
+                    aria-hidden="true"
+                  >
+                    {item.num}
+                  </span>
+                  <div>
+                    <h4 className="font-sans font-bold text-slate-900 text-base">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600 font-sans">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>

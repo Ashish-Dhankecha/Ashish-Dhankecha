@@ -81,5 +81,7 @@ Thumbs.db
 *.temp
 .eslintcache
 .stylelintcache
+__pycache__/
+*.pyc
 
 .env*

@@ -1,170 +1,117 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 
-const TYPEWRITER_PHRASES = [
-  "AI Systems & Cognitive Architecture",
-  "Multi-Agent Swarms & Autonomous Runtimes",
-  "Local SLM Inference & llama.cpp Quantization",
-  "Full-Stack Engineering & Micro-Frontends",
-  "I WILL MAKE IT HAPPEN. No matter what.",
+const ROLES = [
+  "building cognitive OS kernels",
+  "engineering local SLM runtimes",
+  "architecting agentic workflows",
+  "evaluating multi-agent systems",
 ];
 
 export function HeroSection() {
-  const [phraseIdx, setPhraseIdx] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const heroCardRef = useRef<HTMLDivElement | null>(null);
-  const tiltTicking = useRef(false);
+  const [roleIndex, setRoleIndex] = useState(0);
 
-  // Typewriter effect
   useEffect(() => {
-    const current = TYPEWRITER_PHRASES[phraseIdx];
-    const typingSpeed = isDeleting ? 30 : 65;
-
-    if (!isDeleting && displayText === current) {
-      const pauseTimer = setTimeout(() => setIsDeleting(true), 2400);
-      return () => clearTimeout(pauseTimer);
-    }
-
-    if (isDeleting && displayText === "") {
-      setIsDeleting(false);
-      setPhraseIdx((prev) => (prev + 1) % TYPEWRITER_PHRASES.length);
-      return;
-    }
-
-    const timer = setTimeout(() => {
-      setDisplayText((prev) =>
-        isDeleting ? current.substring(0, prev.length - 1) : current.substring(0, prev.length + 1)
-      );
-    }, typingSpeed);
-
-    return () => clearTimeout(timer);
-  }, [displayText, isDeleting, phraseIdx]);
-
-  // 3D Tilt Effect on Mouse Move (Desktop Only, GPU-accelerated via ref)
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!heroCardRef.current || tiltTicking.current) return;
-    tiltTicking.current = true;
-    const clientX = e.clientX;
-    const clientY = e.clientY;
-
-    requestAnimationFrame(() => {
-      if (!heroCardRef.current) {
-        tiltTicking.current = false;
-        return;
-      }
-      const rect = heroCardRef.current.getBoundingClientRect();
-      const x = clientX - rect.left - rect.width / 2;
-      const y = clientY - rect.top - rect.height / 2;
-      const rotX = -(y / (rect.height / 2)) * 4;
-      const rotY = (x / (rect.width / 2)) * 4;
-      heroCardRef.current.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-      tiltTicking.current = false;
-    });
-  };
-
-  const handleMouseLeave = () => {
-    if (heroCardRef.current) {
-      heroCardRef.current.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
-    }
-  };
+    const interval = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    }, 2800);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section
       id="hero"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative min-h-[92vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 pt-24 pb-16 overflow-hidden"
+      aria-label="Introduction"
+      className="relative min-h-[640px] sm:min-h-[720px] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-white text-slate-900"
     >
-      <div
-        ref={heroCardRef}
-        style={{
-          transition: "transform 0.15s ease-out",
-        }}
-        className="w-full max-w-5xl mx-auto flex flex-col items-center will-change-transform"
-      >
+      {/* Main Hero Container */}
+      <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-6 sm:gap-7 text-center z-10">
         {/* Status Pill Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass border border-white/10 text-xs font-mono text-white/70 mb-8 select-none shadow-sm hover:border-white/20 transition-colors">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>Building AI systems & autonomous agents</span>
+        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/90 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 shadow-xs">
+          <span className="relative flex h-2 w-2" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#059669] opacity-75"></span>
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#059669]"></span>
+          </span>
+          <span>Open for Systems Collaboration</span>
         </div>
 
-        {/* Massive Typographic Clamped Header (mal1k.xyz signature style) */}
-        <h1
-          className="font-extrabold tracking-tighter uppercase leading-[0.88] mb-6 select-none"
-          style={{ fontSize: "clamp(3.5rem, 13vw, 9.5rem)" }}
-        >
-          <span className="block text-white drop-shadow-[0_4px_30px_rgba(255,255,255,0.15)]">
-            ASHISH
-          </span>
-          <span className="block text-white/40 tracking-tight">
-            DHANKECHA
+        {/* Primary Headline */}
+        <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.1] select-none">
+          Hi, I&apos;m{" "}
+          <span className="text-[#059669]">
+            Ashish Dhankecha
           </span>
         </h1>
 
-        {/* Typewriter Terminal line with glowing caret */}
-        <div className="font-mono text-base sm:text-lg md:text-xl text-white/70 mb-10 h-10 flex items-center justify-center gap-2 max-w-3xl px-2">
-          <span className="text-white/40 font-bold">&gt;</span>
-          <span className="text-white tracking-wide">{displayText}</span>
-          <span className="terminal-cursor" />
+        {/* Dynamic Status Terminal Pill */}
+        <div className="inline-flex items-center gap-2 sm:gap-2.5 rounded-xl border border-slate-200 bg-slate-50/90 px-4 sm:px-5 py-2 font-mono text-xs sm:text-sm md:text-base text-slate-700 shadow-xs">
+          <span className="text-[#059669] font-bold" aria-hidden="true">
+            ▸
+          </span>
+          <span className="text-slate-400">currently:</span>
+          <span className="font-semibold text-slate-800 transition-all duration-300 min-w-[210px] sm:min-w-[280px] text-left">
+            {ROLES[roleIndex]}
+          </span>
+          <span className="animate-pulse text-[#059669] font-bold" aria-hidden="true">
+            ▮
+          </span>
         </div>
 
-        {/* Action CTAs */}
-        <div className="flex flex-wrap items-center justify-center gap-4 mb-14">
-          <Link
-            href="/#projects"
-            className="px-7 py-3 rounded-full bg-white text-black font-semibold text-sm hover:bg-white/90 transition-all shadow-[0_0_25px_rgba(255,255,255,0.25)] hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] active:scale-[0.98]"
-          >
-            Explore Systems →
-          </Link>
-          <Link
-            href="/#contact"
-            className="px-7 py-3 rounded-full glass border border-white/10 font-semibold text-sm text-white/80 hover:text-white hover:border-white/30 transition-all hover:bg-white/5 active:scale-[0.98]"
-          >
-            Get in Touch
-          </Link>
-          <Link
-            href="/lab"
-            className="px-5 py-3 rounded-full glass border border-white/10 font-mono text-xs text-white/60 hover:text-white hover:border-white/20 transition-all"
-          >
-            /lab archive (62 notes)
-          </Link>
-        </div>
-
-        {/* Supporting Creed Quote */}
-        <p className="text-xs sm:text-sm text-white/45 font-mono max-w-xl mx-auto italic mb-10">
-          &ldquo;I don&apos;t need to know everything before I start. I need to know how to figure it out.&rdquo;
+        {/* Subtitle / Bio summary */}
+        <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600 font-sans">
+          Building intelligent systems that ship — from model experiments to sovereign cognitive runtimes.
         </p>
 
-        {/* Hardware & Invariants Telemetry Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 w-full max-w-4xl text-left">
-          <div className="glass-card p-3 rounded-xl border border-white/[0.08]">
-            <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider block">Architecture</span>
-            <span className="text-xs sm:text-sm font-mono font-medium text-white/90">28 Monorepo Packages</span>
-          </div>
-          <div className="glass-card p-3 rounded-xl border border-white/[0.08]">
-            <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider block">Inference Engine</span>
-            <span className="text-xs sm:text-sm font-mono font-medium text-white/90">Local quantized SLMs</span>
-          </div>
-          <div className="glass-card p-3 rounded-xl border border-white/[0.08]">
-            <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider block">Invariants</span>
-            <span className="text-xs sm:text-sm font-mono font-medium text-emerald-400">100% Graph Checked</span>
-          </div>
-          <div className="glass-card p-3 rounded-xl border border-white/[0.08]">
-            <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider block">Runtime</span>
-            <span className="text-xs sm:text-sm font-mono font-medium text-white/90">Linux / Arch / uv</span>
-          </div>
+        {/* Core Domains */}
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-xs font-semibold text-slate-700">
+            AI / ML
+          </span>
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-xs font-semibold text-slate-700">
+            SYSTEMS
+          </span>
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-xs font-semibold text-slate-700">
+            AUTONOMOUS AGENTS
+          </span>
         </div>
-      </div>
 
-      {/* Subtle Scroll Down Prompt */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 opacity-40 hover:opacity-100 transition-opacity pointer-events-none">
-        <span className="text-[10px] font-mono tracking-widest uppercase">Scroll</span>
-        <div className="w-4 h-7 rounded-full border border-white/30 flex items-start justify-center p-1">
-          <div className="w-1 h-2 rounded-full bg-white animate-bounce" />
+        {/* Action CTA Buttons */}
+        <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 pt-2">
+          <Link
+            href="/#projects"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-medium px-7 sm:px-8 py-3 text-sm sm:text-base shadow-sm hover:shadow-emerald-500/20 active:translate-y-[1px] transition-all"
+          >
+            <span>View My Work</span>
+            <span className="text-sm font-semibold">↓</span>
+          </Link>
+
+          <Link
+            href="/#contact"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-medium px-7 sm:px-8 py-3 text-sm sm:text-base shadow-xs active:translate-y-[1px] transition-all"
+          >
+            <span>Get In Touch</span>
+            <span className="text-sm font-semibold">↗</span>
+          </Link>
         </div>
+
+        {/* Running Highlight Tags */}
+        <p className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-2 font-mono text-xs sm:text-sm text-slate-400 pt-2">
+          <span>Local SLM Inference</span>
+          <span className="text-[#059669]" aria-hidden="true">
+            ✦
+          </span>
+          <span>Autonomous Agents</span>
+          <span className="text-[#059669]" aria-hidden="true">
+            ✦
+          </span>
+          <span>Cognitive Runtimes</span>
+          <span className="text-[#059669]" aria-hidden="true">
+            ✦
+          </span>
+          <span>Tool Sandboxes</span>
+        </p>
       </div>
     </section>
   );

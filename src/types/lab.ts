@@ -43,7 +43,7 @@ export interface LabPiece {
   order: number;
   title: string;
   project: string;
-  project_slug: "ashi" | "leo" | "vani" | string;
+  project_slug: string;
   content_type: LabContentType;
   content_type_display: string;
   category_group: string;
@@ -76,7 +76,7 @@ export interface SequenceStep {
 }
 
 export interface LabProject {
-  id: "ashi" | "leo" | "vani" | string;
+  id: string;
   number: string;
   short_name: string;
   name: string;

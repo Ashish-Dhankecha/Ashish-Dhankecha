@@ -17,14 +17,14 @@ export function getLabMetrics(): LabMetrics {
 }
 
 /**
- * Returns all ingested projects (ÆON, LEO, VANI).
+ * Returns all ingested lab projects.
  */
 export function getAllProjects(): LabProject[] {
   return labData.projects;
 }
 
 /**
- * Retrieves a specific project dossier by its slug ('ashi', 'aeon', 'leo', 'vani').
+ * Retrieves a specific project dossier by its slug.
  */
 export function getProjectBySlug(slug: string): LabProject | undefined {
   const norm = slug.toLowerCase().trim();

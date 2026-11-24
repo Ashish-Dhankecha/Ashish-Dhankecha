@@ -3,165 +3,222 @@
 import React from "react";
 import Link from "next/link";
 
-const bentoProjects = [
-  {
-    id: "ashi",
-    title: "ÆON Cognitive OS",
-    badge: "Flagship Monorepo",
-    desc: "A 28-package autonomous AI operating system built from first principles. Features episodic memory, tool sandboxing, and strict acyclic graph architecture verified in code.",
-    tags: ["Python", "llama.cpp", "FastAPI", "SQLite", "Monorepo"],
-    href: "/projects/ashi",
-    github: "https://github.com/Ashish-Dhankecha",
-    stats: "28 Packages • 5.4s Latency",
-  },
-  {
-    id: "sih",
-    title: "SIH26117 Sovereign Workbench",
-    badge: "Air-Gapped Prototype",
-    desc: "Confidential on-premise AI developer workbench built during a 1-day hackathon sprint. Runs fully offline with zero telemetry or cloud dependencies.",
-    tags: ["Qwen-SLM", "Docker", "Fastify", "Air-Gapped"],
-    href: "/projects/sih",
-    github: "https://github.com/Ashish-Dhankecha",
-    stats: "1-Day Sprint • 0 External Calls",
-  },
-  {
-    id: "vani",
-    title: "VANI 50-Year OS",
-    badge: "Sovereign Architecture",
-    desc: "Resilient software system built to run without changes for decades. Employs AST static analysis guardians to physically reject architectural violations.",
-    tags: ["AST Analysis", "Python", "Static Typing", "Zero-Churn"],
-    href: "/projects/vani",
-    github: "https://github.com/Ashish-Dhankecha",
-    stats: "AST Guardian • Invariant Verified",
-  },
-  {
-    id: "leo",
-    title: "LEO Companion Kernel",
-    badge: "Forensic Audit",
-    desc: "Companion runtime designed with a Cognitive Memory Management Unit and rigorous post-mortem documentation of real cognitive failures.",
-    tags: ["Multimodal", "CMMU", "PyTorch", "Auditing"],
-    href: "/projects/leo",
-    github: "https://github.com/Ashish-Dhankecha",
-    stats: "Real Audits • Honest Post-Mortem",
-  },
-];
-
 export function ProjectsSection() {
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="relative z-10 py-20 px-4 sm:px-6">
-      <div className="section-container">
-        {/* Section Header with mal1k.xyz signature gradient line */}
-        <div className="flex items-center gap-4 mb-12">
-          <span className="font-mono text-sm text-emerald-400 font-semibold tracking-wider">
-            02.
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 bg-white text-slate-900"
+    >
+      <div className="mx-auto max-w-6xl">
+        {/* Eyebrow and Heading */}
+        <div className="mb-16 text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200/90 bg-emerald-50 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#059669]">
+            <span className="h-2 w-2 rounded-full bg-[#059669]" aria-hidden="true" />
+            03 — Projects
           </span>
+
           <h2
             id="projects-heading"
-            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-sans"
+            className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900"
           >
-            Featured Systems
+            Things I&apos;ve built
           </h2>
-          <div className="h-px flex-1 max-w-xs bg-gradient-to-r from-white/20 to-transparent" />
+
+          <div
+            className="mt-4 h-1 w-12 rounded-full bg-[#059669] mx-auto"
+            aria-hidden="true"
+          />
+
+          <p className="mt-4 max-w-2xl text-base sm:text-lg text-slate-600 mx-auto">
+            Selected work across Cognitive OS, air-gapped workbenches, and sovereign runtimes — each one shipped, measured, and documented.
+          </p>
         </div>
 
-        {/* Bento Grid with Spotlight Glass Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
-          {bentoProjects.map((p) => (
-            <div
-              key={p.id}
-              className="group glass-card p-6 sm:p-7 rounded-2xl border border-white/[0.08] flex flex-col justify-between hover:border-white/20 transition-all duration-300 relative overflow-hidden"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full glass border border-white/10 text-emerald-400">
-                    {p.badge}
-                  </span>
-                  <span className="font-mono text-[11px] text-white/40">
-                    {p.stats}
-                  </span>
+        {/* Projects Showcase Container */}
+        <div className="space-y-12 sm:space-y-16">
+          {/* Project 1: ÆON Cognitive OS */}
+          <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 shadow-xs hover:border-[#059669]/60 hover:shadow-md transition-all duration-300">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Terminal / System Telemetry View */}
+              <div className="lg:col-span-5 flex justify-center">
+                <div className="w-full rounded-2xl border border-slate-800 bg-[#0c1310] p-4 sm:p-5 font-mono text-xs shadow-inner">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#10b981]" />
+                      <span className="font-bold text-white text-[11px]">aeon.kernel --status</span>
+                    </div>
+                    <span className="text-[10px] text-[#10b981] font-bold">28 PACKAGES</span>
+                  </div>
+                  <div className="space-y-1.5 text-white/80">
+                    <p className="text-[#10b981] font-semibold">✓ 28 packages acyclic (0 cycles)</p>
+                    <p className="text-white/85">✓ llama.cpp Q4_K_M SLM loaded</p>
+                    <p className="text-white/85">✓ turn latency: 5.4s (was 32.8s)</p>
+                    <p className="text-white/85">✓ memory gatekeeper: 0 leaks</p>
+                    <p className="text-white/50 text-[10px] pt-1">
+                      [INV_01] truth boundary verified: PASS
+                    </p>
+                  </div>
                 </div>
-
-                <h3 className="text-xl font-bold text-white group-hover:text-white font-sans flex items-center gap-2 mb-3">
-                  <span>{p.title}</span>
-                  <span className="text-white/40 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-sm">
-                    ↗
-                  </span>
-                </h3>
-
-                <p className="text-sm text-white/60 leading-relaxed font-body mb-6">
-                  {p.desc}
-                </p>
               </div>
 
-              <div>
-                {/* Tech Stack Pills */}
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {p.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-0.5 rounded-md text-[11px] font-mono glass border border-white/5 text-white/70"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+              {/* Text & Architecture Details */}
+              <div className="lg:col-span-7 space-y-4">
+                <div className="flex items-center gap-2">
+                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#059669] uppercase">
+                    Flagship Monorepo
+                  </span>
+                  <span className="font-mono text-xs text-slate-400 font-medium">
+                    28 Packages · 5.4s Latency
+                  </span>
                 </div>
 
-                {/* Links */}
-                <div className="flex items-center gap-3 pt-3 border-t border-white/5">
+                <h3 className="font-sans text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  ÆON Cognitive OS
+                </h3>
+
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans">
+                  A 28-package autonomous AI operating system built from first principles. Features zero-leak episodic memory management, tool sandboxes, and offline quantized SLM inference with strict AST invariant guards. Cut turn latency from 32.8s to 5.4s through systematic benchmarking.
+                </p>
+
+                {/* Tech Tags */}
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {["Python (Strict)", "llama.cpp", "uv Monorepo", "SQLite (WAL)", "Docker", "PyTorch"].map(
+                    (tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs text-slate-700 font-medium"
+                      >
+                        {tag}
+                      </span>
+                    )
+                  )}
+                </div>
+
+                {/* Action Links */}
+                <div className="flex items-center gap-5 pt-3">
                   <Link
-                    href={p.href}
-                    className="text-xs font-medium text-white hover:underline flex items-center gap-1"
+                    href="/projects/ashi"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#059669] hover:text-[#047857] underline decoration-[#059669] decoration-1 underline-offset-4 transition-colors"
                   >
-                    Read Architecture Case Study <span>→</span>
+                    <span>Read Architecture Case Study</span>
+                    <span>→</span>
                   </Link>
+
                   <a
-                    href={p.github}
+                    href="https://github.com/Ashish-Dhankecha"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-mono text-white/40 hover:text-white/80 transition-colors ml-auto"
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-mono text-slate-400 hover:text-slate-800 transition-colors"
                   >
-                    GitHub ↗
+                    <span>GitHub</span>
+                    <span className="text-xs">↗</span>
                   </a>
                 </div>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Project 2: SIH26117 Sovereign Workbench */}
+          <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 shadow-xs hover:border-[#059669]/60 hover:shadow-md transition-all duration-300">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Text & Architecture Details */}
+              <div className="lg:col-span-7 order-2 lg:order-1 space-y-4">
+                <div className="flex items-center gap-2">
+                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#059669] uppercase">
+                    Air-Gapped Prototype
+                  </span>
+                  <span className="font-mono text-xs text-slate-400 font-medium">
+                    1-Day Sprint · 0 Cloud Calls
+                  </span>
+                </div>
+
+                <h3 className="font-sans text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  SIH26117 Sovereign Workbench
+                </h3>
+
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans">
+                  Confidential on-premise AI developer workbench engineered during an intensive 1-day hackathon sprint. Executes local Qwen SLMs with sandboxed Docker tools to inspect engineering compliance and operational SOPs without a single network packet leaving the premise.
+                </p>
+
+                {/* Tech Tags */}
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {["Docker Sandboxes", "Qwen 2.5", "Python", "PostgreSQL", "pgvector", "Air-Gapped"].map(
+                    (tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs text-slate-700 font-medium"
+                      >
+                        {tag}
+                      </span>
+                    )
+                  )}
+                </div>
+
+                {/* Action Links */}
+                <div className="flex items-center gap-5 pt-3">
+                  <Link
+                    href="/projects/sih"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#059669] hover:text-[#047857] underline decoration-[#059669] decoration-1 underline-offset-4 transition-colors"
+                  >
+                    <span>Read Architecture Case Study</span>
+                    <span>→</span>
+                  </Link>
+
+                  <a
+                    href="https://github.com/Ashish-Dhankecha"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-mono text-slate-400 hover:text-slate-800 transition-colors"
+                  >
+                    <span>GitHub</span>
+                    <span className="text-xs">↗</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Terminal / Mockup Preview */}
+              <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+                <div className="w-full rounded-2xl border border-slate-800 bg-[#0c1310] p-4 sm:p-5 font-mono text-xs shadow-inner">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#10b981]" />
+                      <span className="font-bold text-white text-[11px]">sih.sandbox --audit</span>
+                    </div>
+                    <span className="text-[10px] text-[#10b981] font-bold">AIR-GAPPED</span>
+                  </div>
+                  <div className="space-y-1.5 text-white/80">
+                    <p className="text-[#10b981] font-semibold">[AUDIT] network_egress: 0 bytes</p>
+                    <p className="text-white/85">[SOP] compliance verified: 100%</p>
+                    <p className="text-white/85">[LOCAL_SLM] inference offline: OK</p>
+                    <p className="text-white/85">[SANDBOX] container boundary: ACTIVE</p>
+                    <p className="text-white/50 text-[10px] pt-1">
+                      [STATUS] isolated run completed with zero telemetry
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Bottom Navigation & Raw Lab Access */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Link
-            href="/projects"
-            className="glass-card p-5 rounded-2xl border border-white/10 flex items-center justify-between hover:border-white/25 group transition-all"
-          >
-            <div>
-              <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider block mb-1">
-                Deep Systems Directory
-              </span>
-              <span className="text-sm font-semibold text-white group-hover:text-white">
-                View All Systems &amp; Case Studies
-              </span>
-            </div>
-            <span className="text-white/40 group-hover:text-white group-hover:translate-x-1 transition-transform text-sm font-bold">
-              →
-            </span>
-          </Link>
+        {/* Bottom Banner: Want the full story behind a build? */}
+        <div className="mt-16 mx-auto max-w-5xl rounded-2xl border border-slate-200/90 bg-slate-50/80 p-8 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div>
+            <h3 className="font-sans text-xl sm:text-2xl font-bold text-slate-900">
+              Want the full story behind a build?
+            </h3>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">
+              I write up the interesting ones — architecture, dead ends, and what the evals said.
+            </p>
+          </div>
 
           <Link
-            href="/lab"
-            className="glass-card p-5 rounded-2xl border border-white/10 flex items-center justify-between hover:border-white/25 group transition-all"
+            href="/projects"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-medium px-6 py-2.5 text-sm shadow-xs transition-all shrink-0"
           >
-            <div>
-              <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider block mb-1">
-                Raw Unfiltered Access
-              </span>
-              <span className="text-sm font-semibold text-white group-hover:text-white">
-                The Lab Archive (62 Notes &amp; ADRs)
-              </span>
-            </div>
-            <span className="text-white/40 group-hover:text-white group-hover:translate-x-1 transition-transform text-sm font-bold">
-              →
-            </span>
+            <span>Read deep case studies</span>
+            <span>→</span>
           </Link>
         </div>
       </div>

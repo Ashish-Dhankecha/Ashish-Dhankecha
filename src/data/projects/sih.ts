@@ -35,12 +35,10 @@ export const sihCaseStudy: ProjectCaseStudy = {
     type: "Air-Gapped Sovereign AI Workbench (Hackathon)",
     started: "30 August 2026",
     status: "Completed Prototype · Verified in Sandbox",
-    primaryLanguage: "Python / TypeScript (React + Vite)",
+    primaryLanguage: "Python",
     stack: [
       "Python 3.11",
       "FastAPI",
-      "React 18",
-      "Vite",
       "ChromaDB",
       "Local Qwen SLM",
       "EasyOCR / Moondream",
@@ -121,7 +119,7 @@ export const sihCaseStudy: ProjectCaseStudy = {
             name: "React Workspace (`frontend/src/`)",
             status: "IMPLEMENTED",
             purpose: "Interactive user interface featuring split-pane document viewers, streaming responses, and progress graphs.",
-            howItWorks: "Vite + TypeScript SPA communicating over local REST and streaming Server-Sent Events.",
+            howItWorks: "Local workspace SPA communicating over local REST and streaming Server-Sent Events.",
             tradeoff: "Built rapidly with pragmatic UI components rather than a custom bespoke design system.",
           },
         ],
@@ -381,7 +379,7 @@ export const sihCaseStudy: ProjectCaseStudy = {
       {
         label: "Repository Scale",
         value: "137,027 Lines",
-        context: "Across 1,582 files (573 Python backend files, 66 TypeScript/React frontend files).",
+        context: "Across 1,582 files (573 Python backend files, local agent frontend).",
         status: "pass",
       },
       {

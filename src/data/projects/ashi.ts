@@ -68,7 +68,7 @@ export const ashiCaseStudy: ProjectCaseStudy = {
     originalHypothesis:
       "A durable personal AI companion must not be built as a prompt wrapper. It must be engineered like an operating system: with an immutable append-only event log as ground truth, strict acyclic dependency layers, local SLM inference for bounded reasoning, and explicit permission boundaries separating proposal from execution.",
     contextSummary:
-      "ÆON was started on 16 July 2026 after auditing previous iterations (Leo and Vani). It was designed from day one with a 28-package uv workspace where circular dependencies are prohibited by CI assertions.",
+      "ÆON was started on 16 July 2026 as a first-principles exploration into cognitive architecture. It was designed from day one with a 28-package uv workspace where circular dependencies are prohibited by CI assertions.",
   },
   concept: {
     headline: "The Longitudinal Cognitive Cycle",
@@ -436,7 +436,7 @@ export const ashiCaseStudy: ProjectCaseStudy = {
       adrNumber: "ADR-001",
       title: "Monorepo with 28 Separate uv Packages vs Single Package Monolith",
       context:
-        "As cognitive subsystems grew, developers in earlier projects (Leo) experienced massive circular dependencies and architectural drift where UI modules directly queried backend databases.",
+        "As cognitive subsystems grow, complex architectures frequently succumb to circular dependencies and architectural drift where UI modules directly query backend databases.",
       optionsConsidered: [
         {
           option: "Single large Python monolith",
@@ -640,7 +640,7 @@ export const ashiCaseStudy: ProjectCaseStudy = {
       date: "16 July 2026",
       title: "Monorepo Genesis & Invariant Formulation",
       whatChanged: "Established the 28-package uv workspace and automated dependency graph linter.",
-      why: "Prevent the circular dependency collapse that crippled earlier projects (Leo).",
+      why: "Prevent circular dependency collapse and enforce strict acyclic boundaries mechanically across all packages.",
       implementation: "Created `packages/` directory and wrote `test_substrate_architecture_invariants.py`.",
       result: "100% acyclic dependency graph enforced in CI.",
       status: "COMPLETED",
@@ -952,12 +952,7 @@ def test_layer_boundaries_are_respected():
     ],
   },
   lineage: {
-    predecessor: {
-      slug: "vani",
-      name: "Vani",
-      relationship: "Inherited zero-cloud philosophy, local-first runtime, and AST invariant enforcement.",
-    },
     roleInEvolution:
-      "ÆON is the flagship system representing the culmination of architectural lessons from Leo and Vani, built with industrial-grade monorepo discipline and empirical testing.",
+      "ÆON is the flagship system representing industrial-grade monorepo discipline, acyclic subsystem architecture, and empirical behavioral testing.",
   },
 };

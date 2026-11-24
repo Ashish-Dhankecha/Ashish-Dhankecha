@@ -7,31 +7,66 @@ interface MetadataProps {
   image?: string;
   canonical?: string;
   noIndex?: boolean;
+  keywords?: string[];
+  type?: "website" | "article" | "profile";
 }
+
+const DEFAULT_KEYWORDS = [
+  "Ashish Dhankecha",
+  "AI Developer",
+  "Systems Builder",
+  "Cognitive AI Operating Systems",
+  "Sovereign Local Inference",
+  "Autonomous Agents",
+  "Small Language Models",
+  "SLMs",
+  "llama.cpp",
+  "PyTorch",
+  "GGUF Quantization",
+  "Docker Sandboxing",
+  "AST Invariants",
+  "Multi-Agent Swarms",
+  "SSASIT Surat",
+  "Computer Engineering",
+  "Ashi OS",
+  "ÆON",
+  "SIH26117",
+  "Ashish Labs",
+  "AI Engineer India",
+];
 
 export function constructMetadata({
   title,
   description = siteConfig.description,
-  image = "/og-image.png",
+  image = "/icon.svg",
   canonical,
   noIndex = false,
+  keywords = DEFAULT_KEYWORDS,
+  type = "website",
 }: MetadataProps = {}): Metadata {
   const fullTitle = title ? `${title} — ${siteConfig.name}` : siteConfig.title;
+  const canonicalUrl = canonical || siteConfig.url;
 
   return {
     title: fullTitle,
     description,
-    authors: [{ name: siteConfig.name, url: siteConfig.url }],
-    creator: siteConfig.name,
+    keywords,
+    authors: [{ name: "Ashish Dhankecha", url: siteConfig.url }],
+    creator: "Ashish Dhankecha",
+    publisher: siteConfig.name,
     metadataBase: new URL(siteConfig.url),
     alternates: {
-      canonical: canonical || siteConfig.url,
+      canonical: canonicalUrl,
     },
+    manifest: "/manifest.webmanifest",
+    category: "technology",
     openGraph: {
       title: fullTitle,
       description,
-      url: canonical || siteConfig.url,
+      url: canonicalUrl,
       siteName: siteConfig.name,
+      locale: "en_US",
+      type,
       images: [
         {
           url: image,
@@ -40,14 +75,14 @@ export function constructMetadata({
           alt: fullTitle,
         },
       ],
-      type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
       images: [image],
-      creator: siteConfig.author.twitter,
+      creator: "@Ashishdhankecha",
+      site: "@Ashishdhankecha",
     },
     robots: {
       index: !noIndex,
@@ -55,11 +90,17 @@ export function constructMetadata({
       googleBot: {
         index: !noIndex,
         follow: !noIndex,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
       },
     },
     icons: {
-      icon: "/favicon.ico",
-      shortcut: "/favicon.ico",
+      icon: [
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/favicon.ico", sizes: "any" },
+      ],
+      apple: [{ url: "/icon.svg" }],
     },
   };
 }

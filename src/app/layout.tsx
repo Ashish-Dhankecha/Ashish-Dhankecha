@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/footer";
 import { SkipToContent } from "@/components/layout/skip-to-content";
 import { ThemeProvider } from "@/components/theme/theme-context";
 import { constructMetadata } from "@/lib/metadata";
+import { PersonAndWebSiteJsonLd, FaqJsonLd } from "@/components/seo/json-ld";
 import "@/styles/globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -76,6 +77,8 @@ export default function RootLayout({
         <div className="noise-overlay" aria-hidden="true" />
 
         <ThemeProvider>
+          <PersonAndWebSiteJsonLd />
+          <FaqJsonLd />
           <SkipToContent />
           <Header />
           <main id="main-content" className="flex-1 flex flex-col relative z-10">
