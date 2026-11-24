@@ -57,6 +57,7 @@ export interface LabPiece {
   source_file_basename: string;
   technical_references: string[];
   source_confidence: string;
+  reading_time_minutes: number;
   evolutionary_flow: EvolutionaryFlow;
   failure_sequence: FailureSequence | null;
   sections: LabSection[];
@@ -110,8 +111,19 @@ export interface LabMetrics {
   generated_at: string;
 }
 
+export type LabPieceSummary = Omit<
+  LabPiece,
+  "raw_body" | "sections" | "failure_sequence" | "evolutionary_flow"
+>;
+
 export interface LabPayload {
   metrics: LabMetrics;
   projects: LabProject[];
   pieces: LabPiece[];
+}
+
+export interface LabSummariesPayload {
+  metrics: LabMetrics;
+  projects: LabProject[];
+  pieces: LabPieceSummary[];
 }

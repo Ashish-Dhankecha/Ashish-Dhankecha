@@ -26,7 +26,7 @@ export function ProjectNav({
           <div>
             {previousProject ? (
               <Link
-                href={`/projects/${previousProject.slug}`}
+                href={`/labs/${previousProject.slug}`}
                 className="group inline-flex flex-col text-left"
               >
                 <span className="font-mono text-xs text-emerald-400 group-hover:underline flex items-center gap-1.5 transition-colors">
@@ -45,7 +45,7 @@ export function ProjectNav({
 
           <div className="text-center">
             <Link
-              href="/projects"
+              href="/labs#projects"
               className="inline-flex items-center gap-2 font-mono text-xs px-6 py-3 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 hover:border-emerald-500/50 text-white transition-all shadow-sm"
             >
               [← ALL CASE STUDIES]
@@ -55,7 +55,7 @@ export function ProjectNav({
           <div className="sm:text-right">
             {nextProject ? (
               <Link
-                href={`/projects/${nextProject.slug}`}
+                href={`/labs/${nextProject.slug}`}
                 className="group inline-flex flex-col sm:items-end text-left sm:text-right"
               >
                 <span className="font-mono text-xs text-emerald-400 group-hover:underline flex items-center gap-1.5 justify-end transition-colors">
@@ -80,7 +80,7 @@ export function ProjectNav({
               EXPLORE ANOTHER SYSTEM
             </span>
             <Link
-              href="/projects"
+              href="/labs#projects"
               className="font-mono text-xs text-white/50 hover:text-emerald-400 transition-colors"
             >
               View Full Index →
@@ -91,7 +91,7 @@ export function ProjectNav({
             {otherProjects.map((p) => (
               <Link
                 key={p.slug}
-                href={`/projects/${p.slug}`}
+                href={`/labs/${p.slug}`}
                 className="glass-card p-6 sm:p-7 rounded-2xl border border-white/10 flex flex-col justify-between group hover:border-emerald-500/50 hover:bg-white/[0.04] transition-all shadow-xl"
               >
                 <div className="space-y-3">

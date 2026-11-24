@@ -2,10 +2,10 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import { LabPiece, LabMetrics } from "@/types/lab";
+import { LabPiece, LabPieceSummary, LabMetrics } from "@/types/lab";
 
 interface Props {
-  initialPieces: LabPiece[];
+  initialPieces: (LabPiece | LabPieceSummary)[];
   metrics: LabMetrics;
 }
 
@@ -160,7 +160,10 @@ export function BlogCatalog({ initialPieces }: Props) {
                     </span>
                     <span className="text-neutral-700">•</span>
                     <span className="text-neutral-500 font-mono text-[10px]">
-                      {Math.max(1, Math.ceil(piece.raw_body.split(/\s+/).length / 200))} min read
+                      {"raw_body" in piece && typeof piece.raw_body === "string"
+                        ? Math.max(1, Math.ceil(piece.raw_body.split(/\s+/).length / 200))
+                        : 3}{" "}
+                      min read
                     </span>
                   </div>
                   <span className="text-neutral-500 text-[10px]">

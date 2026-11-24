@@ -52,12 +52,23 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  compress: true,
   devIndicators: false,
   async redirects() {
     return [
       {
         source: "/projects/ashi",
-        destination: "/projects/aeon",
+        destination: "/labs/aeon",
+        permanent: true,
+      },
+      {
+        source: "/projects",
+        destination: "/labs#projects",
+        permanent: true,
+      },
+      {
+        source: "/projects/:slug",
+        destination: "/labs/:slug",
         permanent: true,
       },
       {
@@ -82,6 +93,24 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/_next/static/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/fonts/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
       },
     ];
   },

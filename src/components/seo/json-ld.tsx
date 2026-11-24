@@ -234,7 +234,7 @@ export function ExperimentJsonLd({ experiment }: { experiment: LabExperiment }) 
 }
 
 /**
- * SoftwareApplication JSON-LD for project case studies at /projects/[slug]
+ * SoftwareApplication JSON-LD for project case studies at /labs/[slug]
  */
 export function ProjectJsonLd({ project }: { project: ProjectCaseStudy }) {
   const schema = {
@@ -243,7 +243,7 @@ export function ProjectJsonLd({ project }: { project: ProjectCaseStudy }) {
     name: project.title,
     headline: project.tagline,
     description: project.summary,
-    url: `${siteConfig.url}/projects/${project.slug}`,
+    url: `${siteConfig.url}/labs/${project.slug}`,
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Linux",
     author: {

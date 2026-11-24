@@ -118,11 +118,11 @@ export default async function Image() {
         >
           <div style={{ display: "flex", gap: "20px", color: "#64748b", fontSize: "16px", fontFamily: "monospace" }}>
             <span>llama.cpp</span>
-            <span>✦</span>
+            <span>·</span>
             <span>PyTorch</span>
-            <span>✦</span>
+            <span>·</span>
             <span>Docker Sandboxes</span>
-            <span>✦</span>
+            <span>·</span>
             <span>AST Invariants</span>
           </div>
           <div style={{ color: "#059669", fontSize: "18px", fontWeight: 700, fontFamily: "monospace" }}>

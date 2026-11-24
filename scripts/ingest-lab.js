@@ -423,6 +423,7 @@ function ingestAll() {
         source_file_basename: basename,
         technical_references: techRefs,
         source_confidence: sourceConfidence,
+        reading_time_minutes: Math.max(1, Math.ceil(bodyRaw.split(/\s+/).length / 200)),
         evolutionary_flow: evolutionaryFlow,
         failure_sequence: failureSequence,
         sections: customSections,
@@ -506,10 +507,20 @@ function ingestAll() {
     pieces: pieces,
   };
 
+  const summaries = pieces.map(({ raw_body, sections, failure_sequence, evolutionary_flow, ...rest }) => rest);
+  const summariesPayload = {
+    metrics: metrics,
+    projects: projectsList,
+    pieces: summaries,
+  };
+
+  const SUMMARIES_JSON_PATH = path.join(WORKSPACE_ROOT, "src", "content", "lab-summaries.json");
   fs.mkdirSync(path.dirname(OUTPUT_JSON_PATH), { recursive: true });
   fs.writeFileSync(OUTPUT_JSON_PATH, JSON.stringify(finalPayload, null, 2), "utf-8");
+  fs.writeFileSync(SUMMARIES_JSON_PATH, JSON.stringify(summariesPayload, null, 2), "utf-8");
 
   console.log(`[✓] Successfully generated ${OUTPUT_JSON_PATH}`);
+  console.log(`[✓] Successfully generated ${SUMMARIES_JSON_PATH} (optimized lightweight catalog)`);
   console.log(`    - Total Pieces: ${totalPieces}`);
   console.log(`    - ÆON: ${byProject.aeon || 0}`);
   console.log(`    - LEO: ${byProject.leo || 0}`);

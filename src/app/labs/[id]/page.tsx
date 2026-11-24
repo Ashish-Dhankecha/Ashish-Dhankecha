@@ -1,14 +1,20 @@
 import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   getAllExperiments,
   getExperimentById,
   LAB_EXPERIMENTS,
 } from "@/data/lab-experiments";
+import {
+  getProjectBySlug,
+  getAllProjectSlugs,
+  getAdjacentProjects,
+} from "@/data/projects";
 import { siteConfig } from "@/config/site";
-import { ExperimentJsonLd } from "@/components/seo/json-ld";
+import { ExperimentJsonLd, ProjectJsonLd } from "@/components/seo/json-ld";
+import { ProjectPageView } from "@/components/projects/project-page-view";
 import { CopyButton } from "./copy-button";
 
 interface Props {
@@ -17,18 +23,56 @@ interface Props {
 
 export async function generateStaticParams() {
   const experiments = getAllExperiments();
-  return experiments.map((exp) => ({
-    id: exp.id,
-  }));
+  const projectSlugs = getAllProjectSlugs();
+  return [
+    ...projectSlugs.map((slug) => ({ id: slug })),
+    ...experiments.map((exp) => ({ id: exp.id })),
+  ];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
+
+  const project = getProjectBySlug(id);
+  if (project) {
+    const title = `${project.title} — ${project.subtitle} | Technical Case Study`;
+    const description = project.summary;
+    const canonicalUrl = `${siteConfig.url}/labs/${project.slug}`;
+
+    return {
+      title,
+      description,
+      keywords: [
+        "Ashish Dhankecha",
+        project.title,
+        project.subtitle,
+        ...(project.snapshot?.stack || []),
+        "AI Systems Case Study",
+      ],
+      alternates: {
+        canonical: canonicalUrl,
+      },
+      openGraph: {
+        title,
+        description,
+        url: canonicalUrl,
+        type: "article",
+        siteName: siteConfig.name,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        creator: "@Ashishdhankecha",
+      },
+    };
+  }
+
   const exp = getExperimentById(id);
 
   if (!exp) {
     return {
-      title: "Experiment Not Found | Ashish Labs",
+      title: "Record Not Found | Ashish Labs",
     };
   }
 
@@ -69,6 +113,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ExperimentDetailPage({ params }: Props) {
   const { id } = await params;
+
+  if (id === "ashi") {
+    redirect("/labs/aeon");
+  }
+
+  const project = getProjectBySlug(id);
+  if (project) {
+    const { previous, next } = getAdjacentProjects(project.slug);
+    return (
+      <>
+        <ProjectJsonLd project={project} />
+        <ProjectPageView
+          project={project}
+          previousProject={previous}
+          nextProject={next}
+        />
+      </>
+    );
+  }
+
   const exp = getExperimentById(id);
 
   if (!exp) {

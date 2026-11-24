@@ -51,7 +51,7 @@ export function BuildEvolutionGraph() {
                   01
                 </div>
                 <Link
-                  href="/projects/aeon"
+                  href="/labs/aeon"
                   className="flex-1 p-5 bg-neutral-900 border border-neutral-800 hover:border-emerald-500/40 hover:bg-neutral-900/90 rounded-xl group transition-all block"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1">
@@ -107,7 +107,7 @@ export function BuildEvolutionGraph() {
 
             <div className="pt-4 border-t border-neutral-800">
               <Link
-                href="/projects/sih"
+                href="/labs/sih"
                 className="w-full text-center block font-mono text-xs px-4 py-3 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-emerald-500/40 text-neutral-300 hover:text-white transition-all"
               >
                 [READ SIH HACKATHON CASE STUDY →]

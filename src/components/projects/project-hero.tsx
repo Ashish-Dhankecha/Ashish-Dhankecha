@@ -22,10 +22,10 @@ export function ProjectHero({ project }: ProjectHeroProps) {
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <div className="flex items-center gap-2 text-xs font-mono">
             <Link
-              href="/projects"
+              href="/labs#projects"
               className="text-[#059669] hover:text-[#10b981] hover:underline flex items-center gap-1 transition-colors font-semibold"
             >
-              ← ALL SYSTEMS
+              ← ALL SYSTEMS (LABS)
             </Link>
             <span className="text-neutral-700">/</span>
             <span className="text-neutral-400 uppercase tracking-wider">

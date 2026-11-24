@@ -31,12 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
-      url: `${siteConfig.url}/projects`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.95,
-    },
-    {
       url: `${siteConfig.url}/blog`,
       lastModified: now,
       changeFrequency: "weekly",
@@ -58,11 +52,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  // 3. Project Case Studies (e.g. /projects/aeon, /projects/sih)
+  // 3. Project Case Studies (e.g. /labs/aeon, /labs/sih)
   const caseStudyUrls: MetadataRoute.Sitemap = caseStudySlugs
     .filter((slug) => slug !== "ashi")
     .map((slug) => ({
-      url: `${siteConfig.url}/projects/${slug}`,
+      url: `${siteConfig.url}/labs/${slug}`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,

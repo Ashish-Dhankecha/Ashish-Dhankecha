@@ -71,7 +71,7 @@ const LAB_FEATURED_PROJECTS: LabFeaturedProject[] = [
       "FastAPI",
       "Docker",
     ],
-    caseStudyUrl: "/projects/aeon",
+    caseStudyUrl: "/labs/aeon",
     dossierUrl: "/lab/aeon",
     dossierLabel: "Lab Dossier",
     githubUrl: "https://github.com/Ashish-Dhankecha",
@@ -104,7 +104,7 @@ const LAB_FEATURED_PROJECTS: LabFeaturedProject[] = [
       "Linux unshare",
       "PostgreSQL",
     ],
-    caseStudyUrl: "/projects/sih",
+    caseStudyUrl: "/labs/sih",
     githubUrl: "https://github.com/Ashish-Dhankecha",
   },
 ];
@@ -115,7 +115,7 @@ const LABS_PRODUCTS: LabItem[] = [
     name: "aeon-kernel",
     desc: "Autonomous AI operating system & sovereign cognitive execution unit with 28 acyclic packages.",
     metric: "28 Packages · 5.4s Latency",
-    url: "/projects/aeon",
+    url: "/labs/aeon",
     badge: "Flagship",
     repo: "Ashish-Dhankecha/aeon",
   },
@@ -124,7 +124,7 @@ const LABS_PRODUCTS: LabItem[] = [
     name: "sih-workbench",
     desc: "Air-gapped on-premise industrial AI compliance workbench & real-time SOP validator.",
     metric: "100% Offline · 0 Cloud Egress",
-    url: "/projects/sih",
+    url: "/labs/sih",
     badge: "Air-Gapped",
     repo: "Ashish-Dhankecha/sih26117",
   },
@@ -151,7 +151,7 @@ const LABS_PRODUCTS: LabItem[] = [
     name: "cmmu-episodic-memory",
     desc: "Cognitive Memory Management Unit with SQLite Write-Ahead Logging and zero-leak state machines.",
     metric: "Zero Token Leaks",
-    url: "/projects/aeon",
+    url: "/labs/aeon",
     badge: "Memory Unit",
     repo: "Ashish-Dhankecha/cmmu",
   },
@@ -429,13 +429,13 @@ export default function LabsPage() {
                 </p>
               </div>
 
-              <Link
-                href="/projects"
+              <a
+                href="#experiments"
                 className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-400 hover:text-emerald-400 transition-colors group"
               >
-                <span>Full Systems Dossier</span>
+                <span>Explore Empirical Experiments ({counts.all})</span>
                 <span className="text-[10px] group-hover:translate-x-0.5 transition-transform">→</span>
-              </Link>
+              </a>
             </div>
 
             {/* 2-Column Grid */}
@@ -1050,12 +1050,12 @@ export default function LabsPage() {
             </h4>
             <ul className="space-y-2.5 text-xs font-mono">
               <li>
-                <Link href="/projects/aeon" className="hover:text-white transition-colors">
+                <Link href="/labs/aeon" className="hover:text-white transition-colors">
                   ÆON Cognitive OS
                 </Link>
               </li>
               <li>
-                <Link href="/projects/sih" className="hover:text-white transition-colors">
+                <Link href="/labs/sih" className="hover:text-white transition-colors">
                   SIH26117 Sovereign Workbench
                 </Link>
               </li>

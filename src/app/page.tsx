@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect } from "react";
+import dynamic from "next/dynamic";
 import { SmoothScrollProvider } from "@/components/layout/smooth-scroll";
-import { AmbientParticles } from "@/components/pakcat/ambient-particles";
 import { ScrollProgressBar } from "@/components/pakcat/scroll-progress";
 import { HeroSection } from "@/components/pakcat/hero-section";
 import { AboutSection } from "@/components/pakcat/about-section";
@@ -11,6 +11,11 @@ import { ProjectsSection } from "@/components/pakcat/projects-section";
 import { WritingSection } from "@/components/pakcat/writing-section";
 import { EducationSection } from "@/components/pakcat/education-section";
 import { ContactSection } from "@/components/pakcat/contact-section";
+
+const AmbientParticles = dynamic(
+  () => import("@/components/pakcat/ambient-particles").then((mod) => mod.AmbientParticles),
+  { ssr: false }
+);
 
 export default function HomePage() {
   useEffect(() => {

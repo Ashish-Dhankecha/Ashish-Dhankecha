@@ -98,7 +98,7 @@ export function ProjectsSection() {
                 {/* Action Links */}
                 <div className="flex items-center gap-5 pt-3 font-mono text-xs">
                   <Link
-                    href="/projects/aeon"
+                    href="/labs/aeon"
                     className="inline-flex items-center gap-1.5 font-semibold text-[#059669] hover:text-[#10b981] underline decoration-[#059669] underline-offset-4 transition-colors"
                   >
                     <span>Read Architecture Case Study</span>
@@ -158,7 +158,7 @@ export function ProjectsSection() {
                 {/* Action Links */}
                 <div className="flex items-center gap-5 pt-3 font-mono text-xs">
                   <Link
-                    href="/projects/sih"
+                    href="/labs/sih"
                     className="inline-flex items-center gap-1.5 font-semibold text-[#059669] hover:text-[#10b981] underline decoration-[#059669] underline-offset-4 transition-colors"
                   >
                     <span>Read Architecture Case Study</span>
@@ -214,7 +214,7 @@ export function ProjectsSection() {
           </div>
 
           <Link
-            href="/projects"
+            href="/labs#projects"
             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-mono font-medium px-6 py-2.5 text-sm shadow-xs transition-all shrink-0"
           >
             <span>Read deep case studies</span>

@@ -1,0 +1,3186 @@
+{
+  "metrics": {
+    "total_pieces": 62,
+    "total_projects": 3,
+    "by_project": {
+      "aeon": 20,
+      "leo": 21,
+      "vani": 21
+    },
+    "by_type": {
+      "DEBUGGING_DISCOVERY": 13,
+      "POST_MORTEM": 3,
+      "EXPERIMENT": 4,
+      "ARCHITECTURE_DECISION": 24,
+      "TECHNICAL_DESIGN": 3,
+      "ENGINEERING_NOTE": 12,
+      "BUILD_LOG": 1,
+      "SYSTEM_DESIGN": 2
+    },
+    "by_category": {
+      "Debugging": 13,
+      "Post-Mortems": 3,
+      "Experiments": 4,
+      "Architecture": 24,
+      "System Design": 5,
+      "Engineering Notes": 12,
+      "Build Logs": 1
+    },
+    "topics": [
+      {
+        "topic": "cognitive-systems",
+        "count": 15
+      },
+      {
+        "topic": "debugging",
+        "count": 7
+      },
+      {
+        "topic": "cognitive-os",
+        "count": 6
+      },
+      {
+        "topic": "software-architecture",
+        "count": 5
+      },
+      {
+        "topic": "dependency-management",
+        "count": 4
+      },
+      {
+        "topic": "operating-systems",
+        "count": 4
+      },
+      {
+        "topic": "ai-assistants",
+        "count": 3
+      },
+      {
+        "topic": "engineering-process",
+        "count": 3
+      },
+      {
+        "topic": "gemini-api",
+        "count": 3
+      },
+      {
+        "topic": "performance",
+        "count": 3
+      },
+      {
+        "topic": "ai-architecture",
+        "count": 2
+      },
+      {
+        "topic": "ai-infrastructure",
+        "count": 2
+      },
+      {
+        "topic": "architectural-debt",
+        "count": 2
+      },
+      {
+        "topic": "architectural-decision-records",
+        "count": 2
+      },
+      {
+        "topic": "architecture",
+        "count": 2
+      },
+      {
+        "topic": "architecture-governance",
+        "count": 2
+      },
+      {
+        "topic": "ast-analysis",
+        "count": 2
+      },
+      {
+        "topic": "boot-sequence",
+        "count": 2
+      },
+      {
+        "topic": "cognitive-architecture",
+        "count": 2
+      },
+      {
+        "topic": "concurrency",
+        "count": 2
+      },
+      {
+        "topic": "databases",
+        "count": 2
+      },
+      {
+        "topic": "dependencies",
+        "count": 2
+      },
+      {
+        "topic": "dependency-injection",
+        "count": 2
+      },
+      {
+        "topic": "design-patterns",
+        "count": 2
+      },
+      {
+        "topic": "engineering-discipline",
+        "count": 2
+      },
+      {
+        "topic": "engineering-governance",
+        "count": 2
+      },
+      {
+        "topic": "evaluation",
+        "count": 2
+      },
+      {
+        "topic": "llama-cpp",
+        "count": 2
+      },
+      {
+        "topic": "llm-evaluation",
+        "count": 2
+      },
+      {
+        "topic": "memory-architecture",
+        "count": 2
+      },
+      {
+        "topic": "monorepo",
+        "count": 2
+      },
+      {
+        "topic": "personal-ai",
+        "count": 2
+      },
+      {
+        "topic": "provider-failover",
+        "count": 2
+      },
+      {
+        "topic": "python",
+        "count": 2
+      },
+      {
+        "topic": "rate-limiting",
+        "count": 2
+      },
+      {
+        "topic": "refactoring",
+        "count": 2
+      },
+      {
+        "topic": "separation-of-concerns",
+        "count": 2
+      },
+      {
+        "topic": "software-quality",
+        "count": 2
+      },
+      {
+        "topic": "sqlite",
+        "count": 2
+      },
+      {
+        "topic": "static-analysis",
+        "count": 2
+      },
+      {
+        "topic": "system-design",
+        "count": 2
+      },
+      {
+        "topic": "systems-design",
+        "count": 2
+      },
+      {
+        "topic": "technical-debt",
+        "count": 2
+      },
+      {
+        "topic": "abstraction-leakage",
+        "count": 1
+      },
+      {
+        "topic": "abstractions",
+        "count": 1
+      },
+      {
+        "topic": "action-integrity",
+        "count": 1
+      },
+      {
+        "topic": "ai-frameworks",
+        "count": 1
+      },
+      {
+        "topic": "ai-philosophy",
+        "count": 1
+      },
+      {
+        "topic": "ai-provider-abstraction",
+        "count": 1
+      },
+      {
+        "topic": "ai-routing",
+        "count": 1
+      },
+      {
+        "topic": "ai-subsystems",
+        "count": 1
+      },
+      {
+        "topic": "ambient-computing",
+        "count": 1
+      },
+      {
+        "topic": "api-management",
+        "count": 1
+      },
+      {
+        "topic": "architecture-decision-records",
+        "count": 1
+      },
+      {
+        "topic": "architecture-enforcement",
+        "count": 1
+      },
+      {
+        "topic": "architecture-evolution",
+        "count": 1
+      },
+      {
+        "topic": "architecture-maturity",
+        "count": 1
+      },
+      {
+        "topic": "asyncio",
+        "count": 1
+      },
+      {
+        "topic": "atomic-operations",
+        "count": 1
+      },
+      {
+        "topic": "autonomous-agents",
+        "count": 1
+      },
+      {
+        "topic": "behavioral-testing",
+        "count": 1
+      },
+      {
+        "topic": "benchmark-design",
+        "count": 1
+      },
+      {
+        "topic": "browser",
+        "count": 1
+      },
+      {
+        "topic": "capability-routing",
+        "count": 1
+      },
+      {
+        "topic": "certification",
+        "count": 1
+      },
+      {
+        "topic": "cloud-migration",
+        "count": 1
+      },
+      {
+        "topic": "code-organization",
+        "count": 1
+      },
+      {
+        "topic": "code-quality",
+        "count": 1
+      },
+      {
+        "topic": "code-simplicity",
+        "count": 1
+      },
+      {
+        "topic": "codebase-health",
+        "count": 1
+      },
+      {
+        "topic": "cognitive-ai",
+        "count": 1
+      },
+      {
+        "topic": "component-design",
+        "count": 1
+      },
+      {
+        "topic": "composition-root",
+        "count": 1
+      },
+      {
+        "topic": "constitution",
+        "count": 1
+      },
+      {
+        "topic": "context-awareness",
+        "count": 1
+      },
+      {
+        "topic": "conversational-ai",
+        "count": 1
+      },
+      {
+        "topic": "correctness",
+        "count": 1
+      },
+      {
+        "topic": "cost-engineering",
+        "count": 1
+      },
+      {
+        "topic": "dag-architecture",
+        "count": 1
+      },
+      {
+        "topic": "dashboard",
+        "count": 1
+      },
+      {
+        "topic": "data-modeling",
+        "count": 1
+      },
+      {
+        "topic": "data-sovereignty",
+        "count": 1
+      },
+      {
+        "topic": "dead-code",
+        "count": 1
+      },
+      {
+        "topic": "dead-letter-queue",
+        "count": 1
+      },
+      {
+        "topic": "decision-making",
+        "count": 1
+      },
+      {
+        "topic": "decoupling",
+        "count": 1
+      },
+      {
+        "topic": "defensive-programming",
+        "count": 1
+      },
+      {
+        "topic": "design-discovery",
+        "count": 1
+      },
+      {
+        "topic": "design-enforcement",
+        "count": 1
+      },
+      {
+        "topic": "determinism",
+        "count": 1
+      },
+      {
+        "topic": "deterministic-execution",
+        "count": 1
+      },
+      {
+        "topic": "developer-experience",
+        "count": 1
+      },
+      {
+        "topic": "development-process",
+        "count": 1
+      },
+      {
+        "topic": "distributed-systems",
+        "count": 1
+      },
+      {
+        "topic": "documentation",
+        "count": 1
+      },
+      {
+        "topic": "drift-detection",
+        "count": 1
+      },
+      {
+        "topic": "enforcement-gap",
+        "count": 1
+      },
+      {
+        "topic": "engineering-culture",
+        "count": 1
+      },
+      {
+        "topic": "episodic-memory",
+        "count": 1
+      },
+      {
+        "topic": "event-bus",
+        "count": 1
+      },
+      {
+        "topic": "event-bus-contract",
+        "count": 1
+      },
+      {
+        "topic": "event-driven-architecture",
+        "count": 1
+      },
+      {
+        "topic": "execution-graph",
+        "count": 1
+      },
+      {
+        "topic": "execution-loop",
+        "count": 1
+      },
+      {
+        "topic": "failure-analysis",
+        "count": 1
+      },
+      {
+        "topic": "fast-path-optimization",
+        "count": 1
+      },
+      {
+        "topic": "fault-recovery",
+        "count": 1
+      },
+      {
+        "topic": "feedback-loops",
+        "count": 1
+      },
+      {
+        "topic": "full-stack",
+        "count": 1
+      },
+      {
+        "topic": "gemini",
+        "count": 1
+      },
+      {
+        "topic": "gguf",
+        "count": 1
+      },
+      {
+        "topic": "git",
+        "count": 1
+      },
+      {
+        "topic": "graph-databases",
+        "count": 1
+      },
+      {
+        "topic": "health-monitoring",
+        "count": 1
+      },
+      {
+        "topic": "honesty",
+        "count": 1
+      },
+      {
+        "topic": "infrastructure",
+        "count": 1
+      },
+      {
+        "topic": "integration-debt",
+        "count": 1
+      },
+      {
+        "topic": "intent-routing",
+        "count": 1
+      },
+      {
+        "topic": "interconnect",
+        "count": 1
+      },
+      {
+        "topic": "interface-design",
+        "count": 1
+      },
+      {
+        "topic": "iterative-development",
+        "count": 1
+      },
+      {
+        "topic": "kernel-architecture",
+        "count": 1
+      },
+      {
+        "topic": "knowledge-graphs",
+        "count": 1
+      },
+      {
+        "topic": "langchain",
+        "count": 1
+      },
+      {
+        "topic": "langgraph",
+        "count": 1
+      },
+      {
+        "topic": "latency",
+        "count": 1
+      },
+      {
+        "topic": "lifecycle-management",
+        "count": 1
+      },
+      {
+        "topic": "litellm",
+        "count": 1
+      },
+      {
+        "topic": "llm-benchmarking",
+        "count": 1
+      },
+      {
+        "topic": "llm-inference",
+        "count": 1
+      },
+      {
+        "topic": "llm-integration",
+        "count": 1
+      },
+      {
+        "topic": "llm-output-parsing",
+        "count": 1
+      },
+      {
+        "topic": "llm-routing",
+        "count": 1
+      },
+      {
+        "topic": "llm-systems",
+        "count": 1
+      },
+      {
+        "topic": "llm-tooling",
+        "count": 1
+      },
+      {
+        "topic": "local-first",
+        "count": 1
+      },
+      {
+        "topic": "local-inference",
+        "count": 1
+      },
+      {
+        "topic": "local-llm",
+        "count": 1
+      },
+      {
+        "topic": "long-running-tasks",
+        "count": 1
+      },
+      {
+        "topic": "long-term-maintenance",
+        "count": 1
+      },
+      {
+        "topic": "longevity",
+        "count": 1
+      },
+      {
+        "topic": "loose-coupling",
+        "count": 1
+      },
+      {
+        "topic": "machine-learning",
+        "count": 1
+      },
+      {
+        "topic": "maintenance",
+        "count": 1
+      },
+      {
+        "topic": "message-bus",
+        "count": 1
+      },
+      {
+        "topic": "metacognition",
+        "count": 1
+      },
+      {
+        "topic": "migration",
+        "count": 1
+      },
+      {
+        "topic": "mission-control",
+        "count": 1
+      },
+      {
+        "topic": "mock-overuse",
+        "count": 1
+      },
+      {
+        "topic": "model-capability",
+        "count": 1
+      },
+      {
+        "topic": "model-independence",
+        "count": 1
+      },
+      {
+        "topic": "model-selection",
+        "count": 1
+      },
+      {
+        "topic": "monolith",
+        "count": 1
+      },
+      {
+        "topic": "native-code",
+        "count": 1
+      },
+      {
+        "topic": "network-on-chip",
+        "count": 1
+      },
+      {
+        "topic": "node-routing",
+        "count": 1
+      },
+      {
+        "topic": "observability",
+        "count": 1
+      },
+      {
+        "topic": "optimization",
+        "count": 1
+      },
+      {
+        "topic": "over-engineering",
+        "count": 1
+      },
+      {
+        "topic": "parallel-execution",
+        "count": 1
+      },
+      {
+        "topic": "planning",
+        "count": 1
+      },
+      {
+        "topic": "privacy",
+        "count": 1
+      },
+      {
+        "topic": "process-supervision",
+        "count": 1
+      },
+      {
+        "topic": "production-safety",
+        "count": 1
+      },
+      {
+        "topic": "provider-abstraction",
+        "count": 1
+      },
+      {
+        "topic": "pytest",
+        "count": 1
+      },
+      {
+        "topic": "python-packaging",
+        "count": 1
+      },
+      {
+        "topic": "quantization",
+        "count": 1
+      },
+      {
+        "topic": "regression-testing",
+        "count": 1
+      },
+      {
+        "topic": "reinforcement",
+        "count": 1
+      },
+      {
+        "topic": "reliability",
+        "count": 1
+      },
+      {
+        "topic": "resource-constraints",
+        "count": 1
+      },
+      {
+        "topic": "runtime-architecture",
+        "count": 1
+      },
+      {
+        "topic": "scheduling",
+        "count": 1
+      },
+      {
+        "topic": "scope-management",
+        "count": 1
+      },
+      {
+        "topic": "scoring-methodology",
+        "count": 1
+      },
+      {
+        "topic": "sdk-deprecation",
+        "count": 1
+      },
+      {
+        "topic": "self-modeling",
+        "count": 1
+      },
+      {
+        "topic": "semantic-memory",
+        "count": 1
+      },
+      {
+        "topic": "semantic-routing",
+        "count": 1
+      },
+      {
+        "topic": "service-framework",
+        "count": 1
+      },
+      {
+        "topic": "software-correctness",
+        "count": 1
+      },
+      {
+        "topic": "software-craftsmanship",
+        "count": 1
+      },
+      {
+        "topic": "software-design",
+        "count": 1
+      },
+      {
+        "topic": "software-integration",
+        "count": 1
+      },
+      {
+        "topic": "software-methodology",
+        "count": 1
+      },
+      {
+        "topic": "sqlalchemy",
+        "count": 1
+      },
+      {
+        "topic": "startup-architecture",
+        "count": 1
+      },
+      {
+        "topic": "startup-diagnostics",
+        "count": 1
+      },
+      {
+        "topic": "state-machines",
+        "count": 1
+      },
+      {
+        "topic": "structured-inference",
+        "count": 1
+      },
+      {
+        "topic": "structured-output",
+        "count": 1
+      },
+      {
+        "topic": "systems-architecture",
+        "count": 1
+      },
+      {
+        "topic": "technical-discipline",
+        "count": 1
+      },
+      {
+        "topic": "technology-selection",
+        "count": 1
+      },
+      {
+        "topic": "technology-strategy",
+        "count": 1
+      },
+      {
+        "topic": "test-engineering",
+        "count": 1
+      },
+      {
+        "topic": "test-failures",
+        "count": 1
+      },
+      {
+        "topic": "testing",
+        "count": 1
+      },
+      {
+        "topic": "testing-patterns",
+        "count": 1
+      },
+      {
+        "topic": "testing-philosophy",
+        "count": 1
+      },
+      {
+        "topic": "testing-strategy",
+        "count": 1
+      },
+      {
+        "topic": "tooling",
+        "count": 1
+      },
+      {
+        "topic": "tracing",
+        "count": 1
+      },
+      {
+        "topic": "type-safety",
+        "count": 1
+      },
+      {
+        "topic": "ui-design",
+        "count": 1
+      },
+      {
+        "topic": "ux",
+        "count": 1
+      },
+      {
+        "topic": "vendor-independence",
+        "count": 1
+      },
+      {
+        "topic": "vendor-lock-in",
+        "count": 1
+      },
+      {
+        "topic": "voice-interfaces",
+        "count": 1
+      },
+      {
+        "topic": "yagni",
+        "count": 1
+      },
+      {
+        "topic": "zero-bypass",
+        "count": 1
+      }
+    ],
+    "generated_at": "2026-11-24T15:35:36.360Z"
+  },
+  "projects": [
+    {
+      "id": "aeon",
+      "number": "01",
+      "short_name": "ÆON",
+      "name": "ÆON — Personal Cognitive Operating System",
+      "status": "Active Long-Term Build",
+      "documented_period": "16 July 2026 – Present",
+      "technologies": [
+        "Python",
+        "uv Monorepo",
+        "PostgreSQL",
+        "llama.cpp",
+        "Gemini API",
+        "FastAPI"
+      ],
+      "one_line_summary": "A 28-package personal AI operating system built from first principles to think alongside one person, running locally with cloud fallback.",
+      "problem_statement": "Building an autonomous personal AI that operates persistently across days requires maintaining rigorous action integrity, avoiding silent empty completions, and executing local inference without destabilizing system latency.",
+      "project_story": "ÆON was developed as an independent research investigation toward an autonomous personal cognitive operating system. Built as a 28-package Python monorepo with an acyclic dependency graph, ÆON was subjected to intense empirical audits—including a 3/10 behavioral integrity scoring, discovery of the vacuous success bug where empty plans counted as completed achievements, and benchmarking six sub-2B models to find the real capability ceiling on consumer hardware.",
+      "documented_milestones": [
+        {
+          "date": "2026-07",
+          "label": "Initial Monorepo Architecture",
+          "detail": "28 packages established in uv workspace with strict 6-layer dependency rules."
+        },
+        {
+          "date": "2026-07",
+          "label": "Inference Engine Benchmark",
+          "detail": "6 sub-2B models evaluated on consumer hardware; discovered llama.cpp cancellation segfault."
+        },
+        {
+          "date": "2026-08",
+          "label": "Latency Cascade Elimination",
+          "detail": "Turn latency reduced from 32.8s to 5.4s by removing Ollama and fixing provider timeout cascades."
+        },
+        {
+          "date": "2026-08",
+          "label": "Behavioral Integrity Audit & Truth Gates",
+          "detail": "Scored system 3/10; discovered Vacuous Success Bug; instituted strict action-integrity gates."
+        }
+      ],
+      "logical_sequence": [
+        {
+          "step": "01",
+          "title": "Subsystem Proliferation",
+          "desc": "Built 28 modular subsystems with high test coverage and certified protocols."
+        },
+        {
+          "step": "02",
+          "title": "Empirical Audit Failure",
+          "desc": "Live execution revealed vacuous success (empty plans marked achieved) and silent cognition drops."
+        },
+        {
+          "step": "03",
+          "title": "Architecture Freeze",
+          "desc": "Locked substrate code to stop churn and force deep debugging of live behavioral bugs."
+        },
+        {
+          "step": "04",
+          "title": "Hardening & Truth Boundaries",
+          "desc": "Enforced execution evidence requirements, ambient world perception at 24µs, and acyclic invariant tests."
+        }
+      ],
+      "evolutionary_flow": {
+        "what_i_thought": "High unit test coverage across 28 decoupled packages would guarantee reliable autonomous behavior in live operation.",
+        "what_happened": "ÆON scored 3/10 in live audit: vacuous truth caused empty plans to be marked 'ACHIEVED' in 370ms, and initiative notes were calculated every turn but dropped before rendering.",
+        "what_i_learned": "Unit tests exercising subsystems in isolation cannot detect starvation by valid empty inputs. 'Doing nothing' must never evaluate to 'task succeeded.'",
+        "what_i_do_differently_now": "Enforce strict truth boundaries (execution evidence required for completion), architecture freezes during stabilization, and empirical audits against live system state."
+      },
+      "cross_project_connections": [
+        "Inherited the OS-first concept from LEO, but replaced dynamic multi-technology databases with an acyclic monorepo and single relational store.",
+        "Adopted the lesson from VANI's AST Architecture Guardian by adding automated tests for package dependency cycle prevention (ADR 0148)."
+      ],
+      "pieces_count": 20,
+      "type_counts": {
+        "DEBUGGING_DISCOVERY": 10,
+        "POST_MORTEM": 2,
+        "EXPERIMENT": 3,
+        "ARCHITECTURE_DECISION": 2,
+        "TECHNICAL_DESIGN": 3
+      },
+      "pieces_slugs": [
+        "vacuous-success-bug-aeon",
+        "behavioral-integrity-audit-aeon",
+        "sub-2b-model-benchmark-aeon",
+        "no-action-failure-investigation-aeon",
+        "benchmark-scorer-bugs-aeon",
+        "segfault-llama-cpp-cancellation-aeon",
+        "benchmark-hang-monitoring-gap-aeon",
+        "rate-limit-health-signal-bug-aeon",
+        "ollama-removal-gemini-migration-aeon",
+        "destructive-test-database-interlock-aeon",
+        "dependency-cycle-execution-planning-reflection-aeon",
+        "initiative-note-dead-cognition-aeon",
+        "learning-amplifying-noise-aeon",
+        "world-perception-on-turn-path-design-aeon",
+        "latency-reduction-32s-to-5s-aeon",
+        "litellm-hidden-fastapi-dependency-aeon",
+        "m5-voice-bugs-only-visible-live-aeon",
+        "architecture-freeze-decision-aeon",
+        "aeon-monorepo-architecture-overview",
+        "gemini-quota-management-credential-pool-aeon"
+      ]
+    },
+    {
+      "id": "leo",
+      "number": "02",
+      "short_name": "LEO",
+      "name": "LEO — AI Operating Companion",
+      "status": "Archived Research / Forensic Exploration",
+      "documented_period": "16 June 2026 – 10 July 2026",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Neo4j",
+        "Redis",
+        "LangGraph",
+        "Gemini"
+      ],
+      "one_line_summary": "An ambitious research exploration into modeling an AI companion as an operating system kernel with 43 cognitive subsystems.",
+      "problem_statement": "Can an intelligent companion be structured as an operating system—with a Kernel, CMMU (Cognitive Memory Management Unit), Interconnect, and Scheduler—without collapsing under architectural drift and integration debt?",
+      "project_story": "LEO represents an ambitious, conceptually deep exploration into treating AI companion software as a full operating system. It defined 43 granular cognitive subsystems, an atomic rollback boot sequence, and a multi-tier memory architecture. However, an exhaustive audit revealed an acute implementation reality gap: 281 direct-database violations bypassed the CMMU gatekeeper, test suites relied excessively on stubs, and interface over-engineering accumulated substantial technical debt.",
+      "documented_milestones": [
+        {
+          "date": "2026-06",
+          "label": "Cognitive OS Architecture Vision",
+          "detail": "Drafted constitution for AI operating companion with CMMU and Interconnect Network-on-Chip."
+        },
+        {
+          "date": "2026-06",
+          "label": "43 Subsystems & Memory Hierarchy",
+          "detail": "Implemented multi-tier memory (working, episodic, semantic, procedural) across Postgres, Neo4j, and Redis."
+        },
+        {
+          "date": "2026-07",
+          "label": "Provider Failover & Router Debugging",
+          "detail": "Discovered Gemini JSON parsing anomalies and failover model-name injection bugs."
+        },
+        {
+          "date": "2026-07",
+          "label": "Phase 28 Architectural Violation Audit",
+          "detail": "Automated audit exposed 281 direct database violations bypassing the central CMMU gateway."
+        }
+      ],
+      "logical_sequence": [
+        {
+          "step": "01",
+          "title": "Architectural Ambition",
+          "desc": "Specified an elaborate 43-subsystem OS architecture with multi-database persistence."
+        },
+        {
+          "step": "02",
+          "title": "Implementation Drift",
+          "desc": "Fast development bypassed memory gatekeepers, introducing 281 direct-database calls."
+        },
+        {
+          "step": "03",
+          "title": "Audit & Forensic Realization",
+          "desc": "Discovered test suite passing 297 tests while masking 11 broken real-world integrations via mocks."
+        },
+        {
+          "step": "04",
+          "title": "Architectural Archival",
+          "desc": "Preserved research insights and cataloged the divergence as foundational lessons for subsequent systems."
+        }
+      ],
+      "evolutionary_flow": {
+        "what_i_thought": "Granular decomposition into 43 subsystems and specialized databases (Postgres + Neo4j + Redis) would provide the ultimate cognitive flexibility.",
+        "what_happened": "Without automated compile-time enforcement, developers bypassed the CMMU 281 times; mocks proliferated to keep CI green while live integrations rotted.",
+        "what_i_learned": "Architecture without enforcement is just documentation. Complex multi-database topologies create massive friction unless governed by strict automated invariants.",
+        "what_i_do_differently_now": "Never build architectural abstraction layers without compile-time or AST enforcement. Minimize external database types; favor simple, auditable single-engine stores."
+      },
+      "cross_project_connections": [
+        "The 281 direct-database violations in LEO directly prompted VANI's strict 'Phase 0 Architecture Before Features' rule and AST Architecture Guardian.",
+        "LEO's complex Neo4j + Redis + Postgres stack directly caused VANI and ÆON to reject dedicated graph databases in favor of simple SQLite/Postgres schemas."
+      ],
+      "pieces_count": 21,
+      "type_counts": {
+        "ARCHITECTURE_DECISION": 10,
+        "POST_MORTEM": 1,
+        "DEBUGGING_DISCOVERY": 3,
+        "ENGINEERING_NOTE": 5,
+        "EXPERIMENT": 1,
+        "BUILD_LOG": 1
+      },
+      "pieces_slugs": [
+        "leo-cognitive-os-architecture-vision",
+        "cmmu-cognitive-memory-management-unit",
+        "architecture-guardian-drift-detection",
+        "281-architectural-violations-phase-28",
+        "provider-platform-vendor-lock-prevention",
+        "gemini-json-array-vs-object-semantic-router",
+        "provider-failover-model-name-injection-bug",
+        "execution-graph-dag-cognitive-tasks",
+        "four-tier-cognitive-memory-model",
+        "mock-stub-proliferation-incomplete-integration",
+        "test-suite-297-passing-11-failing",
+        "yagni-violations-single-implementation-interfaces",
+        "interconnect-network-on-chip-ai-os",
+        "atomic-boot-sequence-with-rollback",
+        "regression-50-scenarios-fast-path-routing",
+        "architecture-constitution-preventing-drift",
+        "43-cognition-subsystems-ai-cognitive-layer",
+        "langgraph-conversational-state-machines",
+        "deprecated-gemini-sdk-startup-warning",
+        "225kb-models-monolith-sqlalchemy",
+        "scratch-migration-workers-iterative-attempts"
+      ]
+    },
+    {
+      "id": "vani",
+      "number": "03",
+      "short_name": "VANI",
+      "name": "VANI — Cognitive Operating System",
+      "status": "Phase 0 Complete / Phase 1 Active",
+      "documented_period": "10 July 2026 – 16 July 2026",
+      "technologies": [
+        "Python",
+        "Strict Typing",
+        "SQLite",
+        "AST Static Analysis",
+        "Custom Event Bus",
+        "Zero Cloud Infra"
+      ],
+      "one_line_summary": "A 50-year personal AI operating system engineered with zero external infrastructure, strict AST certification, and complete local sovereignty.",
+      "problem_statement": "How to design a personal AI system intended to last 50 years without succumbing to vendor churn, graph database deprecation, or framework abstraction collapse?",
+      "project_story": "VANI was designed as a direct counter-reaction to fragile, hype-driven AI software patterns. In Phase 0, VANI completed an entire operating system kernel, deterministic boot sequence, event bus, and cognitive scheduler—with zero user-facing cognitive features. Every design decision was codified into formal ADRs: rejecting LangChain in favor of raw AIPort contracts, rejecting Neo4j/Kuzu in favor of plain SQLite tables, restricting the entire system to 15 dependencies, and building an AST Guardian to ensure architecture validates itself.",
+      "documented_milestones": [
+        {
+          "date": "2026-06",
+          "label": "VANI Project Genesis & Governance",
+          "detail": "Drafted governance hierarchy, zero-infrastructure strategy, and 50-year longevity laws."
+        },
+        {
+          "date": "2026-07",
+          "label": "Database & Framework Rejections",
+          "detail": "Formally rejected LangChain (ADR) and dedicated graph databases (SQLite property graph selected)."
+        },
+        {
+          "date": "2026-08",
+          "label": "Kernel & Subsystem Layering",
+          "detail": "Implemented Foundation -> Context -> State Machine -> Engine layering pattern with Composition Root."
+        },
+        {
+          "date": "2026-09",
+          "label": "Phase 0 Certification & AST Guardian",
+          "detail": "100% strict typing, 0 lint warnings, automated AST architecture verification with zero placeholder modules."
+        }
+      ],
+      "logical_sequence": [
+        {
+          "step": "01",
+          "title": "Philosophical Laws",
+          "desc": "Established AI models as 'fuel, not architecture' and set a 15-dependency maximum."
+        },
+        {
+          "step": "02",
+          "title": "Phase 0 Architecture-Only",
+          "desc": "Engineered kernel boot, event bus, and cognitive scheduler with zero user-facing chatbot features."
+        },
+        {
+          "step": "03",
+          "title": "AST Guardian",
+          "desc": "Created AST analysis tool to mechanically block imports that violate subsystem hierarchy."
+        },
+        {
+          "step": "04",
+          "title": "Self-Validating Substrate",
+          "desc": "Certified Phase 0 architecture as complete and immutable before writing any cognitive reasoning code."
+        }
+      ],
+      "evolutionary_flow": {
+        "what_i_thought": "Modern AI frameworks (LangChain) and specialized graph databases (Neo4j, Kuzu) would accelerate building a lifetime cognitive assistant.",
+        "what_happened": "Rapid abstraction churn, leaky protocols, and orphan risks (Kuzu acquisition) threatened long-term system sovereignty; 100K nodes is not big data.",
+        "what_i_learned": "External abstractions age poorly. Direct, minimal protocols (`AIPort`) and simple SQLite property tables provide vastly superior 50-year longevity.",
+        "what_i_do_differently_now": "Build architecture before implementation. Enforce strict AST guardians at CI time. Treat AI models as interchangeable fuel rather than system foundation."
+      },
+      "cross_project_connections": [
+        "Direct architectural evolution of LEO's lessons: LEO had 281 architecture violations; VANI built an AST Guardian to make violations syntactically impossible.",
+        "VANI's model-independent AIPort protocol and SQLite strategy formed the conceptual blueprint for ÆON's local-first inference layer."
+      ],
+      "pieces_count": 21,
+      "type_counts": {
+        "ARCHITECTURE_DECISION": 12,
+        "ENGINEERING_NOTE": 7,
+        "SYSTEM_DESIGN": 2
+      },
+      "pieces_slugs": [
+        "cognitive-os-over-chatbot",
+        "architecture-before-implementation",
+        "graph-database-rejection-sqlite",
+        "ai-models-as-fuel",
+        "subsystem-layering-pattern",
+        "certification-driven-development",
+        "zero-infrastructure-technology-strategy",
+        "eight-adrs-service-framework",
+        "architecture-guardian-ast-analysis",
+        "local-first-personal-ai",
+        "phase0-known-limitations",
+        "runtime-refactoring-discoveries",
+        "composition-root-pattern",
+        "rejecting-langchain-direct-contracts",
+        "no-placeholder-modules",
+        "governance-hierarchy-documentation",
+        "event-bus-no-direct-calls",
+        "runtime-cycle-execution-unit",
+        "cognitive-scheduler-decoupling",
+        "deterministic-kernel-boot-sequence",
+        "design-system-mission-control"
+      ]
+    }
+  ],
+  "pieces": [
+    {
+      "slug": "vacuous-success-bug-aeon",
+      "order": 1,
+      "title": "The Vacuous Success Bug: When Empty Plans Count as Achievements",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "DEBUGGING_DISCOVERY",
+      "content_type_display": "Debugging Discovery",
+      "category_group": "Debugging",
+      "status": "Fixed",
+      "date": "2026-08-11",
+      "topics": [
+        "cognitive-systems",
+        "planning",
+        "action-integrity",
+        "debugging",
+        "software-correctness"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "A Python truth-value edge case caused every user commitment to be silently filed as a completed achievement within 400 milliseconds, permanently poisoning the proactive follow-up pipeline.",
+      "source_file": "lab-content/AEON/001-vacuous-success-bug.md",
+      "source_file_basename": "001-vacuous-success-bug.md",
+      "technical_references": [
+        "apps/aeon/src/aeon/app/operator/operator.py:792",
+        "apps/aeon/src/aeon/app/planning/pipeline_stage.py:75",
+        "packages/aeon-planning/src/aeon/planning/formation.py:114",
+        "apps/aeon/src/aeon/app/planning/proactive/runtime.py:138",
+        "docs/decisions/0132-phase-t-action-integrity-and-commitment-durability.md",
+        "reports/behavioral-audit/BEHAVIORAL_INTEGRITY_AUDIT.md"
+      ],
+      "source_confidence": "HIGH — the root cause was traced directly to a specific line of code, confirmed by direct database inspection of the live Postgres store, and supported by a timestamped audit with exact duration measurements (370 ms from commitment to false `ACHIEVED`).\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "behavioral-integrity-audit-aeon",
+      "order": 2,
+      "title": "Scoring a Running AI System 3/10: The Behavioral Integrity Audit",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "POST_MORTEM",
+      "content_type_display": "Post-Mortem",
+      "category_group": "Post-Mortems",
+      "status": "Partial \\u2014 fixes applied, score moved to 6/10 as of Part 2 Final",
+      "date": "2026-08-11",
+      "topics": [
+        "cognitive-systems",
+        "evaluation",
+        "ai-assistants",
+        "honesty",
+        "behavioral-testing"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "A forensic audit of ÆON's running production instance — 22 live turns, real Gemini, real Postgres — scored it 3/10 as \"TOOL-LIKE,\" with a 75% false-success rate on action requests and zero proactive contacts in the system's entire lifetime.",
+      "source_file": "lab-content/AEON/002-behavioral-audit-three-out-of-ten.md",
+      "source_file_basename": "002-behavioral-audit-three-out-of-ten.md",
+      "technical_references": [
+        "reports/behavioral-audit/BEHAVIORAL_INTEGRITY_AUDIT.md",
+        "apps/aeon/src/aeon/app/operator/operator.py:792",
+        "apps/aeon/src/aeon/app/contributors/presence.py:174-182",
+        "packages/aeon-presence/src/aeon/presence/initiative.py",
+        "docs/decisions/0132-phase-t-action-integrity-and-commitment-durability.md",
+        "reports/part2-final/FINAL_COMPLETION_REPORT.md"
+      ],
+      "source_confidence": "HIGH — all claims are backed by direct database inspection, timestamped live turns, and code traces to specific lines. The audit explicitly separates what was measured from what was inferred.\n\n---",
+      "reading_time_minutes": 8
+    },
+    {
+      "slug": "sub-2b-model-benchmark-aeon",
+      "order": 3,
+      "title": "Benchmarking Six Sub-2B Language Models for On-Device Structured Intent Inference",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "EXPERIMENT",
+      "content_type_display": "Experiment",
+      "category_group": "Experiments",
+      "status": "Completed",
+      "date": "2026-08-06",
+      "topics": [
+        "llm-benchmarking",
+        "local-inference",
+        "model-selection",
+        "structured-output",
+        "gguf",
+        "llama-cpp"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "Six GGUF models (268M–1.7B parameters) were benchmarked identically for structured JSON intent inference on a CPU-only VPS target; Qwen2.5-1.5B-Instruct was the only candidate genuinely doing the task rather than failing safely.",
+      "source_file": "lab-content/AEON/003-sub-2b-model-benchmark.md",
+      "source_file_basename": "003-sub-2b-model-benchmark.md",
+      "technical_references": [
+        "docs/phases/phase-i3-model-selection.md` — full investigation",
+        "reports/i3-model-benchmark.json` — raw data (444 records)",
+        "apps/aeon/src/aeon/scripts/inference_model_benchmark.py",
+        "configs/inference.yaml",
+        "docs/phases/phase-i2-production-backend.md` — backend architecture"
+      ],
+      "source_confidence": "HIGH — all numbers are from actual benchmark runs recorded in `reports/i3-model-benchmark.json`. The methodology is fully documented including its limitations.\n\n---",
+      "reading_time_minutes": 7
+    },
+    {
+      "slug": "no-action-failure-investigation-aeon",
+      "order": 4,
+      "title": "Qwen2.5-1.5B''s No-Action Ceiling: When Prompt Engineering Stops Working",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "EXPERIMENT",
+      "content_type_display": "Experiment",
+      "category_group": "Experiments",
+      "status": "Completed \\u2014 Recommendation: Option B (execution safeguard)",
+      "date": "2026-08-08",
+      "topics": [
+        "llm-evaluation",
+        "model-capability",
+        "structured-inference",
+        "quantization",
+        "failure-analysis"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "A systematic investigation proved that Qwen2.5-1.5B-Instruct's 18.2% no-action accuracy is a genuine capability ceiling, not a prompting or quantization problem: the failure rate is identical at Q4 and Q8, and categories with the most explicit prompt coverage fail at the same 100% rate as categories never mentioned in the prompt at all.",
+      "source_file": "lab-content/AEON/004-no-action-capability-ceiling.md",
+      "source_file_basename": "004-no-action-capability-ceiling.md",
+      "technical_references": [
+        "docs/phases/phase-i4-2-production-readiness-investigation.md",
+        "reports/i4-2-quantization-comparison.json",
+        "reports/i4-2-supplementary-noaction.json",
+        "apps/aeon/src/aeon/app/inference/prompts.py",
+        "docs/decisions/0046-execution-permission-boundary.md` (PermissionBoundary)"
+      ],
+      "source_confidence": "HIGH — quantization comparison is byte-for-byte identical across matched records; failure taxonomy is based on direct inspection of all 52 samples; prompt-ceiling finding cross-references the actual system prompt text character by character.\n\n---",
+      "reading_time_minutes": 8
+    },
+    {
+      "slug": "benchmark-scorer-bugs-aeon",
+      "order": 5,
+      "title": "Three Scorer Bugs in a Single Benchmark: A Methodology Audit",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "DEBUGGING_DISCOVERY",
+      "content_type_display": "Debugging Discovery",
+      "category_group": "Debugging",
+      "status": "Completed \\u2014 bugs fixed, numbers corrected",
+      "date": "2026-08-07",
+      "topics": [
+        "benchmark-design",
+        "evaluation",
+        "scoring-methodology",
+        "llm-evaluation",
+        "correctness"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "A static analysis of a 123-generation benchmark run found three separate scorer bugs that were systematically biasing metrics in the lenient direction, including one that turned every complete call failure into a credited correct abstention.",
+      "source_file": "lab-content/AEON/005-benchmark-scorer-bugs.md",
+      "source_file_basename": "005-benchmark-scorer-bugs.md",
+      "technical_references": [
+        "apps/aeon/src/aeon/scripts/inference_model_benchmark.py` — `_score()",
+        "docs/phases/phase-i3-methodology-audit.md",
+        "docs/phases/phase-i3-scorer-corrections.md",
+        "reports/i3-closure-qwen-rerun-corrected.json",
+        "docs/phases/phase-i3-benchmark-certification.md"
+      ],
+      "source_confidence": "HIGH — bugs are traced to specific code paths, the impact is calculated from re-scoring the existing 123 generation records (not estimated), and the \"14 of 14 (100%)\" correction is verified by the certification pass.\n\n---",
+      "reading_time_minutes": 7
+    },
+    {
+      "slug": "segfault-llama-cpp-cancellation-aeon",
+      "order": 6,
+      "title": "A Segfault in llama.cpp from an Abandoned Generation Thread",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "DEBUGGING_DISCOVERY",
+      "content_type_display": "Debugging Discovery",
+      "category_group": "Debugging",
+      "status": "Fixed",
+      "date": "2026-08-05",
+      "topics": [
+        "llm-inference",
+        "concurrency",
+        "asyncio",
+        "native-code",
+        "debugging",
+        "llama-cpp"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "A cancellation design that signaled the event loop without waiting for the background thread to exit caused a process-level segmentation fault inside llama.cpp, because llama.cpp's native context is not safe for concurrent access.",
+      "source_file": "lab-content/AEON/006-segfault-llama-cpp-cancellation.md",
+      "source_file_basename": "006-segfault-llama-cpp-cancellation.md",
+      "technical_references": [
+        "packages/aeon-inference/src/aeon/inference/backends/llama_cpp_backend.py` — `LlamaCppBackend.generate()",
+        "docs/phases/phase-i2-production-backend.md` §4.1 \"Why per-token streaming, not one blocking call\", §7 \"Disclosed finding\"",
+        "packages/aeon-inference/tests/test_inference_llama_cpp_backend_real.py` — real-model cancellation test",
+        "packages/aeon-inference/tests/test_inference_llama_cpp_backend_fake.py` — `_FakeLlama` double"
+      ],
+      "source_confidence": "HIGH — the root cause is described in the implementation document, the specific code path is identified (`_internals.py`'s `decode`), the fix is present in the source, and the crash was reproducible before fix and absent after.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "benchmark-hang-monitoring-gap-aeon",
+      "order": 7,
+      "title": "The 12-Hour Benchmark Hang That Wasn''t: Monitoring vs. Work",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "DEBUGGING_DISCOVERY",
+      "content_type_display": "Debugging Discovery",
+      "category_group": "Debugging",
+      "status": "Closed \\u2014 progress logging added",
+      "date": "2026-08-06",
+      "topics": [
+        "process-supervision",
+        "observability",
+        "long-running-tasks",
+        "development-process"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "A benchmark that completed in 22 minutes was mistaken for a 12-hour hang because a separate background notification watcher silently failed to deliver its completion signal — the benchmark itself was fine throughout.",
+      "source_file": "lab-content/AEON/007-benchmark-hang-monitoring-gap.md",
+      "source_file_basename": "007-benchmark-hang-monitoring-gap.md",
+      "technical_references": [
+        "apps/aeon/src/aeon/scripts/inference_model_benchmark.py` — `_ProgressLogger",
+        "docs/phases/phase-i3-benchmark-hang-root-cause.md",
+        "reports/i3-model-benchmark.json"
+      ],
+      "source_confidence": "HIGH — the investigation has direct evidence: the output file timestamps, the `ps aux` result, and the second occurrence following the same pattern after the progress logging was added.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "rate-limit-health-signal-bug-aeon",
+      "order": 8,
+      "title": "Rate Limit Is Not a Health Signal: Fixing a Provider Cascade Failure",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "DEBUGGING_DISCOVERY",
+      "content_type_display": "Debugging Discovery",
+      "category_group": "Debugging",
+      "status": "Fixed",
+      "date": "2026-07-26",
+      "topics": [
+        "distributed-systems",
+        "llm-routing",
+        "rate-limiting",
+        "health-monitoring",
+        "gemini-api"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "Daily quota exhaustion (HTTP 429) was being treated identically to infrastructure failure (service unavailable), which marked the only available provider as UNHEALTHY and caused 22 of 40 turns to fail — even as the provider successfully served 134 requests in the same run.",
+      "source_file": "lab-content/AEON/008-rate-limit-health-signal-bug.md",
+      "source_file_basename": "008-rate-limit-health-signal-bug.md",
+      "technical_references": [
+        "packages/aeon-llm/src/aeon/llm/service/llm_service.py` — `_record_attempt_failure()",
+        "packages/aeon-llm/src/aeon/llm/router/strategy/health.py` — `HealthStrategy",
+        "packages/aeon-llm/src/aeon/llm/providers/litellm/client.py` — `_underlying_rate_limit()",
+        "reports/x2-stage-a-verification.md",
+        "docs/decisions/0083-llm-routing-strategy-and-health-monitoring.md"
+      ],
+      "source_confidence": "HIGH — the root cause is traced to specific code paths, the failure chain is documented step-by-step with actual request counts, and the before/after comparison used identical run conditions.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "ollama-removal-gemini-migration-aeon",
+      "order": 9,
+      "title": "Removing Ollama After 71 of 82 Soak Failures Were 'Timeout Connecting to Ollama'",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Implemented",
+      "date": "2026-07-22",
+      "topics": [
+        "architecture",
+        "dependencies",
+        "local-llm",
+        "cloud-migration",
+        "reliability"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "Ollama was removed entirely (no compatibility layer, no deprecated code path) after a 12-hour soak certification run revealed it was the cause of 86.6% of all turn failures — not by redesigning the embedding layer, but by routing it through the existing `LiteLLMProvider` abstraction to Gemini.",
+      "source_file": "lab-content/AEON/009-ollama-removal.md",
+      "source_file_basename": "009-ollama-removal.md",
+      "technical_references": [
+        "docs/decisions/0041-ollama-removal-gemini-migration.md",
+        "packages/aeon-llm/src/aeon/llm/providers/litellm/provider.py",
+        "configs/routing.yaml",
+        "packages/aeon-memory/src/aeon/memory/retrieval/semantic.py` — `SemanticRanker.min_similarity",
+        "reports/soak/m273-certification-12h/"
+      ],
+      "source_confidence": "HIGH — the soak failure rate is measured from a real 12-hour run. The code changes are documented in the ADR with specific file paths. The `min_similarity` recalibration gap is an acknowledged open item, not a resolved claim.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "destructive-test-database-interlock-aeon",
+      "order": 10,
+      "title": "When pytest Truncates Your Live Database: The Destructive Test Interlock",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "DEBUGGING_DISCOVERY",
+      "content_type_display": "Debugging Discovery",
+      "category_group": "Debugging",
+      "status": "Fixed",
+      "date": "2026-08-12",
+      "topics": [
+        "testing",
+        "databases",
+        "production-safety",
+        "developer-experience",
+        "pytest"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "`uv run pytest packages/aeon-planning/tests` truncated the live production Postgres database mid-session, wiping 3 goals, 26 episodes, and 3 plans while `aeon serve` was running — because `PostgresConnection()` defaults to the developer's live store when `AEON_DATABASE_URL` is unset.",
+      "source_file": "lab-content/AEON/010-destructive-test-database-interlock.md",
+      "source_file_basename": "010-destructive-test-database-interlock.md",
+      "technical_references": [
+        "conftest.py` (root) — `_is_disposable_database()` interlock",
+        "packages/aeon-planning/tests/conftest.py` — `TRUNCATE TABLE` statements",
+        "packages/aeon-storage/src/aeon/storage/postgres/connection.py` — `resolve_dsn()`, `DEFAULT_DSN",
+        "docs/decisions/0137-destructive-test-database-interlock.md"
+      ],
+      "source_confidence": "HIGH — both occurrences are documented with specific state before and after. The mechanism was directly observed in the second occurrence. The wrong-guard implementation is documented in the ADR as \"the same class of mistake as the bug it guards.\"\n\n---",
+      "reading_time_minutes": 7
+    },
+    {
+      "slug": "dependency-cycle-execution-planning-reflection-aeon",
+      "order": 11,
+      "title": "A Three-Package Dependency Cycle Undetected Until an Invariant Audit",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "DEBUGGING_DISCOVERY",
+      "content_type_display": "Debugging Discovery",
+      "category_group": "Debugging",
+      "status": "Fixed",
+      "date": "2026-08-21",
+      "topics": [
+        "software-architecture",
+        "dependency-management",
+        "monorepo",
+        "python",
+        "type-safety"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "A live three-package circular dependency (`aeon-execution → aeon-planning → aeon-reflection → aeon-execution`) existed undetected for weeks because no automated check verified the package dependency graph's acyclicity — until a dedicated architectural invariant audit found it, and a `typing.Protocol` broke it.",
+      "source_file": "lab-content/AEON/011-dependency-cycle-discovery.md",
+      "source_file_basename": "011-dependency-cycle-discovery.md",
+      "technical_references": [
+        "packages/aeon-reflection/src/aeon/reflection/metacognition/tool_memory_protocol.py",
+        "tests/certification/substrate/test_substrate_architecture_invariants.py",
+        "docs/decisions/0148-execution-planning-reflection-cycle-resolution.md",
+        "docs/audits/aeon-architectural-invariant-audit.md"
+      ],
+      "source_confidence": "HIGH — the cycle was confirmed at both the manifest and source-import level. The fix is present in the source. The enforcement test is a real running test. The cycle was also verified negative-control (reconstructed and detected correctly).\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "initiative-note-dead-cognition-aeon",
+      "order": 12,
+      "title": "The Initiative Note That Was Computed Every Turn and Dropped Before Rendering",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "DEBUGGING_DISCOVERY",
+      "content_type_display": "Debugging Discovery",
+      "category_group": "Debugging",
+      "status": "Fixed",
+      "date": "2026-08-11",
+      "topics": [
+        "cognitive-systems",
+        "debugging",
+        "software-integration",
+        "dead-code",
+        "ai-assistants"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "`initiative_note` — the instruction that would make ÆON initiate a topic or check-in — was computed on every eligible turn by `presence/initiative.py` and then silently dropped one statement before it could reach the prompt, for the system's entire lifetime.",
+      "source_file": "lab-content/AEON/012-initiative-note-dead-cognition.md",
+      "source_file_basename": "012-initiative-note-dead-cognition.md",
+      "technical_references": [
+        "apps/aeon/src/aeon/app/contributors/presence.py:174-182",
+        "packages/aeon-presence/src/aeon/presence/initiative.py",
+        "reports/behavioral-audit/BEHAVIORAL_INTEGRITY_AUDIT.md",
+        "docs/decisions/0132-phase-t-action-integrity-and-commitment-durability.md` T7/T8"
+      ],
+      "source_confidence": "HIGH — the drop site was identified directly in source code at a specific line. The fix was applied and verified with a live behavioral test (first proactive contact in system lifetime).\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "learning-amplifying-noise-aeon",
+      "order": 13,
+      "title": "'Learning Made Judgment Worse: Strength Reinforcement Promoted a Benchmark",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "DEBUGGING_DISCOVERY",
+      "content_type_display": "Debugging Discovery",
+      "category_group": "Debugging",
+      "status": "Identified \\u2014 remediation in progress",
+      "date": "2026-08-11",
+      "topics": [
+        "machine-learning",
+        "cognitive-systems",
+        "reinforcement",
+        "ai-assistants",
+        "feedback-loops"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "ÆON's learning system reinforced memory strength based on retrieval frequency, which promoted a benchmark test fixture called \"Meridian\" — accessed repeatedly during development testing — to the top of the system's project priority recommendations, above the user's real ongoing work.",
+      "source_file": "lab-content/AEON/013-learning-amplifying-noise.md",
+      "source_file_basename": "013-learning-amplifying-noise.md",
+      "technical_references": [
+        "packages/aeon-memory/src/aeon/memory/models.py` — `memory_strength",
+        "packages/aeon-learning/src/aeon/learning/store.py` — `LearningResultStore.list_results()",
+        "packages/aeon-memory/src/aeon/memory/retrieval/semantic.py` — retrieval ranking",
+        "reports/behavioral-audit/BEHAVIORAL_INTEGRITY_AUDIT.md",
+        "packages/aeon-memory/tests/` — Meridian fixture"
+      ],
+      "source_confidence": "HIGH — the recommendation \"Continue developing Meridian in Rust\" was recorded from a live interaction. The Meridian fixture is verifiable in the test codebase. The `list_results()` zero-callers finding is confirmed by grep. The mechanism (retrieval frequency → strength → ranking) is confirmed by reading `semantic.py` and `models.py`.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "world-perception-on-turn-path-design-aeon",
+      "order": 14,
+      "title": "'World Perception at 24 Microseconds: Designing an LLM-Free Ambient Awareness",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "TECHNICAL_DESIGN",
+      "content_type_display": "Technical Design",
+      "category_group": "System Design",
+      "status": "Implemented and benchmarked",
+      "date": "2026-07-27",
+      "topics": [
+        "systems-design",
+        "performance",
+        "context-awareness",
+        "git",
+        "ambient-computing"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "ÆON's world perception layer — which tracks filesystem, git state, and environment across 1,725 resources every 60 seconds — adds 24 µs to the turn-path (a snapshot read) while running the full 574 ms perception pass completely off the turn path in the background.",
+      "source_file": "lab-content/AEON/014-world-perception-design.md",
+      "source_file_basename": "014-world-perception-design.md",
+      "technical_references": [
+        "packages/aeon-perception/src/aeon/perception/loop.py` — `PerceptionLoop",
+        "packages/aeon-perception/src/aeon/perception/sensors/` — `fs.local`, `git.local",
+        "packages/aeon-perception/src/aeon/perception/assembler.py` — zero-growth assembly",
+        "apps/aeon/src/aeon/app/attention/frame.py` — turn-path snapshot read",
+        "reports/x3-step6-verification.md",
+        "configs/perception.yaml"
+      ],
+      "source_confidence": "HIGH — all numbers are from a real benchmark run (`reports/x3-step6-perception-bench.json`) against the actual ÆON repository (1,344 files, 328 directories, 50 commits). The index mtime verification was directly observed. The zero-growth property was measured across 10 passes.\n\n---",
+      "reading_time_minutes": 7
+    },
+    {
+      "slug": "latency-reduction-32s-to-5s-aeon",
+      "order": 15,
+      "title": "'From 32 Seconds to 5.4 Seconds: Tracing and Eliminating Latency in a 28-Package",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "EXPERIMENT",
+      "content_type_display": "Experiment",
+      "category_group": "Experiments",
+      "status": "Completed",
+      "date": "2026-07-26",
+      "topics": [
+        "performance",
+        "latency",
+        "llm-systems",
+        "tracing",
+        "optimization"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "Phase X.2 attribution tracing reduced first-token latency from 32,836 ms to 5,450 ms p50 by identifying that reasoning alone consumed 51% of total time — and addressing the compounding effects of retry loops, missing fallbacks, and uncapped contributor count.",
+      "source_file": "lab-content/AEON/015-latency-reduction-32s-to-5s.md",
+      "source_file_basename": "015-latency-reduction-32s-to-5s.md",
+      "technical_references": [
+        "reports/x2-stage-a-verification.md",
+        "reports/latency-attribution.md",
+        "CLAUDE.md` \"Measured Constraints\"",
+        "packages/aeon-observability/` — attribution event infrastructure",
+        "configs/routing.yaml` — embedding backup addition"
+      ],
+      "source_confidence": "HIGH — the before/after numbers are from real soak runs under identical conditions. The per-phase attribution data is from instrumented production turns. The p50 values in CLAUDE.md are dated 2026-07-26 and attributed to specific soak runs.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "litellm-hidden-fastapi-dependency-aeon",
+      "order": 16,
+      "title": "'litellm''s Undeclared fastapi Dependency: A Hidden Import That Broke Tool",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "DEBUGGING_DISCOVERY",
+      "content_type_display": "Debugging Discovery",
+      "category_group": "Debugging",
+      "status": "Fixed",
+      "date": "2026-08-11",
+      "topics": [
+        "dependencies",
+        "debugging",
+        "python-packaging",
+        "llm-tooling",
+        "litellm"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "`litellm.acompletion` with `tools=` failed for all providers as `APIConnectionError: No module named 'fastapi'`, because litellm conditionally imports fastapi and orjson when handling tool-calling responses — two packages litellm's own `pyproject.toml` does not declare as dependencies.",
+      "source_file": "lab-content/AEON/016-litellm-hidden-fastapi-dependency.md",
+      "source_file_basename": "016-litellm-hidden-fastapi-dependency.md",
+      "technical_references": [
+        "packages/aeon-llm/pyproject.toml",
+        "litellm/mcp_handler.py` — `import fastapi` conditional",
+        "litellm/main.py` — `_check_tool_call_supported()",
+        "CLAUDE.md` — \"litellm tool calling fix\""
+      ],
+      "source_confidence": "HIGH — the exact import path in litellm was traced from the stack trace. The fix was tested by adding the dependencies and confirming successful tool-calling responses.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "m5-voice-bugs-only-visible-live-aeon",
+      "order": 17,
+      "title": "'SPACE BAR Does Nothing: Four Real Bugs Found Only by Actually Running the",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "POST_MORTEM",
+      "content_type_display": "Post-Mortem",
+      "category_group": "Post-Mortems",
+      "status": "Fixed",
+      "date": "2026-08-14",
+      "topics": [
+        "debugging",
+        "voice-interfaces",
+        "browser",
+        "concurrency",
+        "full-stack"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "The M5 implementation was declared \"implemented\" with a browser UI showing `ONLINE` and `PRESS SPACE TO TALK` — but ONLINE was hardcoded JSX text that never checked the backend, and the spacebar had zero keydown handler anywhere in the codebase.",
+      "source_file": "lab-content/AEON/017-m5-voice-bugs-live-testing.md",
+      "source_file_basename": "017-m5-voice-bugs-live-testing.md",
+      "technical_references": [
+        "aeon-frontend/src/state/connection/store.tsx",
+        "aeon-frontend/src/interaction/VoiceController.tsx",
+        "apps/aeon/src/aeon/app/api_server.py` — `turn_lock`, `POST /voice/turn",
+        "packages/aeon-session/src/aeon/session/state.py` — `abort_turn()",
+        "docs/phases/phase-m5-1-runtime-integration-report.md"
+      ],
+      "source_confidence": "HIGH — every bug is documented with its root cause, reproduction steps, fix, and regression test (or explicit disclosure of why no automated test exists). The live browser verification is described in detail in the phase report.\n\n---",
+      "reading_time_minutes": 8
+    },
+    {
+      "slug": "architecture-freeze-decision-aeon",
+      "order": 18,
+      "title": "Architecture Freeze: When to Lock Down a Cognitive Substrate and Why",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "In effect",
+      "date": "2026-07-25",
+      "topics": [
+        "software-architecture",
+        "decision-making",
+        "engineering-process",
+        "cognitive-systems",
+        "maintenance"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "After implementing and certifying 17 packages over milestones M2.5–M4D, an architecture freeze was declared: no new packages, no new EventKind, no new ContributorPhase without a filed ADR — not because development stops, but because M5 (ambient/proactive) is the riskiest milestone and demands the most verified foundation.",
+      "source_file": "lab-content/AEON/018-architecture-freeze-decision.md",
+      "source_file_basename": "018-architecture-freeze-decision.md",
+      "technical_references": [
+        "docs/decisions/0082-architecture-freeze.md",
+        "docs/decisions/0148-execution-planning-reflection-cycle-resolution.md",
+        "docs/decisions/0147-evidence-confidence-extraction.md",
+        "CLAUDE.md` — \"What requires an ADR\" section",
+        "pre-m5-substrate-freeze` git tag"
+      ],
+      "source_confidence": "HIGH — the freeze decision and its rationale are fully documented in the ADR. The specific red-team findings that preceded the freeze are documented in the context section. The enforcement mechanism (ADR requirements) is documented in CLAUDE.md.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "aeon-monorepo-architecture-overview",
+      "order": 19,
+      "title": "28 Packages, One Acyclic Graph: Building a Personal AI as a Monorepo",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "TECHNICAL_DESIGN",
+      "content_type_display": "Technical Design",
+      "category_group": "System Design",
+      "status": "Active",
+      "date": "2026-07-25",
+      "topics": [
+        "architecture",
+        "monorepo",
+        "cognitive-systems",
+        "python",
+        "software-design"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "ÆON is structured as 28 independent Python packages in a uv workspace, organized into a six-layer dependency hierarchy enforced at the build level — so architectural violations are visible at import time, not at runtime months later.",
+      "source_file": "lab-content/AEON/019-monorepo-architecture-overview.md",
+      "source_file_basename": "019-monorepo-architecture-overview.md",
+      "technical_references": [
+        "README.md` — 28-subsystem architecture",
+        "packages/*/pyproject.toml",
+        "tests/certification/substrate/test_substrate_architecture_invariants.py",
+        "docs/decisions/0082-architecture-freeze.md",
+        "docs/decisions/0148-execution-planning-reflection-cycle-resolution.md",
+        "pyproject.toml` (root) — uv workspace configuration"
+      ],
+      "source_confidence": "HIGH — the package structure, dependency declarations, and enforcement test all exist in the repository. The hierarchy is documented in README.md with a visual diagram. The cycle detection test's accuracy was verified with a negative control.\n\n---",
+      "reading_time_minutes": 7
+    },
+    {
+      "slug": "gemini-quota-management-credential-pool-aeon",
+      "order": 20,
+      "title": "Managing a Free-Tier Gemini Quota Across 21 API Keys",
+      "project": "ÆON",
+      "project_slug": "aeon",
+      "content_type": "TECHNICAL_DESIGN",
+      "content_type_display": "Technical Design",
+      "category_group": "System Design",
+      "status": "Implemented",
+      "date": "2026-07-28",
+      "topics": [
+        "api-management",
+        "rate-limiting",
+        "cost-engineering",
+        "gemini",
+        "resource-constraints"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "ÆON operates on free-tier Gemini (500 req/day/project/model) using a credential pool across 21 independent Google Cloud projects, with a quota-reset strategy that accounts for the midnight Pacific reset time — not the developer's local time zone.",
+      "source_file": "lab-content/AEON/020-gemini-quota-management.md",
+      "source_file_basename": "020-gemini-quota-management.md",
+      "technical_references": [
+        "packages/aeon-llm/src/aeon/llm/credentials/pool.py` — `CredentialPool`, `gemini_pacific_daily_reset()",
+        "docs/decisions/0099-quota-aware-persisted-credential-cooldown.md",
+        "CLAUDE.md` — \"Measured Constraints\", \"Free Tier Quota\"",
+        "configs/bootstrap.yaml` — credential pool configuration",
+        ".env.example` — key pattern"
+      ],
+      "source_confidence": "HIGH — the 7.8 attempts/turn is a measured value from production soak runs. The quota accounting (500 req/day/project/model) is from Google's documented free tier. The key count (21 active) is from CLAUDE.md. The Pacific midnight reset is Google's documented behavior, implemented and verified via `zoneinfo`.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "leo-cognitive-os-architecture-vision",
+      "order": 1,
+      "title": "Designing a Cognitive Operating System: The LEO Architecture Vision",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Partial",
+      "date": "null",
+      "topics": [
+        "cognitive-os",
+        "systems-architecture",
+        "ai-infrastructure",
+        "operating-systems"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "LEO was designed as a Cognitive Operating System — an AI runtime modeled on OS primitives (kernel, scheduler, memory management, interrupt controller) rather than as an AI assistant or agent wrapper.",
+      "source_file": "lab-content/Leo/001-cognitive-os-architecture-vision.md",
+      "source_file_basename": "001-cognitive-os-architecture-vision.md",
+      "technical_references": [
+        "backend/app/cognition/kernel/core.py",
+        "backend/app/cognition/kernel/boot.py",
+        "backend/app/cognition/kernel/scheduler/core.py",
+        "backend/app/cognition/kernel/memory/core.py",
+        "backend/app/cognition/kernel/interconnect/core.py",
+        "backend/app/cognition/kernel/guardian/core.py",
+        "docs/00_VISION.md",
+        "docs/02_SYSTEM_ARCHITECTURE.md",
+        "docs/14_BOOT_SEQUENCE.md",
+        "backend/startup.log"
+      ],
+      "source_confidence": "HIGH — Direct implementation files, boot logs, and documentation all corroborate the described architecture.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "cmmu-cognitive-memory-management-unit",
+      "order": 2,
+      "title": "Building a Memory Management Unit for AI: The CMMU Design",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Partial",
+      "date": "null",
+      "topics": [
+        "memory-architecture",
+        "cognitive-os",
+        "ai-infrastructure",
+        "systems-design"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "LEO's CMMU applied OS-style memory management — address translation, protection, coherence, DMA, prefetch, and pressure monitoring — to AI cognitive memory, but 281 violations documented that the rest of the system bypassed it.",
+      "source_file": "lab-content/Leo/002-cmmu-as-memory-gatekeeper.md",
+      "source_file_basename": "002-cmmu-as-memory-gatekeeper.md",
+      "technical_references": [
+        "backend/app/cognition/kernel/memory/core.py",
+        "backend/app/cognition/kernel/memory/bus.py",
+        "backend/app/cognition/kernel/memory/api.py",
+        "docs/12_MEMORY_ARCHITECTURE.md",
+        "docs/06_DEPENDENCY_RULES.md",
+        "phase_28_x_2_violation_report.md"
+      ],
+      "source_confidence": "HIGH — CMMU files exist and are complete. Violation report is a primary document with 281 enumerated instances.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "architecture-guardian-drift-detection",
+      "order": 3,
+      "title": "Runtime Architecture Enforcement: Building an Architecture Guardian",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Partial",
+      "date": "null",
+      "topics": [
+        "architecture-governance",
+        "drift-detection",
+        "cognitive-os",
+        "design-enforcement"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "LEO built a runtime Architecture Guardian that subscribes to system events and validates architectural constraints in real time — but the guardian could only detect violations it was notified about, not the 281 pre-existing static violations in the codebase.",
+      "source_file": "lab-content/Leo/003-architecture-guardian-drift-detection.md",
+      "source_file_basename": "003-architecture-guardian-drift-detection.md",
+      "technical_references": [
+        "backend/app/cognition/kernel/guardian/core.py",
+        "docs/10_ARCHITECTURE_GUARDIAN.md",
+        "docs/05_ENGINEERING_RULES.md",
+        "phase_28_x_2_violation_report.md",
+        "ponytail_audit_report.txt"
+      ],
+      "source_confidence": "HIGH — Guardian implementation confirmed in source. Boot log confirms startup. Violation report provides specific evidence of what the guardian missed.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "281-architectural-violations-phase-28",
+      "order": 4,
+      "title": "281 Violations: What Happens When Architecture and Implementation Diverge",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "POST_MORTEM",
+      "content_type_display": "Post-Mortem",
+      "category_group": "Post-Mortems",
+      "status": "Documented",
+      "date": "null",
+      "topics": [
+        "architectural-debt",
+        "enforcement-gap",
+        "refactoring",
+        "system-design"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "A Phase 28 audit of the LEO codebase discovered 281 violations of the core CMMU architectural rule across the entire application layer, spanning every major module from API routers to cognition engines to proactive agents.",
+      "source_file": "lab-content/Leo/004-281-violation-debt-architecture-enforcement.md",
+      "source_file_basename": "004-281-violation-debt-architecture-enforcement.md",
+      "technical_references": [
+        "phase_28_x_2_violation_report.md",
+        "backend/app/cognition/kernel/memory/api.py",
+        "docs/06_DEPENDENCY_RULES.md",
+        "backend/app/kernel/kernel.py` (V004 — kernel itself violated the rule)"
+      ],
+      "source_confidence": "HIGH — Violation report is a primary document with 281 enumerated, file-level instances. The evidence is complete and specific.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "provider-platform-vendor-lock-prevention",
+      "order": 5,
+      "title": "Preventing AI Vendor Lock-In: The LEO Provider Platform Design",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Completed",
+      "date": "null",
+      "topics": [
+        "ai-provider-abstraction",
+        "vendor-independence",
+        "capability-routing",
+        "provider-failover"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "LEO built a Provider Platform that routes AI capability requests (chat, code, reasoning) to registered providers without any component outside the platform knowing which specific provider or model was used.",
+      "source_file": "lab-content/Leo/005-provider-platform-vendor-lock-prevention.md",
+      "source_file_basename": "005-provider-platform-vendor-lock-prevention.md",
+      "technical_references": [
+        "docs/09_DECISION_RECORDS.md` (ADR-001, ADR-002, ADR-003)",
+        "docs/11_PROVIDER_PLATFORM.md",
+        "docs/01_ARCHITECTURE_PRINCIPLES.md` (Principle 4: Provider Independence)",
+        "backend/REGRESSION_REPORT.md` (Issue B)",
+        "backend/startup.log"
+      ],
+      "source_confidence": "HIGH — Provider Platform startup confirmed in logs. Failover bug documented with symptoms, root cause, and fix. ADRs are explicit design decisions.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "gemini-json-array-vs-object-semantic-router",
+      "order": 6,
+      "title": "When Gemini Returns an Array Instead of an Object: A Semantic Router Bug",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "DEBUGGING_DISCOVERY",
+      "content_type_display": "Debugging Discovery",
+      "category_group": "Debugging",
+      "status": "Completed",
+      "date": "2026-06-22",
+      "topics": [
+        "llm-output-parsing",
+        "defensive-programming",
+        "semantic-routing",
+        "gemini-api"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "Gemini occasionally returned a single-item JSON array instead of a JSON object when routing complex prompts, causing the semantic router to crash with a \"list object has no attribute get\" error.",
+      "source_file": "lab-content/Leo/006-gemini-json-parsing-bug-semantic-router.md",
+      "source_file_basename": "006-gemini-json-parsing-bug-semantic-router.md",
+      "technical_references": [
+        "backend/app/services/semantic_router.py` (lines 68-72, approximate)",
+        "backend/REGRESSION_REPORT.md` (Issue A)"
+      ],
+      "source_confidence": "HIGH — Specific error message with timestamp, explicit fix description, and verified scenario reproduction all documented in the regression report.\n\n---",
+      "reading_time_minutes": 4
+    },
+    {
+      "slug": "provider-failover-model-name-injection-bug",
+      "order": 7,
+      "title": "Cross-Provider Failover Bug: Physical Model Names Lost in Abstraction",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "DEBUGGING_DISCOVERY",
+      "content_type_display": "Debugging Discovery",
+      "category_group": "Debugging",
+      "status": "Completed",
+      "date": "null",
+      "topics": [
+        "provider-failover",
+        "ai-routing",
+        "abstraction-leakage",
+        "debugging"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "LEO's multi-provider failover crashed with \"model must be provided\" errors because the ModelRouter passed abstract configuration parameters instead of concrete physical model names to fallback providers.",
+      "source_file": "lab-content/Leo/007-provider-failover-model-name-injection-bug.md",
+      "source_file_basename": "007-provider-failover-model-name-injection-bug.md",
+      "technical_references": [
+        "backend/REGRESSION_REPORT.md` (Issue B)",
+        "backend/startup.log` (model configuration section)"
+      ],
+      "source_confidence": "HIGH — Explicit root cause, fix, and artificial-trigger verification documented in regression report.\n\n---",
+      "reading_time_minutes": 4
+    },
+    {
+      "slug": "execution-graph-dag-cognitive-tasks",
+      "order": 8,
+      "title": "Replacing Sequential Execution with a DAG: The Cognitive Execution Graph",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Partial",
+      "date": "null",
+      "topics": [
+        "execution-graph",
+        "dag-architecture",
+        "parallel-execution",
+        "cognitive-os"
+      ],
+      "evidence_level": "medium",
+      "publishable": true,
+      "one_line_summary": "LEO replaced sequential cognitive task execution with a Directed Acyclic Graph (DAG) model to support speculative branching, parallel execution of independent capabilities, and warp engine hyper-scaling.",
+      "source_file": "lab-content/Leo/008-execution-graph-dag-cognitive-tasks.md",
+      "source_file_basename": "008-execution-graph-dag-cognitive-tasks.md",
+      "technical_references": [
+        "backend/app/cognition/kernel/scheduler/core.py",
+        "backend/app/cognition/kernel/scheduler/engines.py",
+        "backend/app/cognition/kernel/scheduler/policies.py",
+        "docs/13_EXECUTION_ARCHITECTURE.md",
+        "docs/09_DECISION_RECORDS.md` (ADR-001)"
+      ],
+      "source_confidence": "MEDIUM — Scheduler implementation confirmed. Full end-to-end execution graph integration not confirmed by available evidence.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "four-tier-cognitive-memory-model",
+      "order": 9,
+      "title": "A Four-Tier Cognitive Memory Model: Working, Episodic, Semantic, and More",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Partial",
+      "date": "null",
+      "topics": [
+        "memory-architecture",
+        "cognitive-ai",
+        "episodic-memory",
+        "semantic-memory"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "LEO defined a four-tier cognitive memory model (Working, Recent, Episodic, Semantic) with lifecycle operations (promotion, demotion, consolidation, prefetch, garbage collection) managed by a dedicated Memory Intelligence subsystem.",
+      "source_file": "lab-content/Leo/009-four-tier-memory-model-ai.md",
+      "source_file_basename": "009-four-tier-memory-model-ai.md",
+      "technical_references": [
+        "docs/12_MEMORY_ARCHITECTURE.md",
+        "backend/app/cognition/episodic/",
+        "backend/app/cognition/semantic/",
+        "backend/app/cognition/consolidation/",
+        "backend/app/cognition/retrieval/",
+        "backend/app/cognition/working_memory/",
+        "backend/app/cognition/decay/"
+      ],
+      "source_confidence": "HIGH — Architecture documented, implementation exists, unit tests pass. Direct database access (violations) confirmed by audit.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "mock-stub-proliferation-incomplete-integration",
+      "order": 10,
+      "title": "Mock Proliferation: When 100+ Stub Implementations Signal Incomplete Integration",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ENGINEERING_NOTE",
+      "content_type_display": "Engineering Note",
+      "category_group": "Engineering Notes",
+      "status": "Documented",
+      "date": "null",
+      "topics": [
+        "testing-strategy",
+        "mock-overuse",
+        "integration-debt",
+        "codebase-health"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "The LEO backend audit results revealed extensive use of stub and mock implementations throughout the application layer — not just in tests, but in production code — indicating that many components were architecturally shaped but not functionally integrated.",
+      "source_file": "lab-content/Leo/010-mock-stub-proliferation-large-codebase.md",
+      "source_file_basename": "010-mock-stub-proliferation-large-codebase.md",
+      "technical_references": [
+        "backend/audit_results.txt",
+        "backend/app/execution/adapters/` (all stub files)",
+        "backend/app/personality/expression/manager.py",
+        "backend/app/research/validator.py",
+        "backend/app/kernel/diagnostics.py"
+      ],
+      "source_confidence": "HIGH — Audit output directly references file paths, line numbers, and code content. Evidence is specific and traceable.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "test-suite-297-passing-11-failing",
+      "order": 11,
+      "title": "297 Passing, 11 Failing: What the Test Suite Reveals About Architecture Maturity",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ENGINEERING_NOTE",
+      "content_type_display": "Engineering Note",
+      "category_group": "Engineering Notes",
+      "status": "Documented",
+      "date": "null",
+      "topics": [
+        "test-engineering",
+        "test-failures",
+        "architecture-maturity",
+        "event-bus-contract"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "LEO's test suite ran 308 tests with 297 passing and 11 failing; the failures concentrated in event bus contract mismatches (wrong event topic names) and mock infrastructure gaps (add_mock_goal not implemented), revealing a disconnect between subsystem tests and integration-level event contracts.",
+      "source_file": "lab-content/Leo/011-test-suite-297-passing-11-failing.md",
+      "source_file_basename": "011-test-suite-297-passing-11-failing.md",
+      "technical_references": [
+        "backend/test_results.txt",
+        "backend/app/decision/tests/test_manager.py",
+        "backend/app/planning/tests/test_manager.py",
+        "backend/app/monitoring/tests/test_manager.py",
+        "backend/app/proactive/goal_drift/tests/test_goal_drift.py",
+        "backend/app/certification/tests/test_certification.py"
+      ],
+      "source_confidence": "HIGH — Specific failure tracebacks with file names, line numbers, and assertion values are in the test output file.\n\n---",
+      "reading_time_minutes": 4
+    },
+    {
+      "slug": "yagni-violations-single-implementation-interfaces",
+      "order": 12,
+      "title": "YAGNI Violations: 36 Single-Implementation Interfaces and the Cost of Over-Engineering",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ENGINEERING_NOTE",
+      "content_type_display": "Engineering Note",
+      "category_group": "Engineering Notes",
+      "status": "Documented",
+      "date": "null",
+      "topics": [
+        "yagni",
+        "over-engineering",
+        "interface-design",
+        "code-simplicity"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "A static analysis audit identified 36 interface abstractions in LEO's codebase that had only one implementation — and 3 with zero implementations — representing YAGNI violations that added 754 lines of unnecessary abstraction code.",
+      "source_file": "lab-content/Leo/012-yagni-violations-interface-over-engineering.md",
+      "source_file_basename": "012-yagni-violations-interface-over-engineering.md",
+      "technical_references": [
+        "ponytail_audit_report.txt",
+        "backend/app/cognition/kernel/services.py",
+        "backend/app/skills/repositories/interfaces.py",
+        "backend/app/engineering/interfaces.py"
+      ],
+      "source_confidence": "HIGH — Audit report enumerates specific files and violation types. The -754 line count is a computed estimate.\n\n---",
+      "reading_time_minutes": 4
+    },
+    {
+      "slug": "interconnect-network-on-chip-ai-os",
+      "order": 13,
+      "title": "Network-on-Chip for AI: Building an OS Interconnect Between Cognitive Subsystems",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Completed",
+      "date": "null",
+      "topics": [
+        "interconnect",
+        "network-on-chip",
+        "event-bus",
+        "cognitive-os",
+        "zero-bypass"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "LEO implemented a Network-on-Chip inspired communication bus for its cognitive subsystems, providing P2P, multicast, and broadcast messaging with traffic management (flow control, congestion control, backpressure), QoS, reliability, and a dead-letter queue.",
+      "source_file": "lab-content/Leo/013-interconnect-network-on-chip-for-ai.md",
+      "source_file_basename": "013-interconnect-network-on-chip-for-ai.md",
+      "technical_references": [
+        "backend/app/cognition/kernel/interconnect/core.py",
+        "backend/app/cognition/kernel/interconnect/delivery.py",
+        "backend/app/cognition/kernel/interconnect/traffic.py",
+        "backend/app/cognition/kernel/interconnect/reliability.py",
+        "docs/05_ENGINEERING_RULES.md` (Rule 5)",
+        "backend/audit_interconnect_certification.py"
+      ],
+      "source_confidence": "HIGH — Full implementation in source. Boot registration confirmed in `main.py`. Dedicated audit files confirm explicit certification testing.\n\n---",
+      "reading_time_minutes": 4
+    },
+    {
+      "slug": "atomic-boot-sequence-with-rollback",
+      "order": 14,
+      "title": "Atomic Boot Sequence with Rollback: Designing a Fail-Safe OS Startup",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Completed",
+      "date": "null",
+      "topics": [
+        "boot-sequence",
+        "atomic-operations",
+        "fault-recovery",
+        "cognitive-os",
+        "dependency-management"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "LEO's Cognitive OS boot sequence starts services in topological dependency order and performs atomic rollback — stopping all previously started services in reverse order — if any critical service fails to start.",
+      "source_file": "lab-content/Leo/014-boot-sequence-atomic-rollback.md",
+      "source_file_basename": "014-boot-sequence-atomic-rollback.md",
+      "technical_references": [
+        "backend/app/cognition/kernel/boot.py",
+        "backend/app/cognition/kernel/resolver.py",
+        "backend/app/main.py",
+        "docs/14_BOOT_SEQUENCE.md",
+        "backend/startup.log"
+      ],
+      "source_confidence": "HIGH — Boot sequence implementation confirmed. Startup log provides timing and boot event trace. The non-critical error is directly observed in the log.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "regression-50-scenarios-fast-path-routing",
+      "order": 15,
+      "title": "'50 Regression Scenarios and a 9ms Fast Path: How LEO Validated its Routing",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "EXPERIMENT",
+      "content_type_display": "Experiment",
+      "category_group": "Experiments",
+      "status": "Completed",
+      "date": "2026-06-22",
+      "topics": [
+        "regression-testing",
+        "intent-routing",
+        "performance",
+        "fast-path-optimization"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "LEO ran a 50-scenario regression suite covering intent routing, LangGraph node execution, multi-provider failover, memory pipelines, and edge cases — passing 49 with 1 expected validation error — and documented a 9ms fast path for common greeting patterns.",
+      "source_file": "lab-content/Leo/015-regression-testing-50-scenarios-fast-path.md",
+      "source_file_basename": "015-regression-testing-50-scenarios-fast-path.md",
+      "technical_references": [
+        "backend/REGRESSION_REPORT.md",
+        "backend/app/services/semantic_router.py` (fixed during regression)"
+      ],
+      "source_confidence": "HIGH — Regression report is a primary document with per-scenario verdicts, timing data, and log verification statements.\n\n---",
+      "reading_time_minutes": 4
+    },
+    {
+      "slug": "architecture-constitution-preventing-drift",
+      "order": 16,
+      "title": "Writing an Architecture Constitution: LEO''s Approach to Preventing Drift",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Completed",
+      "date": "null",
+      "topics": [
+        "architecture-governance",
+        "engineering-culture",
+        "architecture-decision-records",
+        "constitution"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "LEO maintained a formal Architecture Constitution (14 numbered documents) establishing immutable principles, layer rules, component ownership, engineering rules, and decision records — an attempt to encode architectural intent in a form that could be enforced both culturally and programmatically.",
+      "source_file": "lab-content/Leo/016-deliberate-architecture-constitution.md",
+      "source_file_basename": "016-deliberate-architecture-constitution.md",
+      "technical_references": [
+        "backend/docs/` (all 14 documents)",
+        "docs/09_DECISION_RECORDS.md` (ADR records)",
+        "docs/10_ARCHITECTURE_GUARDIAN.md"
+      ],
+      "source_confidence": "HIGH — All 14 documents confirmed present. ADR records are specific. The gap between Constitution and codebase is evidenced by the violation report.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "43-cognition-subsystems-ai-cognitive-layer",
+      "order": 17,
+      "title": "43 Cognition Subsystems: The Scope and Structure of a Cognitive AI Layer",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Partial",
+      "date": "null",
+      "topics": [
+        "cognitive-architecture",
+        "ai-subsystems",
+        "metacognition",
+        "self-modeling"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "LEO's cognition layer contained 43 distinct subsystems covering adaptive intelligence, causal reasoning, metacognition, trust modeling, risk assessment, conflict resolution, self-modeling, identity, and work rhythm analysis.",
+      "source_file": "lab-content/Leo/017-43-cognition-subsystems-depth.md",
+      "source_file_basename": "017-43-cognition-subsystems-depth.md",
+      "technical_references": [
+        "backend/app/cognition/` (all 43 subdirectories)",
+        "backend/app/cognition/self/blind_spot.py",
+        "backend/app/cognition/meta/belief_revision.py",
+        "backend/app/cognition/causal/graph_writer.py",
+        "backend/test_results.txt` (cognition test results)"
+      ],
+      "source_confidence": "HIGH — Directory structure confirmed. Test results confirmed. Violation counts from audit report.\n\n---",
+      "reading_time_minutes": 4
+    },
+    {
+      "slug": "langgraph-conversational-state-machines",
+      "order": 18,
+      "title": "Using LangGraph for Conversational State Machines in LEO",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ENGINEERING_NOTE",
+      "content_type_display": "Engineering Note",
+      "category_group": "Engineering Notes",
+      "status": "Completed",
+      "date": "null",
+      "topics": [
+        "langgraph",
+        "state-machines",
+        "conversational-ai",
+        "node-routing"
+      ],
+      "evidence_level": "medium",
+      "publishable": true,
+      "one_line_summary": "LEO used LangGraph to implement conversational execution as a state machine with distinct nodes (ChatNode, CodingNode, FastChatNode, memory management nodes), routing user requests to the appropriate node based on intent classification.",
+      "source_file": "lab-content/Leo/018-langgraph-conversational-state-machines.md",
+      "source_file_basename": "018-langgraph-conversational-state-machines.md",
+      "technical_references": [
+        "backend/requirements.txt` (langgraph dependency)",
+        "backend/REGRESSION_REPORT.md` (Sections B and C)",
+        "backend/app/conversation/execution/` directory",
+        "backend/app/services/semantic_router.py"
+      ],
+      "source_confidence": "MEDIUM — LangGraph usage confirmed through requirements and regression report. Internal graph structure not directly examined.\n\n---",
+      "reading_time_minutes": 4
+    },
+    {
+      "slug": "deprecated-gemini-sdk-startup-warning",
+      "order": 19,
+      "title": "Silent Deprecation: Discovering a Dead SDK Through Startup Warnings",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "DEBUGGING_DISCOVERY",
+      "content_type_display": "Debugging Discovery",
+      "category_group": "Debugging",
+      "status": "Documented",
+      "date": "2026-06-28",
+      "topics": [
+        "sdk-deprecation",
+        "startup-diagnostics",
+        "dependency-management",
+        "gemini-api"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "LEO's startup log revealed a `FutureWarning` on every boot: `google.generativeai` (the Gemini Python SDK) was deprecated in favor of `google.genai`, with a migration required before the old package was removed.",
+      "source_file": "lab-content/Leo/019-deprecated-sdk-gemini-startup-warning.md",
+      "source_file_basename": "019-deprecated-sdk-gemini-startup-warning.md",
+      "technical_references": [
+        "backend/startup.log` (lines 22-30)",
+        "backend/requirements.txt"
+      ],
+      "source_confidence": "HIGH — Deprecation warning directly observed in startup log. Requirements file confirms the deprecated package.\n\n---",
+      "reading_time_minutes": 3
+    },
+    {
+      "slug": "225kb-models-monolith-sqlalchemy",
+      "order": 20,
+      "title": "The 225KB models.py: When a Single File Becomes the Data Model",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "ENGINEERING_NOTE",
+      "content_type_display": "Engineering Note",
+      "category_group": "Engineering Notes",
+      "status": "Documented",
+      "date": "null",
+      "topics": [
+        "code-organization",
+        "monolith",
+        "sqlalchemy",
+        "data-modeling",
+        "technical-debt"
+      ],
+      "evidence_level": "medium",
+      "publishable": true,
+      "one_line_summary": "LEO's `backend/app/models.py` grew to 225KB — a single-file SQLAlchemy model definition containing the entire data model for the system, indicating that the data layer evolved without decomposition into domain modules.",
+      "source_file": "lab-content/Leo/020-225kb-models-monolith.md",
+      "source_file_basename": "020-225kb-models-monolith.md",
+      "technical_references": [
+        "backend/app/models.py` (225KB)"
+      ],
+      "source_confidence": "MEDIUM — File size confirmed. Content not directly read. Inference based on size and project structure.\n\n---",
+      "reading_time_minutes": 3
+    },
+    {
+      "slug": "scratch-migration-workers-iterative-attempts",
+      "order": 21,
+      "title": "Four Migration Workers: Iterative Attempts at Fixing 281 Violations",
+      "project": "LEO",
+      "project_slug": "leo",
+      "content_type": "BUILD_LOG",
+      "content_type_display": "Build Log",
+      "category_group": "Build Logs",
+      "status": "Incomplete",
+      "date": "null",
+      "topics": [
+        "migration",
+        "iterative-development",
+        "architectural-debt",
+        "debugging"
+      ],
+      "evidence_level": "medium",
+      "publishable": true,
+      "one_line_summary": "The LEO root directory contained four successive migration worker scripts (`scratch_migration_worker.py` through `scratch_migration_worker_4.py`), each representing a separate attempt to programmatically migrate the 281 CMMU violation instances.",
+      "source_file": "lab-content/Leo/021-scratch-migration-workers-iterative-attempts.md",
+      "source_file_basename": "021-scratch-migration-workers-iterative-attempts.md",
+      "technical_references": [
+        "/home/ashish/Leo/scratch_migration_worker.py",
+        "/home/ashish/Leo/scratch_migration_worker_2.py",
+        "/home/ashish/Leo/scratch_migration_worker_3.py",
+        "/home/ashish/Leo/scratch_migration_worker_4.py",
+        "phase_28_x_2_violation_report.md"
+      ],
+      "source_confidence": "MEDIUM — File existence confirmed in directory listing. File contents not read. Inference based on naming conventions and project context.\n\n---",
+      "reading_time_minutes": 3
+    },
+    {
+      "slug": "cognitive-os-over-chatbot",
+      "order": 1,
+      "title": "Why VANI Is Not a Chatbot: Designing a Cognitive Operating System",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Active \\u2014 Phase 0 completed, Phase 1 in progress",
+      "date": "2026-07",
+      "topics": [
+        "cognitive-architecture",
+        "system-design",
+        "ai-philosophy",
+        "personal-ai",
+        "operating-systems"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI is explicitly designed as a continuously running Cognitive Operating System (not a chatbot), governed by a frozen Vision document that prohibits chatbot-style features from becoming the architecture's identity.",
+      "source_file": "lab-content/Vani/001-cognitive-os-over-chatbot.md",
+      "source_file_basename": "001-cognitive-os-over-chatbot.md",
+      "technical_references": [
+        "docs/vision/VISION.md` — Frozen Vision (Architecture Constitution)",
+        "docs/architecture/FOUNDATION.md` — Architectural Laws, specifically Law 9",
+        "docs/architecture/KERNEL.md` — Kernel architecture",
+        "docs/architecture/RUNTIME.md` — Runtime execution model",
+        "docs/phases/phase0/OVERVIEW.md` — What was and wasn't built in Phase 0",
+        "README.md` — \"No Placeholder Modules\" principle"
+      ],
+      "source_confidence": "HIGH\n\nThe Vision and Foundation documents are explicit, detailed, and the project structure (Phase 0 building zero cognitive features) directly confirms the architectural philosophy was enacted, not just stated.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "architecture-before-implementation",
+      "order": 2,
+      "title": "'Architecture Before Implementation: How Phase 0 Produced No Features and Why",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ENGINEERING_NOTE",
+      "content_type_display": "Engineering Note",
+      "category_group": "Engineering Notes",
+      "status": "Completed (Phase 0)",
+      "date": "2026",
+      "topics": [
+        "software-architecture",
+        "engineering-process",
+        "technical-discipline",
+        "cognitive-systems"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "Phase 0 delivered a fully operational Cognitive Operating System foundation with zero user-facing cognitive features, deliberately enforcing the principle that infrastructure always precedes functionality.",
+      "source_file": "lab-content/Vani/002-architecture-before-implementation.md",
+      "source_file_basename": "002-architecture-before-implementation.md",
+      "technical_references": [
+        "docs/phases/phase0/IMPLEMENTATION_REPORT.md` — Full component list",
+        "docs/phases/phase0/CHANGELOG.md` — Build sequence",
+        "docs/phases/phase0/CERTIFICATION.md` — Certification results",
+        "docs/phases/phase0/LESSONS_LEARNED.md` — Retrospective",
+        "docs/architecture/FOUNDATION.md` — Law 1 and Law 8",
+        "src/certification/` — Certification framework source"
+      ],
+      "source_confidence": "HIGH\n\nPhase 0 completion is documented by both the certification results and the source code structure. The lessons learned document explicitly reflects on what was discovered during implementation.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "graph-database-rejection-sqlite",
+      "order": 3,
+      "title": "Why I Rejected Every Graph Database and Used SQLite Instead",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Decided \\u2014 July 2026",
+      "date": "2026-07",
+      "topics": [
+        "databases",
+        "graph-databases",
+        "sqlite",
+        "knowledge-graphs",
+        "technology-selection"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "After evaluating Kuzu, Neo4j, Qdrant, and other specialized databases, VANI uses SQLite with property graph tables (nodes + edges) for its knowledge graph — because the graph will contain ~10K–100K nodes across decades, which SQLite handles trivially with zero operational overhead.",
+      "source_file": "lab-content/Vani/003-graph-database-rejection.md",
+      "source_file_basename": "003-graph-database-rejection.md",
+      "technical_references": [
+        "docs/architecture/TECHNOLOGY_STRATEGY.md` — Section 5.5 (property graph), 5.4 (sqlite-vec), 19.1 (rejected technologies)",
+        "The 7-question technology framework (Section 2.1)",
+        "Performance targets: memory retrieval < 100ms, PCM query < 20ms (Section 11.1)",
+        "Storage technology summary table (Section 5.8)"
+      ],
+      "source_confidence": "HIGH\n\nThe rejection decisions are explicitly documented in the canonical Technology Strategy document, including the specific reasons for each rejection (Kuzu: orphan risk; Neo4j: JVM server; Qdrant: separate process). The conflict with prior architecture documents is explicitly acknowledged.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "ai-models-as-fuel",
+      "order": 4,
+      "title": "AI Models Are Fuel, Not Architecture: The Model-Independent Cognitive Design",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Canonical \\u2014 July 2026",
+      "date": "2026-07",
+      "topics": [
+        "ai-architecture",
+        "llm-integration",
+        "model-independence",
+        "cognitive-systems",
+        "provider-abstraction"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI's AI strategy separates cognitive identity (stored in data) from computational substrate (AI models), so that any model can be swapped without losing personality, memory, knowledge, or behavioral continuity.",
+      "source_file": "lab-content/Vani/004-ai-models-as-fuel.md",
+      "source_file_basename": "004-ai-models-as-fuel.md",
+      "technical_references": [
+        "docs/architecture/AI_MODELS.md` — Full AI strategy (1,281 lines; CANONICAL)",
+        "docs/architecture/TECHNOLOGY_STRATEGY.md` — Section 4 (AI Technology Stack)",
+        "docs/architecture/FOUNDATION.md` — Law 9",
+        "docs/architecture/AI_MODELS.md` — Section 19 (Fine-Tuning Strategy)",
+        "docs/architecture/AI_MODELS.md` — Section 22 (Model Upgrade Strategy)",
+        "docs/architecture/AI_MODELS.md` — Section 23 (Provider Independence Strategy)"
+      ],
+      "source_confidence": "HIGH\n\nThe AI strategy is detailed (1,281 lines), explicitly marked canonical, and internally consistent with the Foundation laws. The `AIPort` protocol code example is concrete.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "subsystem-layering-pattern",
+      "order": 5,
+      "title": "\"The Subsystem Pattern: Foundation \\u2192 Context \\u2192 State Machine \\u2192\\",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Established \\u2014 used across all Phase 0 subsystems",
+      "date": "2026",
+      "topics": [
+        "software-architecture",
+        "design-patterns",
+        "separation-of-concerns",
+        "component-design"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "Every VANI subsystem is internally decomposed into six layers (Foundation, Context, State Machine, Engine, Executor, Orchestrator), providing consistent ownership boundaries and eliminating the most common architectural coupling problems.",
+      "source_file": "lab-content/Vani/005-subsystem-layering-pattern.md",
+      "source_file_basename": "005-subsystem-layering-pattern.md",
+      "technical_references": [
+        "docs/phases/phase0/IMPLEMENTATION_REPORT.md` — Complete subsystem listing",
+        "docs/phases/phase0/LESSONS_LEARNED.md` — Sections on passive storage, state machine ownership, engine coordination",
+        "docs/phases/phase0/CHANGELOG.md` — Version 0.6.0 (Runtime refactoring details)",
+        "src/runtime/` — Runtime source directory structure"
+      ],
+      "source_confidence": "HIGH\n\nThe pattern is explicitly documented across multiple phase documents. The Runtime refactoring is specifically recorded in the CHANGELOG, confirming the pattern was refined through practice.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "certification-driven-development",
+      "order": 6,
+      "title": "Certification vs Testing: Building a System That Validates Its Own Architecture",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ENGINEERING_NOTE",
+      "content_type_display": "Engineering Note",
+      "category_group": "Engineering Notes",
+      "status": "Implemented \\u2014 Phase 0 certification passed",
+      "date": "2026",
+      "topics": [
+        "certification",
+        "testing-philosophy",
+        "software-quality",
+        "static-analysis",
+        "ast-analysis"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI uses \"certification\" (not unit testing) as its primary quality mechanism — an executable framework that validates architectural compliance, subsystem integration, and runtime behavior, including AST-based static analysis of the repository's own structure.",
+      "source_file": "lab-content/Vani/006-certification-driven-development.md",
+      "source_file_basename": "006-certification-driven-development.md",
+      "technical_references": [
+        "docs/phases/phase0/CERTIFICATION.md` — Full Phase 0 certification report",
+        "docs/architecture/CERTIFICATION.md` — Certification architecture",
+        "src/certification/` — Certification framework source",
+        "certifications/` — Phase-specific certification packages",
+        "docs/phases/phase0/LESSONS_LEARNED.md` — Evidence and PASS/FAIL lessons"
+      ],
+      "source_confidence": "HIGH\n\nCertification results are documented (6 suites, all PASS, 1 hour runtime). The AST-based architecture validation is confirmed across multiple documents. The lessons about its limitations are self-acknowledged.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "zero-infrastructure-technology-strategy",
+      "order": 7,
+      "title": "Zero Infrastructure: Designing a 50-Year Personal AI with 15 Dependencies",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Canonical \\u2014 July 2026",
+      "date": "2026-07",
+      "topics": [
+        "technology-strategy",
+        "infrastructure",
+        "longevity",
+        "dependency-management",
+        "sqlite"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI's entire persistent state lives in one directory of SQLite files and YAML configs, targeting 15 total external dependencies after 9 phases — because every additional dependency is a 50-year maintenance commitment.",
+      "source_file": "lab-content/Vani/007-zero-infrastructure-strategy.md",
+      "source_file_basename": "007-zero-infrastructure-strategy.md",
+      "technical_references": [
+        "docs/architecture/TECHNOLOGY_STRATEGY.md` — Full 1,093-line technology strategy",
+        "Section 2.1 — 7-question technology evaluation framework",
+        "Section 5.8 — Storage technology summary table",
+        "Section 11.1 — Performance targets",
+        "Section 11.3 — Memory growth projections (Year 1 to Year 50)",
+        "Section 19 — 30+ explicitly rejected technologies"
+      ],
+      "source_confidence": "HIGH\n\nThe technology strategy is detailed, internally consistent, and explicitly justified. The storage technology summary table and rejected technologies section are comprehensive. The \"50 GB lifetime\" projection with explicit assumptions (3–5 conversations/day, ~500 tokens/conversation) is quantitatively grounded.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "eight-adrs-service-framework",
+      "order": 8,
+      "title": "Eight ADRs in Phase 1: What Every Service Framework Decision Reveals",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Accepted \\u2014 Phase 1 in progress",
+      "date": "2026",
+      "topics": [
+        "architectural-decision-records",
+        "service-framework",
+        "dependency-injection",
+        "lifecycle-management",
+        "engineering-governance"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "Phase 1 produced eight formal Architectural Decision Records documenting why VANI chose a unified service framework, centralized configuration, structured logging, unified error hierarchy, kernel-controlled registration, kernel-orchestrated lifecycle, event-driven integration, and constructor-based dependency injection — each with explicit alternatives considered and rejected.",
+      "source_file": "lab-content/Vani/008-eight-adrs-service-framework.md",
+      "source_file_basename": "008-eight-adrs-service-framework.md",
+      "technical_references": [
+        "docs/adr/ADR-001-service-framework.md` through `ADR-008-dependency-injection.md",
+        "docs/adr/README.md` — ADR process and governance",
+        "src/common/exceptions/base.py` — Implemented exception hierarchy",
+        "src/kernel/exceptions.py` — Kernel exception extension",
+        "docs/architecture/FOUNDATION.md` — Laws referenced in rejection reasoning"
+      ],
+      "source_confidence": "HIGH\n\nAll 8 ADR files are present, consistent, and the exception hierarchy is confirmed in source code. The documents follow a consistent template with genuine technical content in each section.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "architecture-guardian-ast-analysis",
+      "order": 9,
+      "title": "The Guardian: Using AST Analysis to Make Architecture Self-Validating",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ENGINEERING_NOTE",
+      "content_type_display": "Engineering Note",
+      "category_group": "Engineering Notes",
+      "status": "Implemented \\u2014 Phase 0",
+      "date": "2026",
+      "topics": [
+        "static-analysis",
+        "ast-analysis",
+        "architecture-enforcement",
+        "software-quality",
+        "tooling"
+      ],
+      "evidence_level": "medium",
+      "publishable": true,
+      "one_line_summary": "VANI includes an \"Architecture Guardian\" subsystem that continuously validates the repository's own structural correctness at runtime using static AST analysis — enforcing dependency rules, naming conventions, layer boundaries, and documentation requirements.",
+      "source_file": "lab-content/Vani/009-architecture-guardian-ast.md",
+      "source_file_basename": "009-architecture-guardian-ast.md",
+      "technical_references": [
+        "src/runtime/guardian/` — Architecture Guardian source",
+        "docs/architecture/ARCHITECTURE_GUARDIAN.md` — Guardian architecture specification",
+        "docs/phases/phase0/CHANGELOG.md` — v0.5.0 and v0.9.0 (Guardian and AST improvements)",
+        "docs/phases/phase0/CERTIFICATION.md` — Architecture certification suite scope",
+        "docs/phases/phase0/KNOWN_LIMITATIONS.md` — Guardian limitations section"
+      ],
+      "source_confidence": "MEDIUM\n\nThe AST-based analysis is confirmed by multiple documents. However, the specific validation rules encoded in the Rule Registry were not directly inspected in source code. The capabilities are established from documentation; the implementation depth is inferred.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "local-first-personal-ai",
+      "order": 10,
+      "title": "Building an AI That Lasts a Lifetime: The Case for Local-First Personal AI",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Canonical \\u2014 July 2026",
+      "date": "2026-07",
+      "topics": [
+        "local-first",
+        "privacy",
+        "ai-architecture",
+        "data-sovereignty",
+        "personal-ai"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI is architected as local-first — data, reasoning, memory, and knowledge remain local by default, with cloud AI as an optional enhancement — because cloud dependency on a 50-year project means your lifelong partner can be shut down by a vendor.",
+      "source_file": "lab-content/Vani/010-local-first-personal-ai.md",
+      "source_file_basename": "010-local-first-personal-ai.md",
+      "technical_references": [
+        "docs/vision/VISION.md` — Privacy section and Architectural Invariants list",
+        "docs/architecture/FOUNDATION.md` — \"Local First\" principle",
+        "docs/architecture/TECHNOLOGY_STRATEGY.md` — P6, P7, Hardware Tiers, Section 3.2 (local vs cloud table)",
+        "docs/architecture/AI_MODELS.md` — P5 (Privacy), Section 25 (Cost Analysis), Section 26 (Performance)",
+        "docs/architecture/TECHNOLOGY_STRATEGY.md` — Section 5.8 (all-SQLite storage)"
+      ],
+      "source_confidence": "HIGH\n\nLocal-first is a frozen architectural invariant confirmed in multiple documents at different levels of the governance hierarchy. The hardware tier analysis with specific model recommendations and capability tables is concrete.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "phase0-known-limitations",
+      "order": 11,
+      "title": "Phase 0 Known Limitations: What Was Deliberately Left Out and Why",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ENGINEERING_NOTE",
+      "content_type_display": "Engineering Note",
+      "category_group": "Engineering Notes",
+      "status": "Completed \\u2014 Phase 0",
+      "date": "2026",
+      "topics": [
+        "engineering-discipline",
+        "scope-management",
+        "technical-debt",
+        "cognitive-systems"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI's Phase 0 documented 14 categories of intentional limitations — things explicitly postponed, not forgotten — establishing a clear boundary between the completed OS foundation and the cognitive capabilities that belong to later phases.",
+      "source_file": "lab-content/Vani/011-phase0-known-limitations.md",
+      "source_file_basename": "011-phase0-known-limitations.md",
+      "technical_references": [
+        "docs/phases/phase0/KNOWN_LIMITATIONS.md` — Complete limitations document",
+        "docs/phases/phase0/CERTIFICATION.md` — \"Current Limitations\" and \"Future Evolution\" sections",
+        "docs/phases/phase0/LESSONS_LEARNED.md` — Sections on certification limitations"
+      ],
+      "source_confidence": "HIGH\n\nThe limitations document is the primary source. It is cross-referenced by the certification document's \"Current Limitations\" section and the lessons learned document, confirming consistency.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "runtime-refactoring-discoveries",
+      "order": 12,
+      "title": "The Runtime Refactoring: How Three Design Improvements Were Discovered Mid-Implementation",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ENGINEERING_NOTE",
+      "content_type_display": "Engineering Note",
+      "category_group": "Engineering Notes",
+      "status": "Completed \\u2014 Phase 0",
+      "date": "2026",
+      "topics": [
+        "refactoring",
+        "architecture-evolution",
+        "design-discovery",
+        "separation-of-concerns"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "During Phase 0 implementation of the Runtime subsystem, three architectural improvements were discovered in practice: the Context was simplified to passive storage, the State Machine became the sole lifecycle authority, and the Runtime Loop became lifecycle-independent — all mid-implementation corrections.",
+      "source_file": "lab-content/Vani/012-runtime-refactoring-discoveries.md",
+      "source_file_basename": "012-runtime-refactoring-discoveries.md",
+      "technical_references": [
+        "docs/phases/phase0/CHANGELOG.md` — Version 0.6.0",
+        "docs/phases/phase0/IMPLEMENTATION_REPORT.md` — \"Major Refactors\" and \"Architectural Refinements\" sections",
+        "docs/phases/phase0/LESSONS_LEARNED.md` — Passive storage and state machine ownership sections",
+        "src/runtime/` — Runtime source"
+      ],
+      "source_confidence": "HIGH\n\nThe refactors are explicitly recorded in the changelog and implementation report. The LESSONS_LEARNED document directly reflects what was discovered. Multiple documents corroborate the same discoveries.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "composition-root-pattern",
+      "order": 13,
+      "title": "'The Composition Root Pattern: Eliminating Startup Duplication Between Production",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ENGINEERING_NOTE",
+      "content_type_display": "Engineering Note",
+      "category_group": "Engineering Notes",
+      "status": "Completed \\u2014 Phase 0",
+      "date": "2026",
+      "topics": [
+        "design-patterns",
+        "dependency-injection",
+        "composition-root",
+        "testing-patterns",
+        "startup-architecture"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI resolved duplicated startup logic between production execution and certification by introducing a single Application Composition Root that both paths use — discovered as an improvement during Phase 0 implementation.",
+      "source_file": "lab-content/Vani/013-composition-root-pattern.md",
+      "source_file_basename": "013-composition-root-pattern.md",
+      "technical_references": [
+        "docs/phases/phase0/LESSONS_LEARNED.md` — Composition Root lesson",
+        "docs/phases/phase0/CHANGELOG.md` — Version 0.10.0",
+        "docs/phases/phase0/IMPLEMENTATION_REPORT.md` — Application Layer section",
+        "src/application/` — StandardApplication source"
+      ],
+      "source_confidence": "HIGH\n\nThe Composition Root lesson is explicitly documented in lessons learned and corroborated by the changelog version history. The fact that it was introduced in Version 0.10.0 (late in the phase) confirms it was discovered, not designed upfront.\n\n---",
+      "reading_time_minutes": 4
+    },
+    {
+      "slug": "rejecting-langchain-direct-contracts",
+      "order": 14,
+      "title": "Rejecting LangChain: Why Direct AI Contracts Are More Maintainable Over Decades",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Decided \\u2014 July 2026",
+      "date": "2026-07",
+      "topics": [
+        "langchain",
+        "ai-frameworks",
+        "vendor-lock-in",
+        "abstractions",
+        "long-term-maintenance"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI explicitly rejected LangChain (and similar AI orchestration frameworks) in favor of direct API calls through custom port contracts, citing \"rapid abstraction churn, heavy dependencies, abstractions that leak.\"",
+      "source_file": "lab-content/Vani/014-rejecting-langchain.md",
+      "source_file_basename": "014-rejecting-langchain.md",
+      "technical_references": [
+        "docs/architecture/TECHNOLOGY_STRATEGY.md` — Section 19.3 (LangChain rejection)",
+        "docs/architecture/TECHNOLOGY_STRATEGY.md` — Section 4.3 (AIPort protocol)",
+        "docs/architecture/AI_MODELS.md` — P3 (Contracts Over APIs)",
+        "docs/architecture/TECHNOLOGY_STRATEGY.md` — Section 14 (Replacement Strategy)"
+      ],
+      "source_confidence": "HIGH\n\nThe rejection decision is explicitly documented with stated reasons. The `AIPort` protocol alternative is defined in the strategy document with code. Both documents are marked canonical.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "no-placeholder-modules",
+      "order": 15,
+      "title": "No Placeholder Modules: Engineering Discipline in a Long-Horizon Project",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ENGINEERING_NOTE",
+      "content_type_display": "Engineering Note",
+      "category_group": "Engineering Notes",
+      "status": "Active principle \\u2014 enforced from project start",
+      "date": "2026",
+      "topics": [
+        "engineering-discipline",
+        "cognitive-systems",
+        "code-quality",
+        "software-craftsmanship"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI's README.md establishes three non-negotiable engineering principles that apply regardless of project phase: no placeholder modules, strict static typing enforced by MyPy, and production-grade code from the first commit.",
+      "source_file": "lab-content/Vani/015-no-placeholder-modules.md",
+      "source_file_basename": "015-no-placeholder-modules.md",
+      "technical_references": [
+        "README.md` — Engineering Standards section",
+        "pyproject.toml` — Full tooling configuration (verified)",
+        "src/common/exceptions/base.py` — Example of implemented code with typing",
+        "src/kernel/exceptions.py` — Example of implemented code with typing"
+      ],
+      "source_confidence": "HIGH\n\nThe principles are directly in README.md. The MyPy, Ruff, and Black configurations are verified in `pyproject.toml`. The absence of placeholder directories is observable in the source structure.\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "governance-hierarchy-documentation",
+      "order": 16,
+      "title": "'The Governance Hierarchy: How Documentation Governs Engineering Decisions",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "SYSTEM_DESIGN",
+      "content_type_display": "System Design",
+      "category_group": "System Design",
+      "status": "Canonical \\u2014 frozen",
+      "date": "2026",
+      "topics": [
+        "engineering-governance",
+        "architectural-decision-records",
+        "documentation",
+        "engineering-process",
+        "software-methodology"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI uses a formal governance hierarchy in which every engineering decision has a documented authority level, and lower-authority decisions cannot override higher-authority ones — creating a document-driven engineering constitution.",
+      "source_file": "lab-content/Vani/016-governance-hierarchy.md",
+      "source_file_basename": "016-governance-hierarchy.md",
+      "technical_references": [
+        "docs/architecture/GOVERNANCE.md` — Governance hierarchy, engineering workflow, ACP process",
+        "docs/adr/README.md` — ADR lifecycle and process",
+        "docs/architecture/FOUNDATION.md` — ADR/ACP process sections (lines 654–696)",
+        "docs/vision/VISION.md` — Frozen constitution"
+      ],
+      "source_confidence": "HIGH\n\nThe governance hierarchy is explicitly documented in GOVERNANCE.md. The ADR process is confirmed by the existence of 8 accepted ADRs. The frozen status of VISION.md and FOUNDATION.md is explicitly marked.\n\n---",
+      "reading_time_minutes": 6
+    },
+    {
+      "slug": "event-bus-no-direct-calls",
+      "order": 17,
+      "title": "The Event Bus Architecture: Why VANI Services Never Call Each Other Directly",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Implemented \\u2014 Phase 0 (Event System)",
+      "date": "2026",
+      "topics": [
+        "event-driven-architecture",
+        "message-bus",
+        "loose-coupling",
+        "cognitive-systems",
+        "dead-letter-queue"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI prohibits direct service-to-service calls — all inter-service communication must go through the Cognitive Interconnect (Event Bus), with publishers unaware of subscribers and subscribers unaware of publishers.",
+      "source_file": "lab-content/Vani/017-event-bus-architecture.md",
+      "source_file_basename": "017-event-bus-architecture.md",
+      "technical_references": [
+        "docs/architecture/EVENT_BUS.md` — Full event bus architecture",
+        "docs/adr/ADR-007-event-capability.md` — Formal ADR",
+        "docs/phases/phase1/ARCHITECTURE.md` — Section 8 (Communication Model)",
+        "src/runtime/events/` — Event System source"
+      ],
+      "source_confidence": "HIGH\n\nThe Event Bus architecture is detailed (420 lines), internally consistent, and the Phase 0 implementation is confirmed by both the changelog and source directory. The \"no direct calls\" prohibition is stated in three separate documents (ADR-007, Phase 1 Architecture, Event Bus spec).\n\n---",
+      "reading_time_minutes": 5
+    },
+    {
+      "slug": "runtime-cycle-execution-unit",
+      "order": 18,
+      "title": "The Runtime Cycle: The Fundamental Execution Unit of an AI OS",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Implemented \\u2014 Phase 0",
+      "date": "2026",
+      "topics": [
+        "runtime-architecture",
+        "execution-loop",
+        "operating-systems",
+        "determinism",
+        "cognitive-systems"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI defines a \"Runtime Cycle\" as the fundamental execution unit of its cognitive OS — an infinite, deterministic sequence executing infrastructure subsystems in a guaranteed order, completely separated from domain logic.",
+      "source_file": "lab-content/Vani/018-runtime-execution-cycle.md",
+      "source_file_basename": "018-runtime-execution-cycle.md",
+      "technical_references": [
+        "docs/architecture/RUNTIME.md` — Complete architecture document",
+        "src/runtime/` — Implementation directory"
+      ],
+      "source_confidence": "HIGH\n\nThe architecture is explicitly defined in `RUNTIME.md` and marked as implemented in Phase 0 documentation.\n\n---",
+      "reading_time_minutes": 4
+    },
+    {
+      "slug": "cognitive-scheduler-decoupling",
+      "order": 19,
+      "title": "The Cognitive Scheduler: Decoupling Time from Execution",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Implemented \\u2014 Phase 0",
+      "date": "2026",
+      "topics": [
+        "scheduling",
+        "autonomous-agents",
+        "software-architecture",
+        "cognitive-systems",
+        "decoupling"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI's Cognitive Scheduler strictly separates the determination of *when* a task should run from *what* the task does, acting purely as a gatekeeper of time and priority rather than an executor of logic.",
+      "source_file": "lab-content/Vani/019-cognitive-scheduler.md",
+      "source_file_basename": "019-cognitive-scheduler.md",
+      "technical_references": [
+        "docs/architecture/SCHEDULER.md` — Architecture doc"
+      ],
+      "source_confidence": "HIGH\n\nExplicitly defined in the architecture documentation and marked as completed in Phase 0.\n\n---",
+      "reading_time_minutes": 3
+    },
+    {
+      "slug": "deterministic-kernel-boot-sequence",
+      "order": 20,
+      "title": "The Deterministic Boot Sequence: How an AI OS Starts Up",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "ARCHITECTURE_DECISION",
+      "content_type_display": "Architecture Decision",
+      "category_group": "Architecture",
+      "status": "Implemented \\u2014 Phase 0",
+      "date": "2026",
+      "topics": [
+        "operating-systems",
+        "boot-sequence",
+        "kernel-architecture",
+        "deterministic-execution",
+        "cognitive-systems"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI's Kernel orchestrates a strict, deterministic, 10-step boot sequence that validates architectural constraints and resolves dependencies before allowing the Cognitive OS to enter a running state.",
+      "source_file": "lab-content/Vani/020-kernel-boot-sequence.md",
+      "source_file_basename": "020-kernel-boot-sequence.md",
+      "technical_references": [
+        "docs/architecture/KERNEL.md` — Full Kernel specification",
+        "src/kernel/exceptions.py` — Kernel exceptions"
+      ],
+      "source_confidence": "HIGH\n\nDocumented explicitly in canonical architecture files and confirmed by the Phase 0 implementation and exception hierarchy source code.\n\n---",
+      "reading_time_minutes": 3
+    },
+    {
+      "slug": "design-system-mission-control",
+      "order": 21,
+      "title": "The Mission Control Dashboard: Designing UI for an AI Operating System",
+      "project": "VANI",
+      "project_slug": "vani",
+      "content_type": "SYSTEM_DESIGN",
+      "content_type_display": "System Design",
+      "category_group": "System Design",
+      "status": "Frozen \\u2014 Design Standards",
+      "date": "2026",
+      "topics": [
+        "ui-design",
+        "ux",
+        "dashboard",
+        "mission-control",
+        "cognitive-systems"
+      ],
+      "evidence_level": "high",
+      "publishable": true,
+      "one_line_summary": "VANI explicitly rejects the traditional chat-centric interface in favor of a \"Mission Control dashboard\" that exposes the system's cognitive status, active goals, memory activity, and resource usage.",
+      "source_file": "lab-content/Vani/021-design-system-mission-control.md",
+      "source_file_basename": "021-design-system-mission-control.md",
+      "technical_references": [
+        "docs/architecture/DESIGN.md` — Full design philosophy document"
+      ],
+      "source_confidence": "HIGH\n\nThe `DESIGN.md` document explicitly states these principles and is marked as \"Frozen — Authority: Design Standards\".\n\n---",
+      "reading_time_minutes": 4
+    }
+  ]
+}

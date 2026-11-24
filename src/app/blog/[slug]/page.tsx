@@ -206,7 +206,7 @@ export default async function BlogPostPage({ params }: Props) {
                   className="bg-neutral-950 p-5 rounded-xl border border-neutral-800 hover:border-neutral-700 hover:bg-neutral-900/60 transition-all group block"
                 >
                   <span className="font-mono text-[10px] text-emerald-400 block mb-1">
-                    {rel.content_type_display} · {Math.max(1, Math.ceil(rel.raw_body.split(/\s+/).length / 200))} min read
+                    {rel.content_type_display} · {rel.reading_time_minutes || 3} min read
                   </span>
                   <h5 className="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors leading-snug">
                     {rel.title}

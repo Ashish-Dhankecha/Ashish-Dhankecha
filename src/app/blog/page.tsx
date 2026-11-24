@@ -1,7 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { getAllLabPieces, getLabMetrics } from "@/lib/lab";
+import { getAllLabPieceSummaries, getLabMetrics } from "@/lib/lab";
 import { BlogCatalog } from "@/components/blog/blog-catalog";
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const pieces = getAllLabPieces();
+  const pieces = getAllLabPieceSummaries();
   const metrics = getLabMetrics();
 
   return (

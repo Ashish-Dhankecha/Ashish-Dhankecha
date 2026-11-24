@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, CornerDownRight, FileText } from "lucide-react";
 import { LabPiece } from "@/types/lab";
 import { MarkdownRenderer } from "./markdown-renderer";
 import { EvolutionaryFlowComponent } from "./evolutionary-flow";
-import { getAdjacentPiecesInProject, getRelatedPieces } from "@/lib/lab";
+import { getAdjacentPiecesInProject, getRelatedPieces } from "@/lib/lab-relations";
 
 interface Props {
   piece: LabPiece;

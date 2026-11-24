@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { LabFiltersSearch } from "./lab-filters-search";
 import { ContentReaderModal } from "./content-reader-modal";
 import { LabPiece, LabMetrics } from "@/types/lab";
-import { getLabPieceBySlug } from "@/lib/lab";
 
 interface Props {
   initialPieces: LabPiece[];
@@ -22,12 +21,16 @@ export function LabCatalogInteractive({ initialPieces, metrics }: Props) {
   useEffect(() => {
     const pieceSlug = searchParams?.get("piece") || searchParams?.get("slug");
     if (pieceSlug) {
-      const match = getLabPieceBySlug(pieceSlug);
+      const norm = pieceSlug.toLowerCase().trim();
+      const match =
+        initialPieces.find((p) => p.slug.toLowerCase() === norm) ||
+        initialPieces.find((p) => p.slug.toLowerCase() === norm.replace(/-ashi$/, "-aeon")) ||
+        initialPieces.find((p) => p.slug.toLowerCase() === norm.replace(/^ashi-/, "aeon-"));
       if (match) {
         setActivePiece(match);
       }
     }
-  }, [searchParams]);
+  }, [searchParams, initialPieces]);
 
   // Filter pieces by category and search query
   const filteredPieces = useMemo(() => {
