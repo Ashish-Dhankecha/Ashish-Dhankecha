@@ -1,6 +1,6 @@
 ---
 title: '28 Packages, One Acyclic Graph: Building a Personal AI as a Monorepo'
-slug: ashi-monorepo-architecture-overview
+slug: aeon-monorepo-architecture-overview
 content_type: TECHNICAL_DESIGN
 project: ÆON
 status: Active
@@ -63,28 +63,28 @@ The dependency graph is acyclic, enforced by a real test (`test_package_dependen
 
 | Layer | Packages | Rule |
 |---|---|---|
-| L0 Foundation | `ashi-config`, `ashi-observability`, `ashi-storage` | May not import anything above L0 |
-| L1 Domain Substrate | `ashi-events`, `ashi-memory`, `ashi-identity`, `ashi-session`, `ashi-prompts` | May import L0 only |
-| L2 Cognitive Services | `ashi-knowledge`, `ashi-reasoning`, `ashi-interpretation`, `ashi-inference`, `ashi-perception`, `ashi-runtime` | May import L0–L1 only |
-| L3 Behavioral Intelligence | `ashi-character`, `ashi-relationship`, `ashi-presence`, `ashi-planning`, `ashi-reflection`, `ashi-learning`, `ashi-worldstate`, `ashi-environment`, `ashi-execution` | May import L0–L2 only |
-| L4 Integration | `ashi-llm`, `ashi-pipeline` | May import L0–L3 |
-| L5 Validation | `ashi-simulation`, `ashi-soak`, `ashi-evaluation` | May import everything |
+| L0 Foundation | `aeon-config`, `aeon-observability`, `aeon-storage` | May not import anything above L0 |
+| L1 Domain Substrate | `aeon-events`, `aeon-memory`, `aeon-identity`, `aeon-session`, `aeon-prompts` | May import L0 only |
+| L2 Cognitive Services | `aeon-knowledge`, `aeon-reasoning`, `aeon-interpretation`, `aeon-inference`, `aeon-perception`, `aeon-runtime` | May import L0–L1 only |
+| L3 Behavioral Intelligence | `aeon-character`, `aeon-relationship`, `aeon-presence`, `aeon-planning`, `aeon-reflection`, `aeon-learning`, `aeon-worldstate`, `aeon-environment`, `aeon-execution` | May import L0–L2 only |
+| L4 Integration | `aeon-llm`, `aeon-pipeline` | May import L0–L3 |
+| L5 Validation | `aeon-simulation`, `aeon-soak`, `aeon-evaluation` | May import everything |
 
-Plus: `ashi-evidence`, `ashi-artifacts` (cross-cutting primitives at the foundation level)
+Plus: `aeon-evidence`, `aeon-artifacts` (cross-cutting primitives at the foundation level)
 
 **What the structure enforces:**
 
-A new `from ashi.character import X` in `ashi-memory` fails immediately with an `ImportError` because `ashi-character` is not in `ashi-memory`'s declared dependencies and is not importable without installation. The violation is visible at import time in any environment.
+A new `from aeon.character import X` in `aeon-memory` fails immediately with an `ImportError` because `aeon-character` is not in `aeon-memory`'s declared dependencies and is not importable without installation. The violation is visible at import time in any environment.
 
 This is "separation by structure, not convention." Convention-based rules ("please don't import character from memory") are invisible and unenforced. Structure-based rules fail loudly.
 
 **The dependency graph as testable invariant:**
 
-Since ADR 0148 (Aug 2026), `test_package_dependency_graph_has_no_cycle` parses every `pyproject.toml` and runs cycle detection. If a developer adds `ashi-execution` as a dependency of `ashi-reflection` (as happened in the real dependency cycle — Content Piece 011), the test fails before any CI check, naming the exact cycle.
+Since ADR 0148 (Aug 2026), `test_package_dependency_graph_has_no_cycle` parses every `pyproject.toml` and runs cycle detection. If a developer adds `aeon-execution` as a dependency of `aeon-reflection` (as happened in the real dependency cycle — Content Piece 011), the test fails before any CI check, naming the exact cycle.
 
 **The event log as the integration bus:**
 
-Cross-layer communication happens through `ashi-events` (L1). A higher-layer package produces an `Event`; a lower-layer package can consume event metadata without importing the higher-layer package. This is the mechanism that makes the acyclic hierarchy workable — subsystems don't need direct imports to communicate; they communicate through the event log.
+Cross-layer communication happens through `aeon-events` (L1). A higher-layer package produces an `Event`; a lower-layer package can consume event metadata without importing the higher-layer package. This is the mechanism that makes the acyclic hierarchy workable — subsystems don't need direct imports to communicate; they communicate through the event log.
 
 **The ADR system as the governance layer:**
 
@@ -92,7 +92,7 @@ Cross-layer communication happens through `ashi-events` (L1). A higher-layer pac
 
 **Practical consequence:**
 
-The three-package cycle (`ashi-execution → ashi-planning → ashi-reflection → ashi-execution`) existed undetected for weeks because no automated check verified acyclicity. Once the enforcement test was added, the same class of cycle became impossible — detected in milliseconds at development time, not discovered months later during a behavioral audit.
+The three-package cycle (`aeon-execution → aeon-planning → aeon-reflection → aeon-execution`) existed undetected for weeks because no automated check verified acyclicity. Once the enforcement test was added, the same class of cycle became impossible — detected in milliseconds at development time, not discovered months later during a behavioral audit.
 
 ## Evidence
 
@@ -124,7 +124,7 @@ Three separate incidents (`ruff`/`mypy` drift, a red certification test, the dep
 
 The difference between "separation by convention" and "separation by structure" is the difference between "developers are expected to follow the rule" and "violating the rule produces an immediate error." Convention degrades; structure doesn't. For architectural invariants that are important enough to state as invariants, they are important enough to enforce by test.
 
-The hardest invariant to enforce is also the most important: behavioral correctness. Structural separation enforces that `ashi-memory` doesn't import `ashi-character`. It cannot enforce that `ashi-character`'s output actually affects behavior. That requires behavioral integration tests — which are the gap that the behavioral audit found.
+The hardest invariant to enforce is also the most important: behavioral correctness. Structural separation enforces that `aeon-memory` doesn't import `aeon-character`. It cannot enforce that `aeon-character`'s output actually affects behavior. That requires behavioral integration tests — which are the gap that the behavioral audit found.
 
 ## What I Would Do Differently
 

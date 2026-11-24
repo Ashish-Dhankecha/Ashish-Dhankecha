@@ -1,6 +1,6 @@
 ---
 title: 'Architecture Freeze: When to Lock Down a Cognitive Substrate and Why'
-slug: architecture-freeze-decision-ashi
+slug: architecture-freeze-decision-aeon
 content_type: ARCHITECTURE_DECISION
 project: ÆON
 status: In effect

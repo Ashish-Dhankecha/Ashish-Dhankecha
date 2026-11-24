@@ -1,6 +1,6 @@
 ---
 title: A Segfault in llama.cpp from an Abandoned Generation Thread
-slug: segfault-llama-cpp-cancellation-ashi
+slug: segfault-llama-cpp-cancellation-aeon
 content_type: DEBUGGING_DISCOVERY
 project: ÆON
 status: Fixed
@@ -67,7 +67,7 @@ The crash was reproduced consistently before the fix. Zero occurrences in 3 repe
 
 ## Evidence
 
-- `packages/ashi-inference/src/ashi/inference/backends/llama_cpp_backend.py` — `LlamaCppBackend.generate()`
+- `packages/aeon-inference/src/aeon/inference/backends/llama_cpp_backend.py` — `LlamaCppBackend.generate()`
 - Section 7 of `docs/phases/phase-i2-production-backend.md` — "Disclosed finding: a real native crash"
 - Reproduction: consistent segfault on cancellation before fix; zero after
 - The fix is described in the ADR and in the code's own inline comments
@@ -112,10 +112,10 @@ These are different points in time. Any resource that must not be touched concur
 
 ## Technical References
 
-- `packages/ashi-inference/src/ashi/inference/backends/llama_cpp_backend.py` — `LlamaCppBackend.generate()`
+- `packages/aeon-inference/src/aeon/inference/backends/llama_cpp_backend.py` — `LlamaCppBackend.generate()`
 - `docs/phases/phase-i2-production-backend.md` §4.1 "Why per-token streaming, not one blocking call", §7 "Disclosed finding"
-- `packages/ashi-inference/tests/test_inference_llama_cpp_backend_real.py` — real-model cancellation test
-- `packages/ashi-inference/tests/test_inference_llama_cpp_backend_fake.py` — `_FakeLlama` double
+- `packages/aeon-inference/tests/test_inference_llama_cpp_backend_real.py` — real-model cancellation test
+- `packages/aeon-inference/tests/test_inference_llama_cpp_backend_fake.py` — `_FakeLlama` double
 
 ## Source Confidence
 

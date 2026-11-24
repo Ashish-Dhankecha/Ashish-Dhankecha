@@ -1,9 +1,9 @@
 import { ProjectCaseStudy } from "@/types/project-case-study";
-import { ashiCaseStudy } from "./ashi";
+import { aeonCaseStudy, ashiCaseStudy } from "./aeon";
 import { sihCaseStudy } from "./sih";
 
 export const allProjects: ProjectCaseStudy[] = [
-  ashiCaseStudy,
+  aeonCaseStudy,
   sihCaseStudy,
 ];
 
@@ -13,12 +13,12 @@ export function getProjectBySlug(slug: string): ProjectCaseStudy | undefined {
     (p) =>
       p.slug === s ||
       p.id === s ||
-      ((s === "ashi" || s === "aeon" || s === "æon") && (p.slug === "ashi" || p.id === "ashi"))
+      ((s === "aeon" || s === "æon" || s === "ashi") && (p.slug === "aeon" || p.id === "aeon"))
   );
 }
 
 export function getAllProjectSlugs(): string[] {
-  return [...allProjects.map((p) => p.slug), "aeon"];
+  return ["aeon", "sih", "ashi"];
 }
 
 export function getAdjacentProjects(currentSlug: string): {
@@ -31,7 +31,7 @@ export function getAdjacentProjects(currentSlug: string): {
       p.slug === norm ||
       p.id === norm ||
       ((norm === "aeon" || norm === "æon" || norm === "ashi") &&
-        (p.slug === "ashi" || p.id === "ashi"))
+        (p.slug === "aeon" || p.id === "aeon"))
   );
   if (index === -1) {
     return { previous: null, next: null };
@@ -41,4 +41,4 @@ export function getAdjacentProjects(currentSlug: string): {
   return { previous, next };
 }
 
-export { ashiCaseStudy, sihCaseStudy };
+export { aeonCaseStudy, ashiCaseStudy, sihCaseStudy };

@@ -1,6 +1,6 @@
 ---
 title: Benchmarking Six Sub-2B Language Models for On-Device Structured Intent Inference
-slug: sub-2b-model-benchmark-ashi
+slug: sub-2b-model-benchmark-aeon
 content_type: EXPERIMENT
 project: ÆON
 status: Completed
@@ -43,7 +43,7 @@ Six GGUF models (268M–1.7B parameters) were benchmarked identically for struct
 
 ## Context
 
-ÆON's planning layer detected user intent with regex — which cannot understand natural language like "BBC must have released a new video, play it." Phase I introduced a local, bounded, CPU-first inference platform (`ashi-inference`) to give the planner real natural language understanding without contacting a cloud provider. Phase I.3 was the model selection step: benchmark candidates and pick the one that ships in production.
+ÆON's planning layer detected user intent with regex — which cannot understand natural language like "BBC must have released a new video, play it." Phase I introduced a local, bounded, CPU-first inference platform (`aeon-inference`) to give the planner real natural language understanding without contacting a cloud provider. Phase I.3 was the model selection step: benchmark candidates and pick the one that ships in production.
 
 The constraint was tight: must run on a CPU-only VPS, always-on, under 2GB RAM load delta, sub-2B parameters, Apache-2.0 or similar license.
 
@@ -68,7 +68,7 @@ Six candidates evaluated, chosen by querying the HuggingFace Hub API (not from m
 
 444 total generations (6 models × 37 examples × 2 repeats). All Q4_K_M quantization for comparability.
 
-Evaluation set: 37 real conversational examples grounded in `ashi.planning.action_detection`'s actual regex vocabulary — including intent detection, multi-step planning, temporal intent, indirect phrasing, parameter extraction, and explicit "negative" (no-action) cases.
+Evaluation set: 37 real conversational examples grounded in `aeon.planning.action_detection`'s actual regex vocabulary — including intent detection, multi-step planning, temporal intent, indirect phrasing, parameter extraction, and explicit "negative" (no-action) cases.
 
 ## What Happened
 
@@ -108,8 +108,8 @@ Every model except Qwen2.5-1.5B was effectively scoring by failing safely. Qwen2
 ## Evidence
 
 - `reports/i3-model-benchmark.json` — 444 per-example records, every model
-- `apps/ashi/src/ashi/scripts/inference_model_benchmark.py` — harness
-- `apps/ashi/src/ashi/scripts/inference_benchmark_dataset.py` — 37-example evaluation set
+- `apps/aeon/src/aeon/scripts/inference_model_benchmark.py` — harness
+- `apps/aeon/src/aeon/scripts/inference_benchmark_dataset.py` — 37-example evaluation set
 - `docs/phases/phase-i3-model-selection.md` — full investigation and selection rationale
 
 ## Diagnosis
@@ -124,7 +124,7 @@ Every model was evaluated via raw completion without its native chat template. A
 
 ## What Changed
 
-Qwen2.5-1.5B-Instruct (Q4_K_M) was registered as the production model through configuration only (`configs/inference.yaml` + `load_inference_config`). Zero changes to `ashi-inference`'s public interfaces. Swapping the production model is, by construction, editing one YAML file.
+Qwen2.5-1.5B-Instruct (Q4_K_M) was registered as the production model through configuration only (`configs/inference.yaml` + `load_inference_config`). Zero changes to `aeon-inference`'s public interfaces. Swapping the production model is, by construction, editing one YAML file.
 
 The benchmark confirmed: 50% real action accuracy is not production-reliable on its own. Phase I.4 (production prompt/schema/deterministic decoding) was the direct next step.
 
@@ -146,7 +146,7 @@ When evaluating models for a task that has both positive and negative cases, spl
 
 - `docs/phases/phase-i3-model-selection.md` — full investigation
 - `reports/i3-model-benchmark.json` — raw data (444 records)
-- `apps/ashi/src/ashi/scripts/inference_model_benchmark.py`
+- `apps/aeon/src/aeon/scripts/inference_model_benchmark.py`
 - `configs/inference.yaml`
 - `docs/phases/phase-i2-production-backend.md` — backend architecture
 

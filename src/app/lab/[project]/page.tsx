@@ -21,10 +21,13 @@ export async function generateStaticParams() {
   const projects = getAllProjects();
   const pieces = getAllLabPieces();
 
-  // Project dossier routes: /lab/ashi, /lab/leo, /lab/vani
-  const projectParams = projects.map((p) => ({
-    project: p.id,
-  }));
+  // Project dossier routes: /lab/aeon, /lab/leo, /lab/vani (plus legacy ashi redirect)
+  const projectParams = [
+    ...projects.map((p) => ({
+      project: p.id,
+    })),
+    { project: "ashi" },
+  ];
 
   // Backwards compatibility for legacy flat URLs: /lab/[slug]
   const legacyPieceParams = pieces.map((piece) => ({
@@ -74,6 +77,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectOrPiecePage({ params }: Props) {
   const { project: segment } = await params;
+
+  if (segment === "ashi") {
+    redirect("/lab/aeon");
+  }
 
   // Check if it's an experiment ID in the lab section
   const exp = getExperimentById(segment);

@@ -1,6 +1,6 @@
 ---
 title: A Three-Package Dependency Cycle Undetected Until an Invariant Audit
-slug: dependency-cycle-execution-planning-reflection-ashi
+slug: dependency-cycle-execution-planning-reflection-aeon
 content_type: DEBUGGING_DISCOVERY
 project: ÆON
 status: Fixed
@@ -13,8 +13,8 @@ topics:
 - type-safety
 evidence_level: high
 publishable: true
-description: "A live three-package circular dependency (`ashi-execution \u2192 ashi-planning\
-  \ \u2192 ashi-reflection \u2192 ashi-execution`) existed undetected for weeks because\
+description: "A live three-package circular dependency (`aeon-execution \u2192 aeon-planning\
+  \ \u2192 aeon-reflection \u2192 aeon-execution`) existed undetected for weeks because\
   \ no automated check verified the package dependency graph's acyclicity \u2014 until\
   \ a dedicated architectural invariant audit found it, and a `typing.Protocol` broke\
   \ it."
@@ -40,11 +40,11 @@ Fixed
 
 ## One-Line Summary
 
-A live three-package circular dependency (`ashi-execution → ashi-planning → ashi-reflection → ashi-execution`) existed undetected for weeks because no automated check verified the package dependency graph's acyclicity — until a dedicated architectural invariant audit found it, and a `typing.Protocol` broke it.
+A live three-package circular dependency (`aeon-execution → aeon-planning → aeon-reflection → aeon-execution`) existed undetected for weeks because no automated check verified the package dependency graph's acyclicity — until a dedicated architectural invariant audit found it, and a `typing.Protocol` broke it.
 
 ## Context
 
-ÆON is a 28-package Python monorepo enforcing a strict 6-layer dependency hierarchy where lower-layer packages cannot import higher-layer ones. The architecture is documented and the separation is a stated design principle. A full "architectural-invariant audit" (`docs/audits/ashi-architectural-invariant-audit.md`) was commissioned to verify the implementation matched the design.
+ÆON is a 28-package Python monorepo enforcing a strict 6-layer dependency hierarchy where lower-layer packages cannot import higher-layer ones. The architecture is documented and the separation is a stated design principle. A full "architectural-invariant audit" (`docs/audits/aeon-architectural-invariant-audit.md`) was commissioned to verify the implementation matched the design.
 
 The audit was not looking for cycles specifically — it was looking for anything that violated stated invariants.
 
@@ -54,25 +54,25 @@ Does the actual dependency graph match the documented architecture?
 
 ## Initial Approach
 
-The audit traced each package's declared `[project.dependencies]` in `pyproject.toml` and confirmed them against actual `from ashi.X import` statements. Not just transitive availability — actual imports in source files.
+The audit traced each package's declared `[project.dependencies]` in `pyproject.toml` and confirmed them against actual `from aeon.X import` statements. Not just transitive availability — actual imports in source files.
 
 ## What Happened
 
 **The cycle:**
 
-`ashi-execution → ashi-planning → ashi-reflection → ashi-execution`
+`aeon-execution → aeon-planning → aeon-reflection → aeon-execution`
 
 Confirmed at both the `pyproject.toml` manifest level and by tracing actual imports:
 
-- `ashi-execution` → `ashi-planning`: 21 files import `ashi.planning.models.{ActionProposal, Plan, RiskTier}`. Deep and semantically correct — execution executes proposals planning produces.
-- `ashi-planning` → `ashi-reflection`: 2 files import `ashi.reflection.models.Evaluation`. Also semantically correct — plan revision policy reacts to past reflection judgments.
-- **`ashi-reflection` → `ashi-execution`**: 2 files import `ashi.execution.tool_memory.{ToolMemoryRecord, ToolMemoryStore}`. The cycle-closing edge.
+- `aeon-execution` → `aeon-planning`: 21 files import `aeon.planning.models.{ActionProposal, Plan, RiskTier}`. Deep and semantically correct — execution executes proposals planning produces.
+- `aeon-planning` → `aeon-reflection`: 2 files import `aeon.reflection.models.Evaluation`. Also semantically correct — plan revision policy reacts to past reflection judgments.
+- **`aeon-reflection` → `aeon-execution`**: 2 files import `aeon.execution.tool_memory.{ToolMemoryRecord, ToolMemoryStore}`. The cycle-closing edge.
 
-**Why `ashi-reflection` imported `ashi-execution`:**
+**Why `aeon-reflection` imported `aeon-execution`:**
 
-`MetacognitiveCoordinator.record_strategy_evaluation` needed to know how reliable each tool/strategy had been. It consumed `ToolMemoryStore.list()` to read past execution records. `ToolMemoryStore` was defined in `ashi-execution` because `ashi-execution` writes to it (via `record_outcome` on every real tool call). Reflection imported the concrete class from its primary owner.
+`MetacognitiveCoordinator.record_strategy_evaluation` needed to know how reliable each tool/strategy had been. It consumed `ToolMemoryStore.list()` to read past execution records. `ToolMemoryStore` was defined in `aeon-execution` because `aeon-execution` writes to it (via `record_outcome` on every real tool call). Reflection imported the concrete class from its primary owner.
 
-This is semantically reasonable — Reflection legitimately needs execution reliability data. The problem was the implementation: importing the concrete `ToolMemoryStore` class from `ashi-execution` closed the cycle, because `ashi-execution` already depends on `ashi-planning`, which already depends on `ashi-reflection`.
+This is semantically reasonable — Reflection legitimately needs execution reliability data. The problem was the implementation: importing the concrete `ToolMemoryStore` class from `aeon-execution` closed the cycle, because `aeon-execution` already depends on `aeon-planning`, which already depends on `aeon-reflection`.
 
 **Three edges, two correct, one fixable:**
 
@@ -80,10 +80,10 @@ The audit confirmed which edge to break: the only edge where the imported symbol
 
 ## Evidence
 
-- `docs/audits/ashi-architectural-invariant-audit.md` — finding AI-01
+- `docs/audits/aeon-architectural-invariant-audit.md` — finding AI-01
 - `docs/decisions/0148-execution-planning-reflection-cycle-resolution.md`
-- `packages/ashi-reflection/src/ashi/reflection/metacognition/tool_memory_protocol.py` — the Protocol
-- `packages/ashi-reflection/pyproject.toml` — before/after dependency declarations
+- `packages/aeon-reflection/src/aeon/reflection/metacognition/tool_memory_protocol.py` — the Protocol
+- `packages/aeon-reflection/pyproject.toml` — before/after dependency declarations
 - `tests/certification/substrate/test_substrate_architecture_invariants.py` — `test_package_dependency_graph_has_no_cycle`
 
 ## Diagnosis
@@ -98,7 +98,7 @@ This is one of three independent instances this repository found of "nothing run
 
 ## What Changed
 
-**Break the cycle:** a local `typing.Protocol` in `ashi.reflection.metacognition.tool_memory_protocol` declares exactly the interface Reflection needs:
+**Break the cycle:** a local `typing.Protocol` in `aeon.reflection.metacognition.tool_memory_protocol` declares exactly the interface Reflection needs:
 
 ```python
 class ToolRecordLike(Protocol):
@@ -113,9 +113,9 @@ class ToolMemoryReader(Protocol):
     def list(self) -> list[ToolRecordLike]: ...
 ```
 
-`ashi.execution.tool_memory.ToolMemoryRecord`/`ToolMemoryStore` satisfy these structurally (Python structural typing), with zero code change on the execution side. `bootstrap.py` — the composition root — passes the real object unchanged.
+`aeon.execution.tool_memory.ToolMemoryRecord`/`ToolMemoryStore` satisfy these structurally (Python structural typing), with zero code change on the execution side. `bootstrap.py` — the composition root — passes the real object unchanged.
 
-`ashi-reflection`'s `pyproject.toml` no longer declares `ashi-execution`. A full grep confirms zero `from ashi.execution` imports anywhere in `ashi.reflection`. Verified with a live `MetacognitiveCoordinator` producing byte-identical `tool_caution`/`SelfModel` output.
+`aeon-reflection`'s `pyproject.toml` no longer declares `aeon-execution`. A full grep confirms zero `from aeon.execution` imports anywhere in `aeon.reflection`. Verified with a live `MetacognitiveCoordinator` producing byte-identical `tool_caution`/`SelfModel` output.
 
 **Enforce acyclicity:** `test_package_dependency_graph_has_no_cycle` parses every `packages/*/pyproject.toml`'s declared dependencies, builds a directed graph, runs DFS-based cycle detection, and fails with the exact cycle path if one exists. Negative-control verified: reconstructing the original three-edge cycle synthetically correctly detects and names it.
 
@@ -135,10 +135,10 @@ In a multi-package monorepo with a documented dependency hierarchy, the package 
 
 ## Technical References
 
-- `packages/ashi-reflection/src/ashi/reflection/metacognition/tool_memory_protocol.py`
+- `packages/aeon-reflection/src/aeon/reflection/metacognition/tool_memory_protocol.py`
 - `tests/certification/substrate/test_substrate_architecture_invariants.py`
 - `docs/decisions/0148-execution-planning-reflection-cycle-resolution.md`
-- `docs/audits/ashi-architectural-invariant-audit.md`
+- `docs/audits/aeon-architectural-invariant-audit.md`
 
 ## Source Confidence
 

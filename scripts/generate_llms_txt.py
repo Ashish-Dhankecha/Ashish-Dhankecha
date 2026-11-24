@@ -48,7 +48,7 @@ def main():
 - **State & Storage:** SQLite (WAL mode for microsecond transactions), PostgreSQL + pgvector (hybrid semantic search)
 
 ## Flagship Systems
-- **ÆON (Ashi) — Autonomous Personal Cognitive OS:** Built as a 28-package Python uv workspace with strict acyclic dependencies, episodic memory gatekeepers, sovereign local SLM inference (5.4s turn latency), and verified truth boundaries. [Case Study]({site_url}/projects/ashi)
+- **ÆON — Autonomous Personal Cognitive OS:** Built as a 28-package Python uv workspace with strict acyclic dependencies, episodic memory gatekeepers, sovereign local SLM inference (5.4s turn latency), and verified truth boundaries. [Case Study]({site_url}/projects/aeon)
 - **SIH26117 — Air-Gapped Industrial AI Compliance Workbench:** 100% offline industrial compliance and real-time SOP verification engine with 0 cloud egress and strict on-premise container isolation. [Case Study]({site_url}/projects/sih)
 
 ## Ashish Labs — 24 Verified Empirical Experiments

@@ -1,6 +1,6 @@
 ---
 title: Managing a Free-Tier Gemini Quota Across 21 API Keys
-slug: gemini-quota-management-credential-pool-ashi
+slug: gemini-quota-management-credential-pool-aeon
 content_type: TECHNICAL_DESIGN
 project: ÆON
 status: Implemented
@@ -43,7 +43,7 @@ Implemented
 
 ## Context
 
-Building and running a personal AI system without spending money means engineering around rate limits as a primary constraint. ÆON's production LLM layer (`ashi-llm`) was designed from the start with this constraint as a first-class architectural concern.
+Building and running a personal AI system without spending money means engineering around rate limits as a primary constraint. ÆON's production LLM layer (`aeon-llm`) was designed from the start with this constraint as a first-class architectural concern.
 
 The free Gemini API tier allows 500 requests per day per project per model. With approximately 7.8 LLM attempts per turn (measured), 500 requests supports roughly 64 turns per day per project. To support sustained daily use, the credential pool spans multiple independent Google Cloud projects.
 
@@ -90,7 +90,7 @@ The measured constraint in `CLAUDE.md`: "ÆON's local accounting resets at 13:30
 
 ## Evidence
 
-- `packages/ashi-llm/src/ashi/llm/credentials/pool.py` — `CredentialPool`, `gemini_pacific_daily_reset()`
+- `packages/aeon-llm/src/aeon/llm/credentials/pool.py` — `CredentialPool`, `gemini_pacific_daily_reset()`
 - `docs/decisions/0099-quota-aware-persisted-credential-cooldown.md`
 - `CLAUDE.md` "Measured Constraints" — quota accounting details
 - `.env.example` — `GEMINI_API_KEY_1` through `GEMINI_API_KEY_N` pattern
@@ -126,7 +126,7 @@ When designing for rate-limited external services, the cooldown strategy must ma
 
 ## Technical References
 
-- `packages/ashi-llm/src/ashi/llm/credentials/pool.py` — `CredentialPool`, `gemini_pacific_daily_reset()`
+- `packages/aeon-llm/src/aeon/llm/credentials/pool.py` — `CredentialPool`, `gemini_pacific_daily_reset()`
 - `docs/decisions/0099-quota-aware-persisted-credential-cooldown.md`
 - `CLAUDE.md` — "Measured Constraints", "Free Tier Quota"
 - `configs/bootstrap.yaml` — credential pool configuration

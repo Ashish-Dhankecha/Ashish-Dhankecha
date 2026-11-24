@@ -1,7 +1,7 @@
 ---
 title: 'From 32 Seconds to 5.4 Seconds: Tracing and Eliminating Latency in a 28-Package
   LLM System'
-slug: latency-reduction-32s-to-5s-ashi
+slug: latency-reduction-32s-to-5s-aeon
 content_type: EXPERIMENT
 project: ÆON
 status: Completed
@@ -75,7 +75,7 @@ Stage A of Phase X.2 added attribution instrumentation throughout the turn pipel
 
 **What attribution revealed:**
 
-1. **Reasoning dominated at 51% of total time.** `ashi-reasoning` produces the structured world model interpretation before the final LLM call. It was the single largest consumer of pre-LLM time and had no budget enforcement.
+1. **Reasoning dominated at 51% of total time.** `aeon-reasoning` produces the structured world model interpretation before the final LLM call. It was the single largest consumer of pre-LLM time and had no budget enforcement.
 
 2. **Retry cascade amplification.** Each 429 quota error from Gemini tier-1 triggered a retry chain through tier-2 and tier-3 fallbacks, with health-monitor polling overhead on each attempt. Before the rate-limit / health-signal separation (Content Piece 008), these retries also triggered health degradation, compounding the cost.
 
@@ -115,7 +115,7 @@ The `EMBEDDING` backup was a missing-configuration issue: `configs/routing.yaml`
 
 **Open after Phase X.2:**
 
-Reasoning at 2,777 ms p50 remains the dominant pre-LLM cost. The `ashi-reasoning` package's work (structured interpretation of context) is inherently expensive — it involves its own LLM call in some configurations. Reducing this requires either caching stable reasoning outputs, reducing the reasoning scope, or making it conditional. These were deferred to later phases.
+Reasoning at 2,777 ms p50 remains the dominant pre-LLM cost. The `aeon-reasoning` package's work (structured interpretation of context) is inherently expensive — it involves its own LLM call in some configurations. Reducing this requires either caching stable reasoning outputs, reducing the reasoning scope, or making it conditional. These were deferred to later phases.
 
 ## What I Learned
 
@@ -138,7 +138,7 @@ Any latency measurement without attribution is an anchor number without a story.
 - `reports/x2-stage-a-verification.md`
 - `reports/latency-attribution.md`
 - `CLAUDE.md` "Measured Constraints"
-- `packages/ashi-observability/` — attribution event infrastructure
+- `packages/aeon-observability/` — attribution event infrastructure
 - `configs/routing.yaml` — embedding backup addition
 
 ## Source Confidence

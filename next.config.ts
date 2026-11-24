@@ -55,6 +55,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/projects/ashi",
+        destination: "/projects/aeon",
+        permanent: true,
+      },
+      {
+        source: "/lab/ashi",
+        destination: "/labs?project=aeon",
+        permanent: true,
+      },
+      {
         source: "/lab",
         destination: "/labs",
         permanent: true,

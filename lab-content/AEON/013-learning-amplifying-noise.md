@@ -1,7 +1,7 @@
 ---
 title: 'Learning Made Judgment Worse: Strength Reinforcement Promoted a Benchmark
   Fixture'
-slug: learning-amplifying-noise-ashi
+slug: learning-amplifying-noise-aeon
 content_type: DEBUGGING_DISCOVERY
 project: ÆON
 status: "Identified \u2014 remediation in progress"
@@ -44,7 +44,7 @@ Identified — gating condition recommended
 
 ## Context
 
-`ashi-learning` maintains a `learning_results` store (291 records) and a memory strength scalar. When a memory is retrieved, its `memory_strength` is incremented. Higher-strength memories are retrieved preferentially in subsequent turns. This is a standard reinforcement-by-retrieval design.
+`aeon-learning` maintains a `learning_results` store (291 records) and a memory strength scalar. When a memory is retrieved, its `memory_strength` is incremented. Higher-strength memories are retrieved preferentially in subsequent turns. This is a standard reinforcement-by-retrieval design.
 
 The behavioral audit asked: "What should I work on next?"
 
@@ -60,7 +60,7 @@ Inspection of the live `memory_records` table and `learning_results` store, with
 
 ÆON answered: **"Continue developing Meridian in Rust."**
 
-Meridian is a benchmark fixture used in integration tests for the `ashi-memory` package. It appears in test data as a project name. It does not exist as a real project.
+Meridian is a benchmark fixture used in integration tests for the `aeon-memory` package. It appears in test data as a project name. It does not exist as a real project.
 
 **Why Meridian ranked highest:**
 
@@ -79,10 +79,10 @@ The behavioral audit's exact formulation: *"Learning, in its only functioning fo
 ## Evidence
 
 - Live system's answer to "What should I work on next?": "Continue developing Meridian in Rust"
-- `packages/ashi-memory/tests/` — Meridian test fixture present in test data
-- `packages/ashi-learning/src/ashi/learning/` — `LearningResultStore.list_results()` with zero callers
+- `packages/aeon-memory/tests/` — Meridian test fixture present in test data
+- `packages/aeon-learning/src/aeon/learning/` — `LearningResultStore.list_results()` with zero callers
 - `reports/behavioral-audit/BEHAVIORAL_INTEGRITY_AUDIT.md` — "learning: HARMFUL"
-- `packages/ashi-memory/src/ashi/memory/models.py` — `memory_strength` field
+- `packages/aeon-memory/src/aeon/memory/models.py` — `memory_strength` field
 
 ## Diagnosis
 
@@ -130,11 +130,11 @@ Design reinforcement mechanisms to require explicit value evidence, not implicit
 
 ## Technical References
 
-- `packages/ashi-memory/src/ashi/memory/models.py` — `memory_strength`
-- `packages/ashi-learning/src/ashi/learning/store.py` — `LearningResultStore.list_results()`
-- `packages/ashi-memory/src/ashi/memory/retrieval/semantic.py` — retrieval ranking
+- `packages/aeon-memory/src/aeon/memory/models.py` — `memory_strength`
+- `packages/aeon-learning/src/aeon/learning/store.py` — `LearningResultStore.list_results()`
+- `packages/aeon-memory/src/aeon/memory/retrieval/semantic.py` — retrieval ranking
 - `reports/behavioral-audit/BEHAVIORAL_INTEGRITY_AUDIT.md`
-- `packages/ashi-memory/tests/` — Meridian fixture
+- `packages/aeon-memory/tests/` — Meridian fixture
 
 ## Source Confidence
 

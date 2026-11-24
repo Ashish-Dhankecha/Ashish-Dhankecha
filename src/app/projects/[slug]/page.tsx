@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   getProjectBySlug,
   getAllProjectSlugs,
@@ -65,6 +65,10 @@ export async function generateMetadata({
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
+  if (slug === "ashi") {
+    redirect("/projects/aeon");
+  }
+
   const project = getProjectBySlug(slug);
 
   if (!project) {

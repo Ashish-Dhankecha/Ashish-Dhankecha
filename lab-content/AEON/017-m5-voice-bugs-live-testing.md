@@ -1,7 +1,7 @@
 ---
 title: 'SPACE BAR Does Nothing: Four Real Bugs Found Only by Actually Running the
   Product'
-slug: m5-voice-bugs-only-visible-live-ashi
+slug: m5-voice-bugs-only-visible-live-aeon
 content_type: POST_MORTEM
 project: ÆON
 status: Fixed
@@ -44,7 +44,7 @@ The M5 implementation was declared "implemented" with a browser UI showing `ONLI
 
 ## Context
 
-ÆON M5 (Multimodal & Ambient) added a browser frontend with voice interaction (`ashi-frontend`). The initial M5 slice built the backend voice pipeline (ALSA/CLI path, `ashi voice`) and the browser UI. M5.1 was a stabilization pass: "trace a real product failure to its actual root causes and fix them."
+ÆON M5 (Multimodal & Ambient) added a browser frontend with voice interaction (`aeon-frontend`). The initial M5 slice built the backend voice pipeline (ALSA/CLI path, `aeon voice`) and the browser UI. M5.1 was a stabilization pass: "trace a real product failure to its actual root causes and fix them."
 
 The mission was explicit: "Do not solve the screenshot by making the UI prettier."
 
@@ -66,7 +66,7 @@ Read the actual code before changing anything. No assumption made about what was
 
 **Root cause 2: PRESS SPACE TO TALK had zero keydown handler anywhere in the codebase.**
 
-Full grep for any Space-key binding: none existed. The M5 first slice had built the backend ALSA/CLI voice path (`ashi voice` command) but never built a browser voice transport. The UI copy promised a feature that had no implementation behind it.
+Full grep for any Space-key binding: none existed. The M5 first slice had built the backend ALSA/CLI voice path (`aeon voice` command) but never built a browser voice transport. The UI copy promised a feature that had no implementation behind it.
 
 **Root cause 3: `Failed to fetch` was already working correctly.**
 
@@ -74,10 +74,10 @@ This was not a bug. `TextConsole.tsx` was surfacing a real, correctly handled er
 
 **Fix applied:**
 
-- `ashi-frontend/src/state/connection/store.tsx` (new): real `GET /health` polling every 5s, 3s timeout, exposing `CONNECTING`/`ONLINE`/`OFFLINE`
+- `aeon-frontend/src/state/connection/store.tsx` (new): real `GET /health` polling every 5s, 3s timeout, exposing `CONNECTING`/`ONLINE`/`OFFLINE`
 - `CognitiveField.tsx`: `ONLINE` indicator driven by real connection state; `TextConsole.tsx` input disabled with truthful "ÆON backend unavailable" when OFFLINE — the `ONLINE + Failed to fetch` contradiction is now structurally impossible
-- `ashi-frontend/src/interaction/VoiceController.tsx` (new): missing browser voice transport — `getUserMedia`/`MediaRecorder` push-to-talk on Space
-- `apps/ashi/src/ashi/app/api_server.py`: `POST /voice/turn` endpoint — real ASR → cognition → TTS pipeline
+- `aeon-frontend/src/interaction/VoiceController.tsx` (new): missing browser voice transport — `getUserMedia`/`MediaRecorder` push-to-talk on Space
+- `apps/aeon/src/aeon/app/api_server.py`: `POST /voice/turn` endpoint — real ASR → cognition → TTS pipeline
 
 **Four additional bugs found only after the fix was exercised live:**
 
@@ -98,16 +98,16 @@ None of these four bugs could have been found without actually using the product
 
 - Real browser screenshot: `ONLINE ●` + `Failed to fetch` in DevTools
 - Grep output: zero Space-key handler in the codebase
-- `ashi-frontend/src/components/CognitiveField.tsx` — hardcoded `<span>ONLINE ●</span>` (before fix)
-- `apps/ashi/src/ashi/app/api_server.py` — `turn_lock` addition
-- `packages/ashi-session/src/ashi/session/state.py` — `abort_turn()` method (new)
+- `aeon-frontend/src/components/CognitiveField.tsx` — hardcoded `<span>ONLINE ●</span>` (before fix)
+- `apps/aeon/src/aeon/app/api_server.py` — `turn_lock` addition
+- `packages/aeon-session/src/aeon/session/state.py` — `abort_turn()` method (new)
 - `docs/phases/phase-m5-1-runtime-integration-report.md` — full M5.1 investigation
 
 ## Diagnosis
 
 **Established:**
 
-The M5 first slice built components that were in the code but not integrated: the backend voice path (`ashi voice`) but not a browser voice transport; the `ONLINE` label but not a health check connection to it. The gap between "there is code for this" and "this is actually working" requires exercising the product against the real running system, not reading the code.
+The M5 first slice built components that were in the code but not integrated: the backend voice path (`aeon voice`) but not a browser voice transport; the `ONLINE` label but not a health check connection to it. The gap between "there is code for this" and "this is actually working" requires exercising the product against the real running system, not reading the code.
 
 "Implemented but not operational as a product" is a distinct state from "implemented." It requires a different verification method: actually using it, not reading it.
 
@@ -141,10 +141,10 @@ Add the health polling connection state from the moment any status label is adde
 
 ## Technical References
 
-- `ashi-frontend/src/state/connection/store.tsx`
-- `ashi-frontend/src/interaction/VoiceController.tsx`
-- `apps/ashi/src/ashi/app/api_server.py` — `turn_lock`, `POST /voice/turn`
-- `packages/ashi-session/src/ashi/session/state.py` — `abort_turn()`
+- `aeon-frontend/src/state/connection/store.tsx`
+- `aeon-frontend/src/interaction/VoiceController.tsx`
+- `apps/aeon/src/aeon/app/api_server.py` — `turn_lock`, `POST /voice/turn`
+- `packages/aeon-session/src/aeon/session/state.py` — `abort_turn()`
 - `docs/phases/phase-m5-1-runtime-integration-report.md`
 
 ## Source Confidence

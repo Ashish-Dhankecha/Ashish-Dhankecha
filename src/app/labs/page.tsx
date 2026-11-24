@@ -29,7 +29,7 @@ const LABS_PRODUCTS: LabItem[] = [
     name: "aeon-kernel",
     desc: "Autonomous AI operating system & sovereign cognitive execution unit with 28 acyclic packages.",
     metric: "28 Packages · 5.4s Latency",
-    url: "/projects/ashi",
+    url: "/projects/aeon",
     badge: "Flagship",
     repo: "Ashish-Dhankecha/aeon",
   },
@@ -56,7 +56,7 @@ const LABS_PRODUCTS: LabItem[] = [
     name: "local-slm-runtime",
     desc: "Quantized llama.cpp GGUF inference pipeline with thread affinity tuning cutting latency from 32.8s to 5.4s.",
     metric: "6x Latency Reduction",
-    url: "/blog/sub-2b-model-benchmark-ashi",
+    url: "/blog/sub-2b-model-benchmark-aeon",
     badge: "llama.cpp",
     repo: "Ashish-Dhankecha/slm-runtime",
   },
@@ -65,7 +65,7 @@ const LABS_PRODUCTS: LabItem[] = [
     name: "cmmu-episodic-memory",
     desc: "Cognitive Memory Management Unit with SQLite Write-Ahead Logging and zero-leak state machines.",
     metric: "Zero Token Leaks",
-    url: "/projects/ashi",
+    url: "/projects/aeon",
     badge: "Memory Unit",
     repo: "Ashish-Dhankecha/cmmu",
   },
@@ -74,7 +74,7 @@ const LABS_PRODUCTS: LabItem[] = [
     name: "action-integrity-gate",
     desc: "Truth-boundary validator requiring empirical proof of work and eliminating empty vacuous completions.",
     metric: "Zero Vacuous Passes",
-    url: "/blog/vacuous-success-bug-ashi",
+    url: "/blog/vacuous-success-bug-aeon",
     badge: "Truth Guard",
     repo: "Ashish-Dhankecha/action-integrity",
   },
@@ -86,7 +86,7 @@ const PAST_EXPERIMENTS: LabItem[] = [
     name: "ollama-soak-runner",
     desc: "High-concurrency soak tester retired after 71 of 82 runs failed due to provider connection resets and 429 signals.",
     metric: "Retired · Replaced by llama.cpp",
-    url: "/blog/ollama-removal-gemini-migration-ashi",
+    url: "/blog/ollama-removal-gemini-migration-aeon",
     badge: "Post-Mortem",
   },
   {
@@ -110,7 +110,7 @@ const PAST_EXPERIMENTS: LabItem[] = [
     name: "llama-cpp-cancellation-segfault",
     desc: "Segmentation fault in llama.cpp caused by abandoned token generation during mid-stream user cancellation.",
     metric: "Resolved · Thread Handles",
-    url: "/blog/segfault-llama-cpp-cancellation-ashi",
+    url: "/blog/segfault-llama-cpp-cancellation-aeon",
     badge: "Bug Audit",
   },
   {
@@ -118,7 +118,7 @@ const PAST_EXPERIMENTS: LabItem[] = [
     name: "rate-limit-health-misinterpretation",
     desc: "Provider 429 rate-limit responses were misinterpreted as healthy endpoints in health checks.",
     metric: "Resolved · Status Discriminated",
-    url: "/blog/rate-limit-health-signal-bug-ashi",
+    url: "/blog/rate-limit-health-signal-bug-aeon",
     badge: "Bug Audit",
   },
   {
@@ -126,7 +126,7 @@ const PAST_EXPERIMENTS: LabItem[] = [
     name: "benchmark-scorer-bugs",
     desc: "Discovery of three methodology flaws in accuracy scoring that skewed local SLM evaluations.",
     metric: "Corrected · Ground-Truth",
-    url: "/blog/benchmark-scorer-bugs-ashi",
+    url: "/blog/benchmark-scorer-bugs-aeon",
     badge: "Audit",
   },
 ];
@@ -786,7 +786,7 @@ export default function LabsPage() {
             </h4>
             <ul className="space-y-2.5 text-xs font-mono">
               <li>
-                <Link href="/projects/ashi" className="hover:text-white transition-colors">
+                <Link href="/projects/aeon" className="hover:text-white transition-colors">
                   ÆON Cognitive OS
                 </Link>
               </li>
@@ -796,7 +796,7 @@ export default function LabsPage() {
                 </Link>
               </li>
               <li>
-                <Link href="/blog/sub-2b-model-benchmark-ashi" className="hover:text-white transition-colors">
+                <Link href="/blog/sub-2b-model-benchmark-aeon" className="hover:text-white transition-colors">
                   llama.cpp Quantized SLMs
                 </Link>
               </li>
@@ -819,7 +819,7 @@ export default function LabsPage() {
                 </Link>
               </li>
               <li>
-                <Link href="/blog/behavioral-integrity-audit-ashi" className="hover:text-white transition-colors">
+                <Link href="/blog/behavioral-integrity-audit-aeon" className="hover:text-white transition-colors">
                   Behavioral Integrity Audits
                 </Link>
               </li>

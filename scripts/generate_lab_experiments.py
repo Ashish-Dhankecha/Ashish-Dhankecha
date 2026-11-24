@@ -81,19 +81,19 @@ experiments = [
     "metricHighlight": True,
     "metricSubtitle": "Cognitive Loop Attribution Tracing & Cascade Elimination",
     "dataset": "40-Turn Baseline (x2-stageA-baseline vs x2-stageA-baseline2)",
-    "target": "ÆON / Ashi Cognitive Architecture (ashi-reasoning & routing)",
+    "target": "ÆON Cognitive Architecture (aeon-reasoning & routing)",
     "hypothesis": "Phase-level monotonic attribution tracing across the multi-stage cognitive loop identifies where turn time is spent and prevents transient 429 quota errors from cascading into catastrophic health degradation.",
-    "architectureSummary": "Attribution event infrastructure in packages/ashi-observability recording per-phase timestamps (perception, reasoning, planning, memory, and LLM dispatch) per turn.",
+    "architectureSummary": "Attribution event infrastructure in packages/aeon-observability recording per-phase timestamps (perception, reasoning, planning, memory, and LLM dispatch) per turn.",
     "environment": {
       "runtime": "Python 3.12 cognitive pipeline with time.monotonic() instrumentation",
       "hardware": "Local Linux Workstation",
-      "dependencies": "packages/ashi-observability, configs/routing.yaml",
+      "dependencies": "packages/aeon-observability, configs/routing.yaml",
       "isolation": "Instrumented production turns under controlled baseline comparison"
     },
     "methodology": [
       "Instrument phase boundaries with microsecond attribution timestamps across turns.",
       "Execute 40-turn baseline (x2-stageA-baseline) observing 22 of 40 turns failing with 'No suitable models found' due to retry cascades.",
-      "Discover that ashi-reasoning alone consumed 51% of total pre-LLM time (2,777 ms p50) without budget caps.",
+      "Discover that aeon-reasoning alone consumed 51% of total pre-LLM time (2,777 ms p50) without budget caps.",
       "Separate HTTP 429 quota signals from health degradation to eliminate false provider unhealthiness.",
       "Wire missing TaskClass.EMBEDDING backup provider in configs/routing.yaml.",
       "Re-run identical 40-turn baseline (x2-stageA-baseline2) to measure post-fix metrics."
@@ -110,7 +110,7 @@ experiments = [
     "proof": {
       "filePath": "reports/x2-stage-a-verification.md & reports/latency-attribution.md",
       "reproduceCommand": "python3 -m tests.soak.run_baseline --baseline x2-stageA-baseline2 --turns 40",
-      "rawOutput": "PHASE X.2 ATTRIBUTION TRACING REPORT:\nBaseline: x2-stageA-baseline (pre-fix) vs x2-stageA-baseline2 (post-fix)\nMetric: First-token p50 latency\nBefore Fix: 32,836 ms | Successful turns: 15/40 (22 failed: No suitable models found)\nAfter Fix:   5,450 ms | Successful turns: 39/40 (Clean tier rotation)\n\nBreakdown of 5,450 ms p50:\n- ashi-reasoning: 2,777 ms (51% of total)\n- Perception turn path: 24 µs\n- Total cognitive pipeline (ex-LLM): ~2,673 ms\n\nAttribution Findings:\n1. 429 retry cascade was compounding latency by marking endpoints degraded.\n2. TaskClass.EMBEDDING lacked backup provider, causing hard turn failures.\n3. Rate-limit / health-signal separation was single highest-leverage architectural fix.\nVerdict: VERIFIED IN CLAUDE.md MEASURED CONSTRAINTS"
+      "rawOutput": "PHASE X.2 ATTRIBUTION TRACING REPORT:\nBaseline: x2-stageA-baseline (pre-fix) vs x2-stageA-baseline2 (post-fix)\nMetric: First-token p50 latency\nBefore Fix: 32,836 ms | Successful turns: 15/40 (22 failed: No suitable models found)\nAfter Fix:   5,450 ms | Successful turns: 39/40 (Clean tier rotation)\n\nBreakdown of 5,450 ms p50:\n- aeon-reasoning: 2,777 ms (51% of total)\n- Perception turn path: 24 µs\n- Total cognitive pipeline (ex-LLM): ~2,673 ms\n\nAttribution Findings:\n1. 429 retry cascade was compounding latency by marking endpoints degraded.\n2. TaskClass.EMBEDDING lacked backup provider, causing hard turn failures.\n3. Rate-limit / health-signal separation was single highest-leverage architectural fix.\nVerdict: VERIFIED IN CLAUDE.md MEASURED CONSTRAINTS"
     }
   },
   {
@@ -151,8 +151,8 @@ experiments = [
     }
   },
   {
-    "id": "ashi-apex-livecodebench",
-    "name": "ashi-apex-livecodebench-head2head",
+    "id": "aeon-apex-livecodebench",
+    "name": "aeon-apex-livecodebench-head2head",
     "category": "benchmarks",
     "categoryLabel": "Competitive Code Eval",
     "status": "BENCHMARKED",
@@ -162,7 +162,7 @@ experiments = [
     "dataset": "LiveCodeBench hidden competitive programming problems",
     "target": "gemini-3.6-flash vs openai/gpt-oss-20b",
     "hypothesis": "Deterministic test verification on hidden test suites can quantify real semantic problem solving speed differences between lightweight frontier models and local open weights.",
-    "architectureSummary": "Ashi-Apex benchmark runner using aeon-harness verifier with strict whitespace and JSON token equality grading.",
+    "architectureSummary": "AEON-Apex benchmark runner using aeon-harness verifier with strict whitespace and JSON token equality grading.",
     "environment": {
       "runtime": "aeon-harness Linux Subprocess Runner",
       "hardware": "Local Workstation (Ryzen 9, 32GB RAM)",
@@ -185,7 +185,7 @@ experiments = [
     "proof": {
       "filePath": "02_AEON_Ecosystem/Evaluation_Submissions/aeon-regress/bench-gemini-36flash/REPORT.md",
       "reproduceCommand": "bash /media/ashish/Ashish1/02_AEON_Ecosystem/Evaluation_Submissions/aeon-regress/bench100-runner.sh",
-      "rawOutput": gemini_report
+      "rawOutput": gemini_report.replace("Ashi-Apex", "AEON-Apex").replace("Ashi", "AEON")
     }
   },
 
@@ -756,7 +756,7 @@ experiments = [
       "Python object truthiness: custom classes without __bool__ defaulted to True when instantiated with empty collections."
     ],
     "proof": {
-      "filePath": "AEON/docs/audits/ & blog/vacuous-success-bug-ashi.md",
+      "filePath": "AEON/docs/audits/ & blog/vacuous-success-bug-aeon.md",
       "reproduceCommand": "pytest tests/audits/test_vacuous_success.py -v",
       "rawOutput": "POST-MORTEM AUDIT: Vacuous Success Defect\nRoot Cause: Python truthiness fallback on empty plan container\nObserved Failure: Agent marked task complete in 370ms with zero bash/file tool invocations\nFix Applied: ActionIntegrityGate.assert_evidence_present(task_id)\nPost-Fix Behavior: Empty plans raise VacuousCompletionError; tasks require verified proof.\nStatus: RESOLVED & VERIFIED IN CI"
     }
@@ -993,6 +993,8 @@ export interface ExperimentDetail {
     };
   };
 }
+
+export type LabExperiment = ExperimentDetail;
 
 export const LAB_EXPERIMENTS: ExperimentDetail[] = ''' + json.dumps(experiments, indent=2) + ''';
 

@@ -28,10 +28,10 @@ export function getAllProjects(): LabProject[] {
  */
 export function getProjectBySlug(slug: string): LabProject | undefined {
   const norm = slug.toLowerCase().trim();
-  if (norm === "aeon" || norm === "æon") {
+  if (norm === "aeon" || norm === "æon" || norm === "ashi") {
     return labData.projects.find(
       (p) =>
-        p.id.toLowerCase() === "ashi" ||
+        p.id.toLowerCase() === "aeon" ||
         p.short_name.toLowerCase() === "æon" ||
         p.short_name.toLowerCase() === "aeon"
     );
@@ -49,11 +49,24 @@ export function getAllLabPieces(): LabPiece[] {
 }
 
 /**
- * Retrieves a single content piece by slug.
+ * Retrieves a single content piece by slug, with backward compatibility for legacy slugs.
  */
 export function getLabPieceBySlug(slug: string): LabPiece | undefined {
   const norm = slug.toLowerCase().trim();
-  return labData.pieces.find((p) => p.slug.toLowerCase() === norm);
+  const directMatch = labData.pieces.find((p) => p.slug.toLowerCase() === norm);
+  if (directMatch) return directMatch;
+
+  // Backward compatibility: map legacy -ashi slug to -aeon
+  if (norm.endsWith("-ashi")) {
+    const aeonSlug = norm.replace(/-ashi$/, "-aeon");
+    return labData.pieces.find((p) => p.slug.toLowerCase() === aeonSlug);
+  }
+  if (norm.startsWith("ashi-")) {
+    const aeonSlug = norm.replace(/^ashi-/, "aeon-");
+    return labData.pieces.find((p) => p.slug.toLowerCase() === aeonSlug);
+  }
+
+  return undefined;
 }
 
 /**
@@ -61,8 +74,8 @@ export function getLabPieceBySlug(slug: string): LabPiece | undefined {
  */
 export function getLabPiecesByProject(projectSlug: string): LabPiece[] {
   let norm = projectSlug.toLowerCase().trim();
-  if (norm === "aeon" || norm === "æon") {
-    norm = "ashi";
+  if (norm === "aeon" || norm === "æon" || norm === "ashi") {
+    norm = "aeon";
   }
   return labData.pieces.filter((p) => p.project_slug.toLowerCase() === norm);
 }

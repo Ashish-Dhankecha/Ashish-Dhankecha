@@ -98,7 +98,7 @@ export function ProjectsSection() {
                 {/* Action Links */}
                 <div className="flex items-center gap-5 pt-3">
                   <Link
-                    href="/projects/ashi"
+                    href="/projects/aeon"
                     className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#059669] hover:text-[#047857] underline decoration-[#059669] decoration-1 underline-offset-4 transition-colors"
                   >
                     <span>Read Architecture Case Study</span>

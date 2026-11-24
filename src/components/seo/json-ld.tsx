@@ -129,7 +129,7 @@ export function FaqJsonLd() {
         name: "What flagship projects has Ashish Dhankecha built?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Ashish Dhankecha is the architect behind ÆON (Ashi), an autonomous personal cognitive operating system featuring a 28-package uv workspace with zero circular dependencies, episodic memory gatekeepers, and sovereign offline SLM inference. He also engineered the SIH26117 air-gapped on-premise industrial AI compliance workbench.",
+          text: "Ashish Dhankecha is the architect behind ÆON, an autonomous personal cognitive operating system featuring a 28-package uv workspace with zero circular dependencies, episodic memory gatekeepers, and sovereign offline SLM inference. He also engineered the SIH26117 air-gapped on-premise industrial AI compliance workbench.",
         },
       },
       {

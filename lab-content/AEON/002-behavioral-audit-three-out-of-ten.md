@@ -1,6 +1,6 @@
 ---
 title: 'Scoring a Running AI System 3/10: The Behavioral Integrity Audit'
-slug: behavioral-integrity-audit-ashi
+slug: behavioral-integrity-audit-aeon
 content_type: POST_MORTEM
 project: ÆON
 status: "Partial \u2014 fixes applied, score moved to 6/10 as of Part 2 Final"
@@ -51,7 +51,7 @@ What does the running system actually do in practice, and does it match what the
 
 ## Initial Approach
 
-Static forensic trace of HEAD plus 22 live turns against `ashi serve` (real Gemini, real Postgres, 2,941-record memory store) plus direct inspection of persisted state plus one real process restart.
+Static forensic trace of HEAD plus 22 live turns against `aeon serve` (real Gemini, real Postgres, 2,941-record memory store) plus direct inspection of persisted state plus one real process restart.
 
 No code was changed during the audit. Two files were created under `reports/behavioral-audit/`.
 
@@ -171,9 +171,9 @@ A cognitive system's correctness cannot be measured by testing subsystems in iso
 ## Technical References
 
 - `reports/behavioral-audit/BEHAVIORAL_INTEGRITY_AUDIT.md`
-- `apps/ashi/src/ashi/app/operator/operator.py:792`
-- `apps/ashi/src/ashi/app/contributors/presence.py:174-182`
-- `packages/ashi-presence/src/ashi/presence/initiative.py`
+- `apps/aeon/src/aeon/app/operator/operator.py:792`
+- `apps/aeon/src/aeon/app/contributors/presence.py:174-182`
+- `packages/aeon-presence/src/aeon/presence/initiative.py`
 - `docs/decisions/0132-phase-t-action-integrity-and-commitment-durability.md`
 - `reports/part2-final/FINAL_COMPLETION_REPORT.md`
 

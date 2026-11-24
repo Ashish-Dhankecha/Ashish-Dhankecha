@@ -1,6 +1,6 @@
 ---
 title: 'The 12-Hour Benchmark Hang That Wasn''t: Monitoring vs. Work'
-slug: benchmark-hang-monitoring-gap-ashi
+slug: benchmark-hang-monitoring-gap-aeon
 content_type: DEBUGGING_DISCOVERY
 project: ÆON
 status: "Closed \u2014 progress logging added"
@@ -91,7 +91,7 @@ The benchmark completed correctly. The monitoring mechanism (a background watche
 
 ## What Changed
 
-`apps/ashi/src/ashi/scripts/inference_model_benchmark.py` now prints one flushed line per completed generation via `_ProgressLogger`:
+`apps/aeon/src/aeon/scripts/inference_model_benchmark.py` now prints one flushed line per completed generation via `_ProgressLogger`:
 
 ```
 [137/444] qwen2.5-1.5b amb-02 (repeat 2/2) ok 1204ms — elapsed 210s, ETA 353s
@@ -117,7 +117,7 @@ The gap between "the work was done" and "I knew the work was done" is a monitori
 
 ## Technical References
 
-- `apps/ashi/src/ashi/scripts/inference_model_benchmark.py` — `_ProgressLogger`
+- `apps/aeon/src/aeon/scripts/inference_model_benchmark.py` — `_ProgressLogger`
 - `docs/phases/phase-i3-benchmark-hang-root-cause.md`
 - `reports/i3-model-benchmark.json`
 

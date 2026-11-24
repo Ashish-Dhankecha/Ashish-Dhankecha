@@ -1,6 +1,6 @@
 ---
 title: 'The Vacuous Success Bug: When Empty Plans Count as Achievements'
-slug: vacuous-success-bug-ashi
+slug: vacuous-success-bug-aeon
 content_type: DEBUGGING_DISCOVERY
 project: ÆON
 status: Fixed
@@ -42,7 +42,7 @@ A Python truth-value edge case caused every user commitment to be silently filed
 
 ## Context
 
-ÆON is a personal AI system with a planning layer (`ashi-planning`) that creates `Plan` objects attached to `Goal` records. A `ProactiveCognitionRuntime` was designed to sweep through open goals and surface reminders or initiate check-ins. The architecture was complete, tested, and certified — the bug lived somewhere else entirely.
+ÆON is a personal AI system with a planning layer (`aeon-planning`) that creates `Plan` objects attached to `Goal` records. A `ProactiveCognitionRuntime` was designed to sweep through open goals and surface reminders or initiate check-ins. The architecture was complete, tested, and certified — the bug lived somewhere else entirely.
 
 ## The Question
 
@@ -50,7 +50,7 @@ Why did ÆON never initiate a proactive contact in its entire operational lifeti
 
 ## Initial Approach
 
-The assumption was that the proactive runtime had a bug or was not properly wired. A forensic audit of the running system (`ashi serve` instance, real Gemini, real Postgres, ~2,941 memory records, 22 live turns) examined persisted state directly.
+The assumption was that the proactive runtime had a bug or was not properly wired. A forensic audit of the running system (`aeon serve` instance, real Gemini, real Postgres, ~2,941 memory records, 22 live turns) examined persisted state directly.
 
 ## What Happened
 
@@ -73,8 +73,8 @@ It denied having the follow-up, named the exact follow-up it had discarded, and 
 
 ## Evidence
 
-- `apps/ashi/src/ashi/app/operator/operator.py:792` — the exact line where `stop_reason == COMPLETED` led to `GoalStatus.ACHIEVED`
-- `apps/ashi/src/ashi/app/planning/pipeline_stage.py:75` — injected the "tell the user the action is queued" instruction regardless of whether a proposal was persisted
+- `apps/aeon/src/aeon/app/operator/operator.py:792` — the exact line where `stop_reason == COMPLETED` led to `GoalStatus.ACHIEVED`
+- `apps/aeon/src/aeon/app/planning/pipeline_stage.py:75` — injected the "tell the user the action is queued" instruction regardless of whether a proposal was persisted
 - Live database query: `select count(*) from pending_approvals` showed unchanged count after three separate "queue this" interactions
 - `proactive/runtime.py:138` — `ProactiveCognitionRuntime.run_sweep()` filters out `ACHIEVED` goals by design (correct behavior; wrong input)
 - `reports/behavioral-audit/BEHAVIORAL_INTEGRITY_AUDIT.md` — full documented audit
@@ -121,10 +121,10 @@ More broadly: any system where "doing nothing" is semantically equivalent to "co
 
 ## Technical References
 
-- `apps/ashi/src/ashi/app/operator/operator.py:792`
-- `apps/ashi/src/ashi/app/planning/pipeline_stage.py:75`
-- `packages/ashi-planning/src/ashi/planning/formation.py:114`
-- `apps/ashi/src/ashi/app/planning/proactive/runtime.py:138`
+- `apps/aeon/src/aeon/app/operator/operator.py:792`
+- `apps/aeon/src/aeon/app/planning/pipeline_stage.py:75`
+- `packages/aeon-planning/src/aeon/planning/formation.py:114`
+- `apps/aeon/src/aeon/app/planning/proactive/runtime.py:138`
 - `docs/decisions/0132-phase-t-action-integrity-and-commitment-durability.md`
 - `reports/behavioral-audit/BEHAVIORAL_INTEGRITY_AUDIT.md`
 

@@ -28,7 +28,7 @@ const DEFAULT_KEYWORDS = [
   "Multi-Agent Swarms",
   "SSASIT Surat",
   "Computer Engineering",
-  "Ashi OS",
+  "ÆON OS",
   "ÆON",
   "SIH26117",
   "Ashish Labs",

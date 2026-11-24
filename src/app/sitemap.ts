@@ -58,13 +58,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  // 3. Project Case Studies (e.g. /projects/ashi, /projects/sih)
-  const caseStudyUrls: MetadataRoute.Sitemap = caseStudySlugs.map((slug) => ({
-    url: `${siteConfig.url}/projects/${slug}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.9,
-  }));
+  // 3. Project Case Studies (e.g. /projects/aeon, /projects/sih)
+  const caseStudyUrls: MetadataRoute.Sitemap = caseStudySlugs
+    .filter((slug) => slug !== "ashi")
+    .map((slug) => ({
+      url: `${siteConfig.url}/projects/${slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    }));
 
   // 4. Blog Posts
   const blogUrls: MetadataRoute.Sitemap = pieces.map((piece) => ({

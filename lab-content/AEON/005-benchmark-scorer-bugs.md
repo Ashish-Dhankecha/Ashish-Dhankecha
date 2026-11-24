@@ -1,6 +1,6 @@
 ---
 title: 'Three Scorer Bugs in a Single Benchmark: A Methodology Audit'
-slug: benchmark-scorer-bugs-ashi
+slug: benchmark-scorer-bugs-aeon
 content_type: DEBUGGING_DISCOVERY
 project: ÆON
 status: "Completed \u2014 bugs fixed, numbers corrected"
@@ -52,7 +52,7 @@ Are the benchmark numbers from the I.3 Closure run trustworthy?
 
 ## Initial Approach
 
-Static analysis of `reports/i3-closure-qwen-rerun.json` (123 generation records) plus direct code reading of `_score()` in `apps/ashi/src/ashi/scripts/inference_model_benchmark.py`. 25 records were manually re-scored and compared against the automated scorer's verdict.
+Static analysis of `reports/i3-closure-qwen-rerun.json` (123 generation records) plus direct code reading of `_score()` in `apps/aeon/src/aeon/scripts/inference_model_benchmark.py`. 25 records were manually re-scored and compared against the automated scorer's verdict.
 
 ## What Happened
 
@@ -95,7 +95,7 @@ After applying corrected destination matching: this figure updated to **14 of 14
 ## Evidence
 
 - `reports/i3-closure-qwen-rerun.json` — 123 generation records
-- `apps/ashi/src/ashi/scripts/inference_model_benchmark.py` — `_score()` function
+- `apps/aeon/src/aeon/scripts/inference_model_benchmark.py` — `_score()` function
 - `docs/phases/phase-i3-methodology-audit.md` — full investigation
 - `docs/phases/phase-i3-scorer-corrections.md` — re-scoring results
 - `docs/phases/phase-i3-benchmark-certification.md` — final certification
@@ -136,7 +136,7 @@ In LLM benchmarks, "the no-action case" is frequently a scoring trap. A correct 
 
 ## Technical References
 
-- `apps/ashi/src/ashi/scripts/inference_model_benchmark.py` — `_score()`
+- `apps/aeon/src/aeon/scripts/inference_model_benchmark.py` — `_score()`
 - `docs/phases/phase-i3-methodology-audit.md`
 - `docs/phases/phase-i3-scorer-corrections.md`
 - `reports/i3-closure-qwen-rerun-corrected.json`

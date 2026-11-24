@@ -1,6 +1,6 @@
 ---
 title: Removing Ollama After 71 of 82 Soak Failures Were 'Timeout Connecting to Ollama'
-slug: ollama-removal-gemini-migration-ashi
+slug: ollama-removal-gemini-migration-aeon
 content_type: ARCHITECTURE_DECISION
 project: ÆON
 status: Implemented
@@ -68,7 +68,7 @@ The existing provider abstraction (`BaseProvider`/`LiteLLMProvider`) was already
 The `LiteLLMProvider.embed()` method had a latent gap: it never vendor-qualified its model string (didn't call `_qualify_model()`), while `chat()`/`stream_chat()` both did. This was harmless while EMBEDDING routed to Ollama (which has no litellm vendor-prefix concept), but would have caused a silent misroute to Vertex AI's ADC fallback instead of the Google AI Studio API-key path for any cloud embedding model. Found and fixed during wiring.
 
 **What was deleted — entirely:**
-- `packages/ashi-llm/src/ashi/llm/providers/ollama/` — the whole subpackage
+- `packages/aeon-llm/src/aeon/llm/providers/ollama/` — the whole subpackage
 - `providers/local.py` — `LocalProvider`, which had no other subclass anywhere
 - `bootstrap.py`'s `verify_ollama_models` pre-flight check, Ollama provider construction, dynamic model-discovery loop
 - `docker-compose.yml`'s `ollama` service/volume
@@ -83,8 +83,8 @@ The `LiteLLMProvider.embed()` method had a latent gap: it never vendor-qualified
 
 - `reports/soak/m273-certification-12h/` — 71 of 82 failures with `TimeoutError: Timeout connecting to Ollama`
 - `docs/decisions/0041-ollama-removal-gemini-migration.md`
-- `packages/ashi-llm/src/ashi/llm/providers/` — before/after directory structure
-- `packages/ashi-llm/src/ashi/llm/providers/litellm/provider.py` — `_qualify_model()` fix
+- `packages/aeon-llm/src/aeon/llm/providers/` — before/after directory structure
+- `packages/aeon-llm/src/aeon/llm/providers/litellm/provider.py` — `_qualify_model()` fix
 
 ## Diagnosis
 
@@ -95,7 +95,7 @@ Ollama is a local daemon with its own startup overhead, model-registry conventio
 The solution was not to make Ollama more reliable — it was to eliminate the only source of `TimeoutError: Timeout connecting to Ollama` from the codebase entirely by ensuring `OllamaClient` no longer exists.
 
 **Consequence of "no compatibility layer":**
-`uv run ashi` and most of the test suite (anything using the real `bootstrap()` via the `ashi_app` fixture) now require a live `GEMINI_API_KEY`. This was the explicit intent — not an oversight.
+`uv run aeon` and most of the test suite (anything using the real `bootstrap()` via the `aeon_app` fixture) now require a live `GEMINI_API_KEY`. This was the explicit intent — not an oversight.
 
 ## What Changed
 
@@ -122,9 +122,9 @@ Removing a dependency entirely is cleaner than adding a compatibility layer to a
 ## Technical References
 
 - `docs/decisions/0041-ollama-removal-gemini-migration.md`
-- `packages/ashi-llm/src/ashi/llm/providers/litellm/provider.py`
+- `packages/aeon-llm/src/aeon/llm/providers/litellm/provider.py`
 - `configs/routing.yaml`
-- `packages/ashi-memory/src/ashi/memory/retrieval/semantic.py` — `SemanticRanker.min_similarity`
+- `packages/aeon-memory/src/aeon/memory/retrieval/semantic.py` — `SemanticRanker.min_similarity`
 - `reports/soak/m273-certification-12h/`
 
 ## Source Confidence

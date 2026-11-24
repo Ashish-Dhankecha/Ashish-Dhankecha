@@ -15,7 +15,7 @@ interface FeaturedArticle {
 
 const FEATURED_ARTICLES: FeaturedArticle[] = [
   {
-    slug: "vacuous-success-bug-ashi",
+    slug: "vacuous-success-bug-aeon",
     title: "The Vacuous Success Bug: When Empty Plans Count as Achievements",
     date: "August 2026",
     readTime: "5 min read",
@@ -25,7 +25,7 @@ const FEATURED_ARTICLES: FeaturedArticle[] = [
     tag: "#invariants",
   },
   {
-    slug: "sub-2b-model-benchmark-ashi",
+    slug: "sub-2b-model-benchmark-aeon",
     title: "Benchmarking Six Sub-2B Models for On-Device Structured Intent Inference",
     date: "August 2026",
     readTime: "7 min read",
@@ -35,7 +35,7 @@ const FEATURED_ARTICLES: FeaturedArticle[] = [
     tag: "#local-slm",
   },
   {
-    slug: "destructive-test-database-interlock-ashi",
+    slug: "destructive-test-database-interlock-aeon",
     title: "When pytest Truncates Your Live Database: The Destructive Test Interlock",
     date: "August 2026",
     readTime: "6 min read",

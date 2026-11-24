@@ -51,7 +51,7 @@ export function BuildEvolutionGraph() {
                   01
                 </div>
                 <Link
-                  href="/projects/ashi"
+                  href="/projects/aeon"
                   className="flex-1 p-5 bg-emerald-50/40 border border-emerald-200 hover:border-emerald-300 hover:bg-emerald-50/70 rounded-xl group transition-all block shadow-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1">

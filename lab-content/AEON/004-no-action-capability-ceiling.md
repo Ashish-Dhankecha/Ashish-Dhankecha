@@ -1,6 +1,6 @@
 ---
 title: 'Qwen2.5-1.5B''s No-Action Ceiling: When Prompt Engineering Stops Working'
-slug: no-action-failure-investigation-ashi
+slug: no-action-failure-investigation-aeon
 content_type: EXPERIMENT
 project: ÆON
 status: "Completed \u2014 Recommendation: Option B (execution safeguard)"
@@ -142,7 +142,7 @@ The model failed against an exact repeat of its own in-context few-shot example 
 - `reports/i4-2-supplementary-noaction.json` — 30-sample supplementary diagnostic
 - `reports/i4-implementation-validation.json` — certified Phase I.4.1 baseline
 - `docs/phases/phase-i4-2-production-readiness-investigation.md`
-- `apps/ashi/src/ashi/app/inference/prompts.py` — `_SYSTEM_PROMPT_V2`
+- `apps/aeon/src/aeon/app/inference/prompts.py` — `_SYSTEM_PROMPT_V2`
 
 ## Diagnosis
 
@@ -183,7 +183,7 @@ For autonomous assistant systems, "no-action accuracy" — the rate at which the
 - `docs/phases/phase-i4-2-production-readiness-investigation.md`
 - `reports/i4-2-quantization-comparison.json`
 - `reports/i4-2-supplementary-noaction.json`
-- `apps/ashi/src/ashi/app/inference/prompts.py`
+- `apps/aeon/src/aeon/app/inference/prompts.py`
 - `docs/decisions/0046-execution-permission-boundary.md` (PermissionBoundary)
 
 ## Source Confidence

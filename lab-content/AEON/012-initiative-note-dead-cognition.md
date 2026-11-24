@@ -1,6 +1,6 @@
 ---
 title: The Initiative Note That Was Computed Every Turn and Dropped Before Rendering
-slug: initiative-note-dead-cognition-ashi
+slug: initiative-note-dead-cognition-aeon
 content_type: DEBUGGING_DISCOVERY
 project: ÆON
 status: Fixed
@@ -43,7 +43,7 @@ Fixed (Phase T)
 
 ## Context
 
-ÆON's `ashi-presence` package has an `initiative.py` module that computes whether ÆON should initiate a topic this turn — a check-in, a follow-up, a proactive reference to something it knows. The module was implemented, tested, and part of the certified architecture. The behavioral audit found ÆON had never initiated a contact in its lifetime.
+ÆON's `aeon-presence` package has an `initiative.py` module that computes whether ÆON should initiate a topic this turn — a check-in, a follow-up, a proactive reference to something it knows. The module was implemented, tested, and part of the certified architecture. The behavioral audit found ÆON had never initiated a contact in its lifetime.
 
 ## The Question
 
@@ -59,7 +59,7 @@ The trace took approximately two minutes. The result:
 
 `presence/initiative.py` computes `initiative_note: str | None` and returns it.
 
-`apps/ashi/src/ashi/app/contributors/presence.py` receives the result. At line 174:
+`apps/aeon/src/aeon/app/contributors/presence.py` receives the result. At line 174:
 
 ```python
 result = initiative_service.compute(...)
@@ -81,8 +81,8 @@ The teaching flow — ÆON detecting an opportunity to teach the user something 
 
 ## Evidence
 
-- `apps/ashi/src/ashi/app/contributors/presence.py:174-182` — the drop site
-- `packages/ashi-presence/src/ashi/presence/initiative.py` — the compute site
+- `apps/aeon/src/aeon/app/contributors/presence.py:174-182` — the drop site
+- `packages/aeon-presence/src/aeon/presence/initiative.py` — the compute site
 - `reports/behavioral-audit/BEHAVIORAL_INTEGRITY_AUDIT.md` — "initiative: DEAD" in the dead-cognition table
 - Phase T ADR `docs/decisions/0132-phase-t-action-integrity-and-commitment-durability.md` — T7/T8
 
@@ -130,8 +130,8 @@ In a system with a pipeline architecture — compute → assemble → render →
 
 ## Technical References
 
-- `apps/ashi/src/ashi/app/contributors/presence.py:174-182`
-- `packages/ashi-presence/src/ashi/presence/initiative.py`
+- `apps/aeon/src/aeon/app/contributors/presence.py:174-182`
+- `packages/aeon-presence/src/aeon/presence/initiative.py`
 - `reports/behavioral-audit/BEHAVIORAL_INTEGRITY_AUDIT.md`
 - `docs/decisions/0132-phase-t-action-integrity-and-commitment-durability.md` T7/T8
 

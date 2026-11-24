@@ -1,7 +1,7 @@
 ---
 title: 'World Perception at 24 Microseconds: Designing an LLM-Free Ambient Awareness
   Layer'
-slug: world-perception-on-turn-path-design-ashi
+slug: world-perception-on-turn-path-design-aeon
 content_type: TECHNICAL_DESIGN
 project: ÆON
 status: Implemented and benchmarked
@@ -46,7 +46,7 @@ Implemented and benchmarked
 
 For a personal AI assistant to give contextually aware answers about the user's actual work environment, it needs ambient awareness: what files exist, what's changed recently, what git branch is active, what processes are running. This awareness cannot be computed per-turn (too expensive) and cannot be completely stale (too inaccurate).
 
-Phase X.3 designed and implemented `ashi-perception` — a background perception loop that runs independently of turns and makes its snapshot available to turns with minimal overhead.
+Phase X.3 designed and implemented `aeon-perception` — a background perception loop that runs independently of turns and makes its snapshot available to turns with minimal overhead.
 
 ## The Question
 
@@ -103,9 +103,9 @@ The frame actually survives the real attention competition and reaches the promp
 
 - `reports/x3-step6-perception-bench.json` — 1,725 observations per pass, 10 passes
 - `reports/x3-step6-verification.md` — full verification report
-- `packages/ashi-perception/src/ashi/perception/` — implementation
+- `packages/aeon-perception/src/aeon/perception/` — implementation
 - `configs/perception.yaml` — `max_entries: 5000`, 60-second interval
-- `apps/ashi/src/ashi/app/attention/frame.py` — turn-path snapshot read
+- `apps/aeon/src/aeon/app/attention/frame.py` — turn-path snapshot read
 
 ## Diagnosis
 
@@ -145,10 +145,10 @@ The expensive work amortizes across many turns. The interaction latency budget c
 
 ## Technical References
 
-- `packages/ashi-perception/src/ashi/perception/loop.py` — `PerceptionLoop`
-- `packages/ashi-perception/src/ashi/perception/sensors/` — `fs.local`, `git.local`
-- `packages/ashi-perception/src/ashi/perception/assembler.py` — zero-growth assembly
-- `apps/ashi/src/ashi/app/attention/frame.py` — turn-path snapshot read
+- `packages/aeon-perception/src/aeon/perception/loop.py` — `PerceptionLoop`
+- `packages/aeon-perception/src/aeon/perception/sensors/` — `fs.local`, `git.local`
+- `packages/aeon-perception/src/aeon/perception/assembler.py` — zero-growth assembly
+- `apps/aeon/src/aeon/app/attention/frame.py` — turn-path snapshot read
 - `reports/x3-step6-verification.md`
 - `configs/perception.yaml`
 

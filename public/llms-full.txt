@@ -29,7 +29,7 @@ This document contains the complete, unabridged technical documentation of Ashis
 - **State & Storage:** SQLite (WAL mode for microsecond transactions), PostgreSQL + pgvector (hybrid semantic search)
 
 ## Flagship Systems
-- **ÆON (Ashi) — Autonomous Personal Cognitive OS:** Built as a 28-package Python uv workspace with strict acyclic dependencies, episodic memory gatekeepers, sovereign local SLM inference (5.4s turn latency), and verified truth boundaries. [Case Study](https://ashishdhankecha.com/projects/ashi)
+- **ÆON — Autonomous Personal Cognitive OS:** Built as a 28-package Python uv workspace with strict acyclic dependencies, episodic memory gatekeepers, sovereign local SLM inference (5.4s turn latency), and verified truth boundaries. [Case Study](https://ashishdhankecha.com/projects/aeon)
 - **SIH26117 — Air-Gapped Industrial AI Compliance Workbench:** 100% offline industrial compliance and real-time SOP verification engine with 0 cloud egress and strict on-premise container isolation. [Case Study](https://ashishdhankecha.com/projects/sih)
 
 ## Ashish Labs — 24 Verified Empirical Experiments
@@ -38,7 +38,7 @@ Ashish Labs (https://ashishdhankecha.com/labs) documents 24 reproducible enginee
 - [swebench-verified-500-nemotron](https://ashishdhankecha.com/labs/swebench-verified-nemotron): Enforcing the 6 Gravitas state invariants (Ground Before Mutating, Scope Guard, Evidence Ledger) prevents recursive hallucination loops and enables subagents to converge on valid patches in complex multi-file codebases. (Metric: 339 / 500 Resolved (67.8%)) [Category: benchmarks]
 - [phase-x2-latency-attribution-tracing](https://ashishdhankecha.com/labs/phase-x2-latency-attribution): Phase-level monotonic attribution tracing across the multi-stage cognitive loop identifies where turn time is spent and prevents transient 429 quota errors from cascading into catastrophic health degradation. (Metric: 32.8s → 5.4s p50 (6x Speedup)) [Category: benchmarks]
 - [gemini-family-direct-regression](https://ashishdhankecha.com/labs/gemini-subfamily-regression): Sub-family model updates frequently introduce subtle prompt drift or tool invocation latency regressions that must be caught by automated continuous regression tests. (Metric: 100 Tasks · 4 Model Iterations) [Category: benchmarks]
-- [ashi-apex-livecodebench-head2head](https://ashishdhankecha.com/labs/ashi-apex-livecodebench): Deterministic test verification on hidden test suites can quantify real semantic problem solving speed differences between lightweight frontier models and local open weights. (Metric: pass@1 = 50.0% (2/4 Hidden)) [Category: benchmarks]
+- [aeon-apex-livecodebench-head2head](https://ashishdhankecha.com/labs/aeon-apex-livecodebench): Deterministic test verification on hidden test suites can quantify real semantic problem solving speed differences between lightweight frontier models and local open weights. (Metric: pass@1 = 50.0% (2/4 Hidden)) [Category: benchmarks]
 - [operation-larkspur-12h-chaos-soak](https://ashishdhankecha.com/labs/operation-larkspur-chaos-soak): Continuous 12-hour multi-dimensional chaos injection (SIGKILL, socket drops, voice barge-ins, WAN blackouts) will surface architectural leaks that synthetic unit tests miss. (Metric: 12h Continuous · Score 6.4/10) [Category: chaos]
 - [process-murder-kill-9-recovery](https://ashishdhankecha.com/labs/kill9-murder-trials): A write-ahead effect journal with two-phase commit guarantees zero orphaned side effects and zero lost state transitions when the process is terminated via SIGKILL at arbitrary execution points. (Metric: 0 Lost Events · 37,686 Acked) [Category: chaos]
 - [postgres-socket-drop-partition](https://ashishdhankecha.com/labs/postgres-socket-drop-partition): Sudden TCP socket termination and network timeouts during transactional DDL mutations will roll back cleanly without leaving locked tables or broken schema migrations. (Metric: 45 Trials · 0 Corruptions) [Category: chaos]
@@ -149,13 +149,13 @@ Phase-level monotonic attribution tracing across the multi-stage cognitive loop 
 ### Test Environment
 - Runtime: Python 3.12 cognitive pipeline with time.monotonic() instrumentation
 - Hardware Constraints: Local Linux Workstation
-- Dependencies: packages/ashi-observability, configs/routing.yaml
+- Dependencies: packages/aeon-observability, configs/routing.yaml
 - Isolation Model: Instrumented production turns under controlled baseline comparison
 
 ### Step-by-Step Methodology
 1. Instrument phase boundaries with microsecond attribution timestamps across turns.
 1. Execute 40-turn baseline (x2-stageA-baseline) observing 22 of 40 turns failing with 'No suitable models found' due to retry cascades.
-1. Discover that ashi-reasoning alone consumed 51% of total pre-LLM time (2,777 ms p50) without budget caps.
+1. Discover that aeon-reasoning alone consumed 51% of total pre-LLM time (2,777 ms p50) without budget caps.
 1. Separate HTTP 429 quota signals from health degradation to eliminate false provider unhealthiness.
 1. Wire missing TaskClass.EMBEDDING backup provider in configs/routing.yaml.
 1. Re-run identical 40-turn baseline (x2-stageA-baseline2) to measure post-fix metrics.
@@ -180,7 +180,7 @@ Before Fix: 32,836 ms | Successful turns: 15/40 (22 failed: No suitable models f
 After Fix:   5,450 ms | Successful turns: 39/40 (Clean tier rotation)
 
 Breakdown of 5,450 ms p50:
-- ashi-reasoning: 2,777 ms (51% of total)
+- aeon-reasoning: 2,777 ms (51% of total)
 - Perception turn path: 24 µs
 - Total cognitive pipeline (ex-LLM): ~2,673 ms
 
@@ -235,13 +235,13 @@ stress-ab: control-r1, control-r2, treatment-r1, treatment-r2 passed.
 ```
 
 ---
-## Experiment: ashi-apex-livecodebench-head2head (ashi-apex-livecodebench)
+## Experiment: aeon-apex-livecodebench-head2head (aeon-apex-livecodebench)
 - **Category:** benchmarks
 - **Status:** Verified
 - **Date:** 2026
 - **Key Metric:** pass@1 = 50.0% (2/4 Hidden)
 - **Source Code / File Path:** `02_AEON_Ecosystem/Evaluation_Submissions/aeon-regress/bench-gemini-36flash/REPORT.md`
-- **URL:** https://ashishdhankecha.com/labs/ashi-apex-livecodebench
+- **URL:** https://ashishdhankecha.com/labs/aeon-apex-livecodebench
 
 ### Hypothesis
 Deterministic test verification on hidden test suites can quantify real semantic problem solving speed differences between lightweight frontier models and local open weights.
@@ -270,7 +270,7 @@ bash /media/ashish/Ashish1/02_AEON_Ecosystem/Evaluation_Submissions/aeon-regress
 
 ### Verbatim Raw Proof Output
 ```
-# Ashi-Apex benchmark: gemini-3.6-flash
+# AEON-Apex benchmark: gemini-3.6-flash
 
 **pass@1 = 2/4 (50.0%)** on hidden tests. Status: COMPLETE.
 
@@ -1252,7 +1252,7 @@ Integrity Status: CRYPTOGRAPHICALLY CONTINUOUS
 - **Status:** Verified
 - **Date:** 2026
 - **Key Metric:** 370ms False Passes Eliminated
-- **Source Code / File Path:** `AEON/docs/audits/ & blog/vacuous-success-bug-ashi.md`
+- **Source Code / File Path:** `AEON/docs/audits/ & blog/vacuous-success-bug-aeon.md`
 - **URL:** https://ashishdhankecha.com/labs/vacuous-success-bug-elimination
 
 ### Hypothesis

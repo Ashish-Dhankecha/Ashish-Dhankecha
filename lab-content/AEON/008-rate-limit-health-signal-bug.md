@@ -1,6 +1,6 @@
 ---
 title: 'Rate Limit Is Not a Health Signal: Fixing a Provider Cascade Failure'
-slug: rate-limit-health-signal-bug-ashi
+slug: rate-limit-health-signal-bug-aeon
 content_type: DEBUGGING_DISCOVERY
 project: ÆON
 status: Fixed
@@ -84,8 +84,8 @@ These two failure types require completely different responses but were being ha
 
 - `reports/soak/x2-stageA-baseline/` — full 40-turn run data
 - `reports/x2-stage-a-verification.md` §3 — root cause and fix documentation
-- `packages/ashi-llm/src/ashi/llm/service/llm_service.py` — `_record_attempt_failure()`
-- `packages/ashi-llm/src/ashi/llm/router/strategy/health.py` — `HealthStrategy`
+- `packages/aeon-llm/src/aeon/llm/service/llm_service.py` — `_record_attempt_failure()`
+- `packages/aeon-llm/src/aeon/llm/router/strategy/health.py` — `HealthStrategy`
 - ADR `docs/decisions/0083-llm-routing-strategy-and-health-monitoring.md`
 
 ## Diagnosis
@@ -136,9 +136,9 @@ In distributed systems with rate-limited external dependencies, distinguish clea
 
 ## Technical References
 
-- `packages/ashi-llm/src/ashi/llm/service/llm_service.py` — `_record_attempt_failure()`
-- `packages/ashi-llm/src/ashi/llm/router/strategy/health.py` — `HealthStrategy`
-- `packages/ashi-llm/src/ashi/llm/providers/litellm/client.py` — `_underlying_rate_limit()`
+- `packages/aeon-llm/src/aeon/llm/service/llm_service.py` — `_record_attempt_failure()`
+- `packages/aeon-llm/src/aeon/llm/router/strategy/health.py` — `HealthStrategy`
+- `packages/aeon-llm/src/aeon/llm/providers/litellm/client.py` — `_underlying_rate_limit()`
 - `reports/x2-stage-a-verification.md`
 - `docs/decisions/0083-llm-routing-strategy-and-health-monitoring.md`
 

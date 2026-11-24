@@ -4,7 +4,7 @@
  *
  * Authoritative Ingestion Pipeline for Ashish Dhankecha's Lab Archive.
  * Zero-dependency pure Node.js script that works across all CI/CD environments (Netlify, Vercel, etc.)
- * Reads 100% of the Markdown files in /lab-content/ (Ashi, Leo, Vani),
+ * Reads 100% of the Markdown files in /lab-content/ (AEON, Leo, Vani),
  * extracts YAML frontmatter and structural sections, computes all metrics
  * dynamically, and writes the reproducible build artifact to:
  *   src/content/lab-generated.json
@@ -18,8 +18,8 @@ const LAB_CONTENT_DIR = path.join(WORKSPACE_ROOT, "lab-content");
 const OUTPUT_JSON_PATH = path.join(WORKSPACE_ROOT, "src", "content", "lab-generated.json");
 
 const PROJECT_META = {
-  Ashi: {
-    id: "ashi",
+  AEON: {
+    id: "aeon",
     number: "01",
     short_name: "ÆON",
     name: "ÆON — Personal Cognitive Operating System",
@@ -288,7 +288,7 @@ function extractEvolutionaryFlow(sections) {
 
 function ingestAll() {
   console.log(`[*] Scanning Lab Content in ${LAB_CONTENT_DIR}...`);
-  const projectDirs = ["Ashi", "Leo", "Vani"];
+  const projectDirs = ["AEON", "Leo", "Vani"];
   const pieces = [];
 
   for (const projDir of projectDirs) {
@@ -341,8 +341,8 @@ function ingestAll() {
 
       let projectId;
       let projectDisplay;
-      if (/ashi|æon|aeon/i.test(projName) || projDir === "Ashi") {
-        projectId = "ashi";
+      if (/aeon|æon|ashi/i.test(projName) || projDir === "AEON" || projDir === "Ashi") {
+        projectId = "aeon";
         projectDisplay = "ÆON";
       } else if (/leo/i.test(projName)) {
         projectId = "leo";
@@ -511,7 +511,7 @@ function ingestAll() {
 
   console.log(`[✓] Successfully generated ${OUTPUT_JSON_PATH}`);
   console.log(`    - Total Pieces: ${totalPieces}`);
-  console.log(`    - Ashi: ${byProject.ashi || 0}`);
+  console.log(`    - ÆON: ${byProject.aeon || 0}`);
   console.log(`    - LEO: ${byProject.leo || 0}`);
   console.log(`    - VANI: ${byProject.vani || 0}`);
   console.log(`    - Content Types:`, JSON.stringify(byType, null, 4));

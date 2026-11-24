@@ -1,7 +1,7 @@
 ---
 title: 'litellm''s Undeclared fastapi Dependency: A Hidden Import That Broke Tool
   Calling'
-slug: litellm-hidden-fastapi-dependency-ashi
+slug: litellm-hidden-fastapi-dependency-aeon
 content_type: DEBUGGING_DISCOVERY
 project: ÆON
 status: Fixed
@@ -72,10 +72,10 @@ When `fastapi` is not installed in the environment, the import fails. litellm ca
 
 **The fix:**
 
-Add `fastapi` and `orjson` to `ashi-llm`'s own `pyproject.toml` as explicit declared dependencies. They are not needed by ÆON's code directly — only by litellm's MCP handler when tool-calling is active. But since ÆON uses litellm with tool-calling, they are transitive runtime requirements.
+Add `fastapi` and `orjson` to `aeon-llm`'s own `pyproject.toml` as explicit declared dependencies. They are not needed by ÆON's code directly — only by litellm's MCP handler when tool-calling is active. But since ÆON uses litellm with tool-calling, they are transitive runtime requirements.
 
 ```toml
-# packages/ashi-llm/pyproject.toml
+# packages/aeon-llm/pyproject.toml
 dependencies = [
     "litellm>=1.x",
     "fastapi>=0.100",  # required by litellm MCP handler when tools= is used
@@ -90,7 +90,7 @@ After adding both: `litellm.acompletion` with `tools=` succeeds for all provider
 
 - Stack trace from failed `acompletion(tools=[...])` call
 - `litellm/mcp_handler.py` — conditional `import fastapi` at initialization
-- `packages/ashi-llm/pyproject.toml` — before/after dependency declarations
+- `packages/aeon-llm/pyproject.toml` — before/after dependency declarations
 - `CLAUDE.md` — documents this as a known production bug in the "Known Bugs Fixed" section
 - `reports/behavioral-audit/BEHAVIORAL_INTEGRITY_AUDIT.md` — litellm tool calling listed as blocking Phase T
 
@@ -104,7 +104,7 @@ The error re-wrapping — catching `ImportError` and re-raising as `APIConnectio
 
 ## What Changed
 
-Two explicit dependency declarations in `packages/ashi-llm/pyproject.toml`. No litellm code was modified.
+Two explicit dependency declarations in `packages/aeon-llm/pyproject.toml`. No litellm code was modified.
 
 ## What I Learned
 
@@ -124,7 +124,7 @@ For any library that uses "optional" features that are actually required for you
 
 ## Technical References
 
-- `packages/ashi-llm/pyproject.toml`
+- `packages/aeon-llm/pyproject.toml`
 - `litellm/mcp_handler.py` — `import fastapi` conditional
 - `litellm/main.py` — `_check_tool_call_supported()`
 - `CLAUDE.md` — "litellm tool calling fix"
