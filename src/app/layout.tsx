@@ -47,20 +47,6 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                localStorage.removeItem('ashish_site_theme');
-                document.documentElement.dataset.theme = 'dark';
-                document.documentElement.classList.add('dark');
-                document.documentElement.classList.remove('light');
-              } catch (e) {}
-            `,
-          }}
-        />
-      </head>
       <body
         className="min-h-screen flex flex-col bg-[#050505] text-white font-body antialiased selection:bg-white selection:text-black overflow-x-hidden"
         suppressHydrationWarning
