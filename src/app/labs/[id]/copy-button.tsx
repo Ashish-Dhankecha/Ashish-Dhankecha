@@ -20,7 +20,7 @@ export function CopyButton({ text, label = "Copy" }: CopyButtonProps) {
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex items-center gap-1.5 rounded border border-neutral-800 bg-neutral-900/90 px-2.5 py-1 font-mono text-[11px] text-neutral-300 transition-colors hover:border-emerald-600 hover:text-emerald-300"
+      className="inline-flex items-center gap-1.5 rounded border border-neutral-200 bg-white px-2.5 py-1 font-mono text-[11px] text-neutral-700 transition-colors hover:border-[#059669] hover:text-[#059669] shadow-xs cursor-pointer"
       aria-label={label}
     >
       <span>{copied ? "✓ Copied" : label}</span>

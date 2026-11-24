@@ -32,7 +32,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = constructMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -46,17 +46,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="dark"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
+      data-theme="light"
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} light`}
       suppressHydrationWarning
     >
       <body
-        className="min-h-screen flex flex-col bg-[#050505] text-white font-body antialiased selection:bg-white selection:text-black overflow-x-hidden"
+        className="min-h-screen flex flex-col bg-white text-neutral-900 font-body antialiased selection:bg-black selection:text-white overflow-x-hidden"
         suppressHydrationWarning
       >
         {/* Signature Viewport Glass Frame (mal1k.xyz aesthetic) */}
         <div 
-          className="fixed inset-0 pointer-events-none z-[9998] rounded-2xl border border-white/[0.08] m-2 sm:m-3 shadow-[inset_0_0_20px_rgba(255,255,255,0.02)]" 
+          className="fixed inset-0 pointer-events-none z-[9998] rounded-2xl border border-black/[0.08] m-2 sm:m-3 shadow-[inset_0_0_20px_rgba(0,0,0,0.02)]" 
           aria-hidden="true" 
         />
         {/* Ambient Subtle Noise Layer */}

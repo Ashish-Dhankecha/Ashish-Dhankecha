@@ -24,43 +24,45 @@
   font-family: 'GeistPixelGrid', monospace, system-ui;
 }
 
-:root {
-  color-scheme: dark;
-  --bg: #000000;
-  --bg-secondary: #050505;
-  --ink: #ffffff;
-  --ink-secondary: rgba(255, 255, 255, 0.75);
-  --muted: rgba(255, 255, 255, 0.55);
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.18);
-  --panel: #0a0a0a;
-  --panel-hover: #141414;
-  --panel-active: #1a1a1a;
-  --border-subtle: #262626;
-  --border-strong: #333333;
+:root,
+:root[data-theme="light"],
+html.light {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-secondary: #f9fafb;
+  --ink: #0a0a0a;
+  --ink-secondary: rgba(10, 10, 10, 0.75);
+  --muted: rgba(10, 10, 10, 0.55);
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.16);
+  --panel: #ffffff;
+  --panel-hover: #f4f4f5;
+  --panel-active: #e4e4e7;
+  --border-subtle: #e5e5e5;
+  --border-strong: #d4d4d4;
   
   /* Deep Emerald Green Signature (#059669) matching Labs */
   --accent-primary: #059669;
-  --accent-hover: #10b981;
-  --accent-light: rgba(5, 150, 105, 0.12);
-  --accent-border: rgba(5, 150, 105, 0.3);
+  --accent-hover: #047857;
+  --accent-light: rgba(5, 150, 105, 0.08);
+  --accent-border: rgba(5, 150, 105, 0.25);
   --accent-cyber: #059669;
-  --accent-brass: #ffffff;
-  --accent-brass-hover: #e5e5e5;
+  --accent-brass: #0a0a0a;
+  --accent-brass-hover: #262626;
   --accent-brass-dark: #737373;
   --accent-gold: #059669;
   --accent-violet: #059669;
   --accent-cyan: #059669;
-  --accent-enamel: rgba(5, 150, 105, 0.12);
+  --accent-enamel: rgba(5, 150, 105, 0.08);
   --accent-enamel-bright: #059669;
-  --accent-glow: rgba(5, 150, 105, 0.12);
-  --accent-glow-strong: rgba(5, 150, 105, 0.25);
+  --accent-glow: rgba(5, 150, 105, 0.08);
+  --accent-glow-strong: rgba(5, 150, 105, 0.18);
 
-  --selection-bg: #ffffff;
-  --selection-text: #000000;
-  --scrollbar-thumb: rgba(255, 255, 255, 0.15);
-  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
-  --particle-opacity: 0.2;
+  --selection-bg: #000000;
+  --selection-text: #ffffff;
+  --scrollbar-thumb: rgba(0, 0, 0, 0.15);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.3);
+  --particle-opacity: 0.12;
 }
 
 :root[data-theme="dark"],
@@ -405,6 +407,10 @@ html.dark .glass-dock {
 }
 
 .watermark-stroke {
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.08);
+}
+
+html.dark .watermark-stroke {
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
 }
 

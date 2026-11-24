@@ -8,7 +8,7 @@ export function ProjectsSection() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-800 bg-black text-white"
+      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-200 bg-white text-neutral-900"
     >
       <div className="mx-auto max-w-6xl">
         {/* Eyebrow and Heading in Labs theme */}
@@ -20,7 +20,7 @@ export function ProjectsSection() {
 
           <h2
             id="projects-heading"
-            className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white"
+            className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-neutral-900"
           >
             Things I&apos;ve built
           </h2>
@@ -30,7 +30,7 @@ export function ProjectsSection() {
             aria-hidden="true"
           />
 
-          <p className="mt-4 max-w-2xl text-base sm:text-lg text-neutral-400 mx-auto font-sans">
+          <p className="mt-4 max-w-2xl text-base sm:text-lg text-neutral-600 mx-auto font-sans">
             Selected work across Cognitive OS, air-gapped workbenches, and sovereign runtimes — each one shipped, measured, and documented.
           </p>
         </div>
@@ -38,7 +38,7 @@ export function ProjectsSection() {
         {/* Projects Showcase Container */}
         <div className="space-y-12 sm:space-y-16">
           {/* Project 1: ÆON Cognitive OS */}
-          <div className="rounded-3xl border border-neutral-800 bg-neutral-950 p-6 sm:p-10 shadow-2xl hover:border-neutral-700 transition-all duration-300">
+          <div className="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-10 shadow-lg hover:border-neutral-300 hover:shadow-xl transition-all duration-300">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Terminal / System Telemetry View */}
               <div className="lg:col-span-5 flex justify-center">
@@ -68,16 +68,16 @@ export function ProjectsSection() {
                   <span className="rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#059669] uppercase">
                     Flagship Monorepo
                   </span>
-                  <span className="font-mono text-xs text-neutral-400 font-medium">
+                  <span className="font-mono text-xs text-neutral-500 font-medium">
                     28 Packages · 5.4s Latency
                   </span>
                 </div>
 
-                <h3 className="font-sans text-2xl sm:text-3xl font-extrabold text-white">
+                <h3 className="font-sans text-2xl sm:text-3xl font-extrabold text-neutral-900">
                   ÆON Cognitive OS
                 </h3>
 
-                <p className="text-sm sm:text-base text-neutral-300 leading-relaxed font-sans">
+                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-sans">
                   A 28-package autonomous AI operating system built from first principles. Features zero-leak episodic memory management, tool sandboxes, and offline quantized SLM inference with strict AST invariant guards. Cut turn latency from 32.8s to 5.4s through systematic benchmarking.
                 </p>
 
@@ -87,7 +87,7 @@ export function ProjectsSection() {
                     (tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-neutral-800 bg-neutral-900/80 px-2.5 py-1 text-neutral-300 font-medium"
+                        className="rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-1 text-neutral-700 font-medium"
                       >
                         {tag}
                       </span>
@@ -99,7 +99,7 @@ export function ProjectsSection() {
                 <div className="flex items-center gap-5 pt-3 font-mono text-xs">
                   <Link
                     href="/labs/aeon"
-                    className="inline-flex items-center gap-1.5 font-semibold text-[#059669] hover:text-[#10b981] underline decoration-[#059669] underline-offset-4 transition-colors"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#059669] hover:text-[#047857] underline decoration-[#059669] underline-offset-4 transition-colors"
                   >
                     <span>Read Architecture Case Study</span>
                     <span>→</span>
@@ -109,7 +109,7 @@ export function ProjectsSection() {
                     href="https://github.com/Ashish-Dhankecha"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-neutral-400 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-900 transition-colors"
                   >
                     <span>GitHub</span>
                     <span>↗</span>
@@ -120,7 +120,7 @@ export function ProjectsSection() {
           </div>
 
           {/* Project 2: SIH26117 Sovereign Workbench */}
-          <div className="rounded-3xl border border-neutral-800 bg-neutral-950 p-6 sm:p-10 shadow-2xl hover:border-neutral-700 transition-all duration-300">
+          <div className="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-10 shadow-lg hover:border-neutral-300 hover:shadow-xl transition-all duration-300">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Text & Architecture Details */}
               <div className="lg:col-span-7 order-2 lg:order-1 space-y-4">
@@ -128,16 +128,16 @@ export function ProjectsSection() {
                   <span className="rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#059669] uppercase">
                     Air-Gapped Prototype
                   </span>
-                  <span className="font-mono text-xs text-neutral-400 font-medium">
+                  <span className="font-mono text-xs text-neutral-500 font-medium">
                     1-Day Sprint · 0 Cloud Calls
                   </span>
                 </div>
 
-                <h3 className="font-sans text-2xl sm:text-3xl font-extrabold text-white">
+                <h3 className="font-sans text-2xl sm:text-3xl font-extrabold text-neutral-900">
                   SIH26117 Sovereign Workbench
                 </h3>
 
-                <p className="text-sm sm:text-base text-neutral-300 leading-relaxed font-sans">
+                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-sans">
                   Confidential on-premise AI developer workbench engineered during an intensive 1-day hackathon sprint. Executes local Qwen SLMs with sandboxed Docker tools to inspect engineering compliance and operational SOPs without a single network packet leaving the premise.
                 </p>
 
@@ -147,7 +147,7 @@ export function ProjectsSection() {
                     (tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-neutral-800 bg-neutral-900/80 px-2.5 py-1 text-neutral-300 font-medium"
+                        className="rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-1 text-neutral-700 font-medium"
                       >
                         {tag}
                       </span>
@@ -159,7 +159,7 @@ export function ProjectsSection() {
                 <div className="flex items-center gap-5 pt-3 font-mono text-xs">
                   <Link
                     href="/labs/sih"
-                    className="inline-flex items-center gap-1.5 font-semibold text-[#059669] hover:text-[#10b981] underline decoration-[#059669] underline-offset-4 transition-colors"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#059669] hover:text-[#047857] underline decoration-[#059669] underline-offset-4 transition-colors"
                   >
                     <span>Read Architecture Case Study</span>
                     <span>→</span>
@@ -169,7 +169,7 @@ export function ProjectsSection() {
                     href="https://github.com/Ashish-Dhankecha"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-neutral-400 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-900 transition-colors"
                   >
                     <span>GitHub</span>
                     <span>↗</span>
@@ -203,12 +203,12 @@ export function ProjectsSection() {
         </div>
 
         {/* Bottom Banner: Want the full story behind a build? */}
-        <div className="mt-16 mx-auto max-w-5xl rounded-2xl border border-neutral-800 bg-neutral-900/60 p-8 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="mt-16 mx-auto max-w-5xl rounded-2xl border border-neutral-200 bg-neutral-50 p-8 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <h3 className="font-sans text-xl sm:text-2xl font-bold text-white">
+            <h3 className="font-sans text-xl sm:text-2xl font-bold text-neutral-900">
               Want the full story behind a build?
             </h3>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-400 font-sans">
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-600 font-sans">
               I write up the interesting ones — architecture, dead ends, and what the evals said.
             </p>
           </div>

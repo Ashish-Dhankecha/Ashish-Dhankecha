@@ -24,7 +24,7 @@ export function HeroSection() {
     <section
       id="hero"
       aria-label="Introduction"
-      className="relative min-h-[640px] sm:min-h-[720px] flex flex-col items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-black text-white"
+      className="relative min-h-[640px] sm:min-h-[720px] flex flex-col items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-white text-neutral-900"
     >
       {/* Main Hero Container */}
       <div className="relative mx-auto flex max-w-5xl flex-col items-center gap-6 sm:gap-7 text-center z-10 w-full">
@@ -38,7 +38,7 @@ export function HeroSection() {
         </div>
 
         {/* Primary Headline */}
-        <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.1] select-none">
+        <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-neutral-900 leading-[1.1] select-none">
           Hi, I&apos;m{" "}
           <span className="text-[#059669]">
             Ashish Dhankecha
@@ -46,12 +46,12 @@ export function HeroSection() {
         </h1>
 
         {/* Dynamic Status Terminal Pill */}
-        <div className="inline-flex items-center gap-2 sm:gap-2.5 rounded-xl border border-neutral-800 bg-neutral-900/80 px-4 sm:px-5 py-2 font-mono text-xs sm:text-sm md:text-base text-neutral-300 shadow-xs">
+        <div className="inline-flex items-center gap-2 sm:gap-2.5 rounded-xl border border-neutral-200 bg-neutral-100 px-4 sm:px-5 py-2 font-mono text-xs sm:text-sm md:text-base text-neutral-700 shadow-xs">
           <span className="text-[#059669] font-bold" aria-hidden="true">
             ▸
           </span>
           <span className="text-neutral-500">currently:</span>
-          <span className="font-semibold text-white transition-all duration-300 min-w-[210px] sm:min-w-[280px] text-left">
+          <span className="font-semibold text-neutral-900 transition-all duration-300 min-w-[210px] sm:min-w-[280px] text-left">
             {ROLES[roleIndex]}
           </span>
           <span className="animate-pulse text-[#059669] font-bold" aria-hidden="true">
@@ -60,19 +60,19 @@ export function HeroSection() {
         </div>
 
         {/* Subtitle / Bio summary */}
-        <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-neutral-400 font-sans">
+        <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-neutral-600 font-sans">
           Building intelligent systems that ship — from local SLM benchmarks to sovereign cognitive runtimes.
         </p>
 
         {/* Core Domains */}
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1 font-mono text-xs">
-          <span className="rounded-full border border-neutral-800 bg-neutral-900/60 px-3 py-1 font-semibold text-neutral-300">
+          <span className="rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 font-semibold text-neutral-700">
             AI / ML
           </span>
-          <span className="rounded-full border border-neutral-800 bg-neutral-900/60 px-3 py-1 font-semibold text-neutral-300">
+          <span className="rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 font-semibold text-neutral-700">
             SYSTEMS
           </span>
-          <span className="rounded-full border border-neutral-800 bg-neutral-900/60 px-3 py-1 font-semibold text-neutral-300">
+          <span className="rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 font-semibold text-neutral-700">
             AUTONOMOUS AGENTS
           </span>
         </div>
@@ -89,11 +89,11 @@ export function HeroSection() {
 
           <Link
             href="/labs"
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-neutral-800 bg-neutral-900 hover:bg-neutral-800 text-white font-mono font-medium px-7 sm:px-8 py-3 text-sm sm:text-base shadow-xs active:translate-y-[1px] transition-all"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-neutral-200 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-mono font-medium px-7 sm:px-8 py-3 text-sm sm:text-base shadow-xs active:translate-y-[1px] transition-all"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
             <span>Ashish Labs</span>
-            <span className="text-xs text-neutral-400">[24]</span>
+            <span className="text-xs text-neutral-500">[24]</span>
           </Link>
         </div>
       </div>

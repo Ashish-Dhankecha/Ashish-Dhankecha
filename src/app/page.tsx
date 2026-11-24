@@ -27,18 +27,18 @@ export default function HomePage() {
 
   return (
     <SmoothScrollProvider>
-      <div className="relative min-h-screen bg-black text-white selection:bg-white selection:text-black overflow-x-hidden font-sans">
+      <div className="relative min-h-screen bg-white text-neutral-900 selection:bg-black selection:text-white overflow-x-hidden font-sans">
         {/* Background 2.5D Canvas Particles & Lighting */}
         <AmbientParticles />
         <ScrollProgressBar />
 
         {/* Soft Ambient Light Glows */}
         <div
-          className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_80%_40%_at_50%_-5%,rgba(5,150,105,0.08),transparent_65%)]"
+          className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_80%_40%_at_50%_-5%,rgba(5,150,105,0.06),transparent_65%)]"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_60%_35%_at_50%_100%,rgba(5,150,105,0.05),transparent_60%)]"
+          className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_60%_35%_at_50%_100%,rgba(5,150,105,0.04),transparent_60%)]"
           aria-hidden="true"
         />
 

@@ -25,7 +25,7 @@ export function EducationSection() {
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-800 bg-black text-white"
+      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-200 bg-white text-neutral-900"
     >
       <div className="mx-auto max-w-6xl">
         {/* Eyebrow and Heading in Labs theme */}
@@ -37,7 +37,7 @@ export function EducationSection() {
 
           <h2
             id="education-heading"
-            className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white"
+            className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-neutral-900"
           >
             Credentials &amp; foundations
           </h2>
@@ -47,7 +47,7 @@ export function EducationSection() {
             aria-hidden="true"
           />
 
-          <p className="mt-4 max-w-2xl text-base sm:text-lg text-neutral-400 mx-auto font-sans">
+          <p className="mt-4 max-w-2xl text-base sm:text-lg text-neutral-600 mx-auto font-sans">
             The formal groundwork — degree, core systems theory, and continued learning.
           </p>
         </div>
@@ -55,13 +55,13 @@ export function EducationSection() {
         {/* 2-Column Layout */}
         <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-2 items-start">
           {/* Left Column: Degree Card */}
-          <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-6 sm:p-8 space-y-4 shadow-xl hover:border-neutral-700 hover:bg-neutral-900 transition-all duration-200">
+          <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-6 sm:p-8 space-y-4 shadow-sm hover:border-neutral-300 hover:bg-white hover:shadow-md transition-all duration-200">
             <p className="font-mono text-xs font-bold tracking-widest text-[#059669] uppercase">
               2024 — PRESENT
             </p>
 
             <div>
-              <h3 className="font-sans text-2xl sm:text-3xl font-extrabold text-white">
+              <h3 className="font-sans text-2xl sm:text-3xl font-extrabold text-neutral-900">
                 Bachelor of Engineering
               </h3>
               <p className="mt-1 text-lg text-[#059669] font-semibold">
@@ -69,30 +69,30 @@ export function EducationSection() {
               </p>
             </div>
 
-            <div className="pt-2 border-t border-neutral-800">
-              <p className="font-sans font-bold text-white text-base">
+            <div className="pt-2 border-t border-neutral-200">
+              <p className="font-sans font-bold text-neutral-900 text-base">
                 SSASIT, Surat · Gujarat Technological University
               </p>
-              <p className="mt-1 text-sm text-neutral-400">
+              <p className="mt-1 text-sm text-neutral-500">
                 Surat, Gujarat, India
               </p>
             </div>
 
             <div className="pt-3">
-              <p className="font-mono text-[11px] font-bold text-neutral-400 uppercase tracking-wider mb-2">
+              <p className="font-mono text-[11px] font-bold text-neutral-500 uppercase tracking-wider mb-2">
                 Academic Focus
               </p>
-              <div className="flex flex-wrap gap-1.5 font-mono text-[11px] text-neutral-300">
-                <span className="rounded-md border border-neutral-800 bg-neutral-950 px-2.5 py-1">
+              <div className="flex flex-wrap gap-1.5 font-mono text-[11px] text-neutral-700">
+                <span className="rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-1">
                   Operating Systems
                 </span>
-                <span className="rounded-md border border-neutral-800 bg-neutral-950 px-2.5 py-1">
+                <span className="rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-1">
                   Computer Architecture
                 </span>
-                <span className="rounded-md border border-neutral-800 bg-neutral-950 px-2.5 py-1">
+                <span className="rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-1">
                   Discrete Math
                 </span>
-                <span className="rounded-md border border-neutral-800 bg-neutral-950 px-2.5 py-1">
+                <span className="rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-1">
                   Distributed Systems
                 </span>
               </div>
@@ -101,7 +101,7 @@ export function EducationSection() {
 
           {/* Right Column: Core Foundational Disciplines */}
           <div className="space-y-6">
-            <h3 className="font-mono text-xs font-bold text-neutral-400 uppercase tracking-widest">
+            <h3 className="font-mono text-xs font-bold text-neutral-500 uppercase tracking-widest">
               FOUNDATIONAL DISCIPLINES
             </h3>
 
@@ -109,15 +109,15 @@ export function EducationSection() {
               {DISCIPLINES.map((d, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5 shadow-xl hover:border-neutral-700 hover:bg-neutral-900 transition-all duration-200"
+                  className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm hover:border-neutral-300 hover:bg-white hover:shadow-md transition-all duration-200"
                 >
-                  <h4 className="font-sans font-bold text-white text-base">
+                  <h4 className="font-sans font-bold text-neutral-900 text-base">
                     {d.title}
                   </h4>
                   <p className="mt-0.5 font-mono text-xs text-[#059669] font-semibold">
                     {d.subtitle}
                   </p>
-                  <p className="mt-2 text-xs sm:text-sm text-neutral-400 leading-relaxed font-sans">
+                  <p className="mt-2 text-xs sm:text-sm text-neutral-600 leading-relaxed font-sans">
                     {d.desc}
                   </p>
                 </div>

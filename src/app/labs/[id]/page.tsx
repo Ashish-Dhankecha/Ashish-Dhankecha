@@ -145,29 +145,29 @@ export default async function ExperimentDetailPage({ params }: Props) {
   ).slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-white selection:text-black font-sans antialiased">
+    <div className="min-h-screen bg-white text-neutral-900 selection:bg-black selection:text-white font-sans antialiased">
       <ExperimentJsonLd experiment={exp} />
       {/* Vercel Labs Sticky Top Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-neutral-800 bg-black/85 backdrop-blur-md">
+      <header className="sticky top-0 z-50 w-full border-b border-neutral-200 bg-white/85 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Left: Brand + Breadcrumbs */}
-          <div className="flex items-center gap-2 font-mono text-xs text-neutral-400">
+          <div className="flex items-center gap-2 font-mono text-xs text-neutral-500">
             <Link
               href="/labs"
-              className="flex items-center gap-1.5 text-white hover:text-emerald-400 transition-colors font-bold"
+              className="flex items-center gap-1.5 text-neutral-900 hover:text-[#059669] transition-colors font-bold"
             >
               <span className="text-xs text-[#059669] font-bold" aria-hidden="true">◆</span>
               <span>Ashish Labs</span>
             </Link>
-            <span className="text-neutral-600">/</span>
+            <span className="text-neutral-400">/</span>
             <Link
               href="/labs#experiments"
-              className="hover:text-white transition-colors"
+              className="hover:text-neutral-900 transition-colors"
             >
               Experiments
             </Link>
-            <span className="text-neutral-600">/</span>
-            <span className="text-neutral-200 truncate max-w-[140px] sm:max-w-xs font-semibold">
+            <span className="text-neutral-400">/</span>
+            <span className="text-neutral-900 truncate max-w-[140px] sm:max-w-xs font-semibold">
               {exp.name}
             </span>
           </div>
@@ -176,13 +176,13 @@ export default async function ExperimentDetailPage({ params }: Props) {
           <div className="flex items-center gap-4 text-xs font-mono">
             <Link
               href="/labs#experiments"
-              className="hidden sm:inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+              className="hidden sm:inline-flex items-center gap-1 text-[#059669] hover:text-[#047857] transition-colors font-medium"
             >
               <span>← All {LAB_EXPERIMENTS.length} Experiments</span>
             </Link>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1 text-neutral-400 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 text-neutral-600 hover:text-neutral-900 transition-colors"
             >
               <span>Blog</span>
               <span className="text-[10px]">↗</span>
@@ -191,7 +191,7 @@ export default async function ExperimentDetailPage({ params }: Props) {
               href="https://github.com/Ashish-Dhankecha"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-neutral-700 bg-neutral-900 px-3 py-1 text-white hover:border-emerald-500 hover:text-emerald-400 transition-all font-semibold"
+              className="rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 text-neutral-900 hover:border-[#059669] hover:text-[#059669] transition-all font-semibold"
             >
               GitHub ↗
             </a>
@@ -204,9 +204,9 @@ export default async function ExperimentDetailPage({ params }: Props) {
         <div className="mb-8 flex items-center justify-between">
           <Link
             href="/labs#experiments"
-            className="group inline-flex items-center gap-2 font-mono text-xs text-neutral-400 hover:text-white transition-colors"
+            className="group inline-flex items-center gap-2 font-mono text-xs text-neutral-600 hover:text-neutral-900 transition-colors font-medium"
           >
-            <span className="text-emerald-400 transition-transform group-hover:-translate-x-1">
+            <span className="text-[#059669] transition-transform group-hover:-translate-x-1">
               ←
             </span>
             <span>Back to Labs Directory</span>
@@ -219,14 +219,14 @@ export default async function ExperimentDetailPage({ params }: Props) {
             <span
               className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
                 exp.status === "VERIFIED"
-                  ? "border border-emerald-800 bg-emerald-950/60 text-emerald-400"
+                  ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
                   : exp.status === "CERTIFIED"
-                  ? "border border-purple-800 bg-purple-950/60 text-purple-300"
+                  ? "border border-purple-200 bg-purple-50 text-purple-700"
                   : exp.status === "AIR-GAPPED"
-                  ? "border border-cyan-800 bg-cyan-950/60 text-cyan-300"
+                  ? "border border-cyan-200 bg-cyan-50 text-cyan-800"
                   : exp.status === "POST-MORTEM"
-                  ? "border border-amber-800 bg-amber-950/60 text-amber-300"
-                  : "border border-neutral-700 bg-neutral-900 text-neutral-300"
+                  ? "border border-amber-200 bg-amber-50 text-amber-800"
+                  : "border border-neutral-200 bg-neutral-100 text-neutral-700"
               }`}
             >
               {exp.status}
@@ -235,61 +235,61 @@ export default async function ExperimentDetailPage({ params }: Props) {
         </div>
 
         {/* Experiment Title & Header */}
-        <div className="border-b border-neutral-800 pb-10">
-          <h1 className="font-mono text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
+        <div className="border-b border-neutral-200 pb-10">
+          <h1 className="font-mono text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900">
             {exp.name}
           </h1>
-          <p className="mt-3 text-base sm:text-lg text-neutral-400 max-w-3xl leading-relaxed">
+          <p className="mt-3 text-base sm:text-lg text-neutral-600 max-w-3xl leading-relaxed">
             {exp.metricSubtitle}
           </p>
 
           {/* 4-Stat Metric Summary Bar */}
-          <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 border-t border-neutral-800 pt-6">
-            <div className="rounded-xl border border-neutral-800 bg-neutral-950/80 p-4">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+          <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 border-t border-neutral-200 pt-6">
+            <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4 shadow-xs">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 font-medium">
                 Measured Metric
               </div>
               <div className="mt-1 font-mono text-xl sm:text-2xl font-extrabold text-[#059669]">
                 {exp.metric}
               </div>
-              <div className="mt-0.5 text-[11px] text-neutral-400">
+              <div className="mt-0.5 text-[11px] text-neutral-500">
                 Empirical ground truth
               </div>
             </div>
 
-            <div className="rounded-xl border border-neutral-800 bg-neutral-950/80 p-4">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+            <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4 shadow-xs">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 font-medium">
                 Target Architecture
               </div>
-              <div className="mt-1 font-mono text-xs sm:text-sm font-semibold text-white truncate" title={exp.target}>
+              <div className="mt-1 font-mono text-xs sm:text-sm font-semibold text-neutral-900 truncate" title={exp.target}>
                 {exp.target}
               </div>
-              <div className="mt-0.5 text-[11px] text-neutral-400">
+              <div className="mt-0.5 text-[11px] text-neutral-500">
                 System under test
               </div>
             </div>
 
-            <div className="rounded-xl border border-neutral-800 bg-neutral-950/80 p-4">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+            <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4 shadow-xs">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 font-medium">
                 Evaluation Scope
               </div>
-              <div className="mt-1 font-mono text-xs sm:text-sm font-semibold text-white truncate" title={exp.dataset}>
+              <div className="mt-1 font-mono text-xs sm:text-sm font-semibold text-neutral-900 truncate" title={exp.dataset}>
                 {exp.dataset}
               </div>
-              <div className="mt-0.5 text-[11px] text-neutral-400">
+              <div className="mt-0.5 text-[11px] text-neutral-500">
                 Test dataset
               </div>
             </div>
 
-            <div className="rounded-xl border border-neutral-800 bg-neutral-950/80 p-4">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+            <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4 shadow-xs">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 font-medium">
                 Proof Integrity
               </div>
-              <div className="mt-1 font-mono text-xs sm:text-sm font-semibold text-emerald-400 flex items-center gap-1.5">
+              <div className="mt-1 font-mono text-xs sm:text-sm font-semibold text-[#059669] flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-[#059669]" />
                 <span>Verified in Local Logs</span>
               </div>
-              <div className="mt-0.5 text-[11px] text-neutral-400">
+              <div className="mt-0.5 text-[11px] text-neutral-500">
                 Zero synthetic metrics
               </div>
             </div>
@@ -297,73 +297,73 @@ export default async function ExperimentDetailPage({ params }: Props) {
         </div>
 
         {/* Section: Hypothesis & Problem Statement */}
-        <section className="py-10 border-b border-neutral-800">
-          <div className="flex items-center gap-2 mb-3 font-mono text-xs uppercase tracking-wider text-emerald-400">
+        <section className="py-10 border-b border-neutral-200">
+          <div className="flex items-center gap-2 mb-3 font-mono text-xs uppercase tracking-wider text-[#059669] font-medium">
             <span>01</span>
             <span>·</span>
             <span>Core Engineering Hypothesis</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white mb-4">
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-neutral-900 mb-4">
             Hypothesis &amp; Objective
           </h2>
-          <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-3xl">
+          <p className="text-base sm:text-lg text-neutral-700 leading-relaxed max-w-3xl">
             {exp.hypothesis}
           </p>
 
-          <div className="mt-6 rounded-xl border border-neutral-800 bg-neutral-950/60 p-6">
-            <h3 className="font-mono text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">
+          <div className="mt-6 rounded-xl border border-neutral-200 bg-neutral-50 p-6">
+            <h3 className="font-mono text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-2">
               Architecture Summary
             </h3>
-            <p className="text-sm text-neutral-300 leading-relaxed">
+            <p className="text-sm text-neutral-700 leading-relaxed">
               {exp.architectureSummary}
             </p>
           </div>
         </section>
 
         {/* Section: Test Environment & Hardware Setup */}
-        <section className="py-10 border-b border-neutral-800">
-          <div className="flex items-center gap-2 mb-3 font-mono text-xs uppercase tracking-wider text-emerald-400">
+        <section className="py-10 border-b border-neutral-200">
+          <div className="flex items-center gap-2 mb-3 font-mono text-xs uppercase tracking-wider text-[#059669] font-medium">
             <span>02</span>
             <span>·</span>
             <span>Experimental Environment</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white mb-6">
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-neutral-900 mb-6">
             Environment &amp; Isolation
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="rounded-xl border border-neutral-800 bg-neutral-950/50 p-4">
+            <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4">
               <span className="font-mono text-[10px] uppercase text-neutral-500 tracking-wider">
                 Execution Runtime
               </span>
-              <p className="mt-1 font-mono text-xs text-neutral-200">
+              <p className="mt-1 font-mono text-xs text-neutral-900 font-medium">
                 {exp.environment.runtime}
               </p>
             </div>
 
-            <div className="rounded-xl border border-neutral-800 bg-neutral-950/50 p-4">
+            <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4">
               <span className="font-mono text-[10px] uppercase text-neutral-500 tracking-wider">
                 Hardware Host
               </span>
-              <p className="mt-1 font-mono text-xs text-neutral-200">
+              <p className="mt-1 font-mono text-xs text-neutral-900 font-medium">
                 {exp.environment.hardware}
               </p>
             </div>
 
-            <div className="rounded-xl border border-neutral-800 bg-neutral-950/50 p-4">
+            <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4">
               <span className="font-mono text-[10px] uppercase text-neutral-500 tracking-wider">
                 Dependencies &amp; Harness
               </span>
-              <p className="mt-1 font-mono text-xs text-neutral-200">
+              <p className="mt-1 font-mono text-xs text-neutral-900 font-medium">
                 {exp.environment.dependencies}
               </p>
             </div>
 
-            <div className="rounded-xl border border-neutral-800 bg-neutral-950/50 p-4">
+            <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4">
               <span className="font-mono text-[10px] uppercase text-neutral-500 tracking-wider">
                 Process Isolation
               </span>
-              <p className="mt-1 font-mono text-xs text-neutral-200">
+              <p className="mt-1 font-mono text-xs text-neutral-900 font-medium">
                 {exp.environment.isolation}
               </p>
             </div>
@@ -371,13 +371,13 @@ export default async function ExperimentDetailPage({ params }: Props) {
         </section>
 
         {/* Section: Methodology & Protocol */}
-        <section className="py-10 border-b border-neutral-800">
-          <div className="flex items-center gap-2 mb-3 font-mono text-xs uppercase tracking-wider text-emerald-400">
+        <section className="py-10 border-b border-neutral-200">
+          <div className="flex items-center gap-2 mb-3 font-mono text-xs uppercase tracking-wider text-[#059669] font-medium">
             <span>03</span>
             <span>·</span>
             <span>Experimental Protocol</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white mb-6">
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-neutral-900 mb-6">
             Step-by-Step Methodology
           </h2>
 
@@ -385,9 +385,9 @@ export default async function ExperimentDetailPage({ params }: Props) {
             {exp.methodology.map((step, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-4 rounded-xl border border-neutral-900 bg-neutral-950/40 p-4 text-sm text-neutral-300 leading-relaxed"
+                className="flex items-start gap-4 rounded-xl border border-neutral-200 bg-neutral-50 p-4 text-sm text-neutral-700 leading-relaxed"
               >
-                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-800 bg-neutral-900 font-mono text-xs font-bold text-emerald-400">
+                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white font-mono text-xs font-bold text-[#059669] shadow-xs">
                   {idx + 1}
                 </span>
                 <span className="pt-0.5">{step}</span>
@@ -397,13 +397,13 @@ export default async function ExperimentDetailPage({ params }: Props) {
         </section>
 
         {/* Section: Quantitative Findings */}
-        <section className="py-10 border-b border-neutral-800">
-          <div className="flex items-center gap-2 mb-3 font-mono text-xs uppercase tracking-wider text-emerald-400">
+        <section className="py-10 border-b border-neutral-200">
+          <div className="flex items-center gap-2 mb-3 font-mono text-xs uppercase tracking-wider text-[#059669] font-medium">
             <span>04</span>
             <span>·</span>
             <span>Empirical Outcomes</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white mb-6">
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-neutral-900 mb-6">
             Measured Findings
           </h2>
 
@@ -411,9 +411,9 @@ export default async function ExperimentDetailPage({ params }: Props) {
             {exp.findings.map((finding, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-3 rounded-xl border border-emerald-950/40 bg-emerald-950/10 p-4 text-sm text-neutral-200 leading-relaxed"
+                className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-sm text-neutral-800 leading-relaxed"
               >
-                <span className="text-emerald-400 font-bold shrink-0 mt-0.5">✓</span>
+                <span className="text-[#059669] font-bold shrink-0 mt-0.5">✓</span>
                 <span>{finding}</span>
               </div>
             ))}
@@ -421,15 +421,15 @@ export default async function ExperimentDetailPage({ params }: Props) {
 
           {/* Failure modes analysis */}
           {exp.failureModes.length > 0 && (
-            <div className="mt-8 rounded-xl border border-amber-900/40 bg-amber-950/10 p-5">
-              <h3 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
+            <div className="mt-8 rounded-xl border border-amber-200 bg-amber-50/60 p-5">
+              <h3 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">
                 <span>⚠</span>
                 <span>Discovered Failure Modes &amp; Edge Cases</span>
               </h3>
-              <ul className="space-y-2 text-xs sm:text-sm text-neutral-300">
+              <ul className="space-y-2 text-xs sm:text-sm text-neutral-700">
                 {exp.failureModes.map((fm, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="text-amber-500 font-bold">•</span>
+                    <span className="text-amber-600 font-bold">•</span>
                     <span>{fm}</span>
                   </li>
                 ))}
@@ -439,58 +439,58 @@ export default async function ExperimentDetailPage({ params }: Props) {
         </section>
 
         {/* Section: THE EVIDENCE & PROOFS DOSSIER (Core Requirement) */}
-        <section className="py-10 border-b border-neutral-800">
-          <div className="flex items-center gap-2 mb-3 font-mono text-xs uppercase tracking-wider text-emerald-400">
+        <section className="py-10 border-b border-neutral-200">
+          <div className="flex items-center gap-2 mb-3 font-mono text-xs uppercase tracking-wider text-[#059669] font-medium">
             <span>05</span>
             <span>·</span>
             <span>Evidence &amp; Artifact Verification</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white mb-2">
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-neutral-900 mb-2">
             The Proof Dossier
           </h2>
-          <p className="text-sm text-neutral-400 mb-6 leading-relaxed">
+          <p className="text-sm text-neutral-600 mb-6 leading-relaxed">
             Every test claim is backed by exact file paths, reproduction CLI commands, and verbatim raw output extracted from the real run on local drive storage.
           </p>
 
           {/* File System Evidence Path */}
-          <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-5 mb-6">
+          <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-5 mb-6">
             <div className="flex items-center justify-between gap-4 mb-2">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 font-medium">
                 Local On-Disk Evidence Path
               </span>
               <CopyButton text={exp.proof.filePath} label="Copy Path" />
             </div>
-            <code className="block font-mono text-xs sm:text-sm text-emerald-400 break-all bg-black/60 p-3 rounded-lg border border-neutral-800/80">
+            <code className="block font-mono text-xs sm:text-sm text-[#059669] break-all bg-white p-3 rounded-lg border border-neutral-200 font-medium">
               {exp.proof.filePath}
             </code>
           </div>
 
           {/* Reproduction CLI Command */}
-          <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-5 mb-6">
+          <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-5 mb-6">
             <div className="flex items-center justify-between gap-4 mb-2">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 font-medium">
                 Reproduction CLI Command
               </span>
               <CopyButton text={exp.proof.reproduceCommand} label="Copy Command" />
             </div>
-            <code className="block font-mono text-xs sm:text-sm text-neutral-200 break-all bg-black/60 p-3 rounded-lg border border-neutral-800/80">
+            <code className="block font-mono text-xs sm:text-sm text-neutral-200 break-all bg-neutral-950 p-3 rounded-lg border border-neutral-800">
               {exp.proof.reproduceCommand}
             </code>
           </div>
 
           {/* Verbatim Raw Output / Log Extract */}
-          <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-5 overflow-hidden">
+          <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-5 overflow-hidden">
             <div className="flex items-center justify-between gap-4 mb-3">
               <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-300 font-semibold">
+                <span className="h-2 w-2 rounded-full bg-[#059669]" />
+                <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-700 font-semibold">
                   Verbatim Raw Output / Audit Record
                 </span>
               </div>
               <CopyButton text={exp.proof.rawOutput} label="Copy Raw Output" />
             </div>
 
-            <div className="relative rounded-lg border border-neutral-800 bg-black p-4 font-mono text-xs leading-relaxed text-neutral-300 max-h-96 overflow-y-auto scrollbar-thin">
+            <div className="relative rounded-lg border border-neutral-800 bg-neutral-950 p-4 font-mono text-xs leading-relaxed text-neutral-200 max-h-96 overflow-y-auto scrollbar-thin">
               <pre className="whitespace-pre-wrap break-words">{exp.proof.rawOutput}</pre>
             </div>
           </div>
@@ -498,14 +498,14 @@ export default async function ExperimentDetailPage({ params }: Props) {
 
         {/* Section: Related Experiments */}
         {related.length > 0 && (
-          <section className="py-12 border-b border-neutral-800">
+          <section className="py-12 border-b border-neutral-200">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-400">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-600">
                 Related Experiments in {exp.categoryLabel}
               </h3>
               <Link
                 href="/labs#experiments"
-                className="font-mono text-xs text-emerald-400 hover:underline"
+                className="font-mono text-xs text-[#059669] hover:underline font-medium"
               >
                 View all →
               </Link>
@@ -516,15 +516,15 @@ export default async function ExperimentDetailPage({ params }: Props) {
                 <Link
                   key={rel.id}
                   href={`/labs/${rel.id}`}
-                  className="group rounded-xl border border-neutral-800 bg-neutral-950 p-4 transition-all hover:border-emerald-500/60 hover:bg-neutral-900"
+                  className="group rounded-xl border border-neutral-200 bg-neutral-50 p-4 transition-all hover:border-neutral-300 hover:bg-neutral-100/60 shadow-xs"
                 >
                   <div className="font-mono text-[10px] text-neutral-500 uppercase">
                     {rel.status}
                   </div>
-                  <h4 className="mt-1 font-mono text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors truncate">
+                  <h4 className="mt-1 font-mono text-sm font-semibold text-neutral-900 group-hover:text-[#059669] transition-colors truncate">
                     {rel.name}
                   </h4>
-                  <p className="mt-2 font-mono text-xs font-bold text-emerald-400">
+                  <p className="mt-2 font-mono text-xs font-bold text-[#059669]">
                     {rel.metric}
                   </p>
                 </Link>
@@ -537,14 +537,14 @@ export default async function ExperimentDetailPage({ params }: Props) {
         <div className="py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <Link
             href="/labs#experiments"
-            className="rounded-full border border-neutral-800 bg-neutral-900 px-6 py-2.5 font-mono text-xs font-semibold text-white hover:border-emerald-500 hover:text-emerald-400 transition-all"
+            className="rounded-full border border-neutral-200 bg-neutral-100 px-6 py-2.5 font-mono text-xs font-semibold text-neutral-900 hover:border-[#059669] hover:text-[#059669] transition-all"
           >
             ← Back to All Experiments
           </Link>
 
           <Link
             href="/blog"
-            className="rounded-full border border-neutral-800 bg-white text-black px-6 py-2.5 font-mono text-xs font-bold hover:bg-neutral-200 transition-all"
+            className="rounded-full border border-neutral-300 bg-neutral-900 text-white px-6 py-2.5 font-mono text-xs font-bold hover:bg-neutral-800 transition-all shadow-xs"
           >
             Read Technical Lab Notes in Blog ↗
           </Link>
@@ -552,7 +552,7 @@ export default async function ExperimentDetailPage({ params }: Props) {
       </main>
 
       {/* Vercel Labs Directory Footer */}
-      <footer className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 text-sm text-neutral-500 font-sans border-t border-neutral-900">
+      <footer className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 text-sm text-neutral-500 font-sans border-t border-neutral-200">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
           <p>© {new Date().getFullYear()} Ashish Labs · Surat, Gujarat, India</p>
           <p className="flex items-center gap-2">

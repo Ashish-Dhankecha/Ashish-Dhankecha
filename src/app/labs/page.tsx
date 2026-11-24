@@ -275,39 +275,39 @@ export default function LabsPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-white selection:text-black font-sans antialiased">
+    <div className="min-h-screen bg-white text-neutral-900 selection:bg-black selection:text-white font-sans antialiased">
       {/* Vercel Labs Dedicated Minimalist Top Navigation */}
-      <header className="sticky top-0 z-50 w-full border-b border-neutral-800 bg-black/85 backdrop-blur-md">
+      <header className="sticky top-0 z-50 w-full border-b border-neutral-200 bg-white/85 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Left: Brand Mark */}
           <div className="flex items-center gap-3">
             <Link
               href="/labs"
-              className="flex items-center gap-2 group font-mono text-sm font-bold tracking-tight text-white hover:text-neutral-300 transition-colors"
+              className="flex items-center gap-2 group font-mono text-sm font-bold tracking-tight text-neutral-900 hover:text-neutral-600 transition-colors"
             >
               <span className="text-xs text-[#059669] font-bold" aria-hidden="true">◆</span>
               <span>Ashish Labs</span>
             </Link>
-            <span className="rounded-full border border-neutral-700 bg-neutral-900 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-400 uppercase tracking-wider">
+            <span className="rounded-full border border-neutral-200 bg-neutral-100 px-2 py-0.5 font-mono text-[10px] font-medium text-[#059669] uppercase tracking-wider">
               {counts.all} Experiments
             </span>
           </div>
 
           {/* Center Navigation Links (Anchor Jumps) */}
-          <nav className="hidden md:flex items-center gap-6 font-mono text-xs text-neutral-400">
-            <a href="#projects" className="text-white hover:text-emerald-400 transition-colors">
+          <nav className="hidden md:flex items-center gap-6 font-mono text-xs text-neutral-600">
+            <a href="#projects" className="text-neutral-900 hover:text-[#059669] transition-colors font-medium">
               Projects (2)
             </a>
-            <a href="#experiments" className="hover:text-emerald-400 transition-colors">
+            <a href="#experiments" className="hover:text-[#059669] transition-colors">
               Experiments ({counts.all})
             </a>
-            <a href="#products" className="hover:text-white transition-colors">
+            <a href="#products" className="hover:text-neutral-900 transition-colors">
               Products
             </a>
-            <a href="#classifications" className="hover:text-white transition-colors">
+            <a href="#classifications" className="hover:text-neutral-900 transition-colors">
               Classifications
             </a>
-            <a href="#archive" className="hover:text-white transition-colors">
+            <a href="#archive" className="hover:text-neutral-900 transition-colors">
               Post-Mortems
             </a>
           </nav>
@@ -316,14 +316,14 @@ export default function LabsPage() {
           <div className="flex items-center gap-3 text-xs font-mono">
             <Link
               href="/"
-              className="hidden sm:inline-flex items-center gap-1 text-neutral-400 hover:text-white transition-colors"
+              className="hidden sm:inline-flex items-center gap-1 text-neutral-600 hover:text-neutral-900 transition-colors"
             >
               <span>Portfolio</span>
               <span className="text-[10px]">↗</span>
             </Link>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1 text-neutral-400 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 text-neutral-600 hover:text-neutral-900 transition-colors"
             >
               <span>Blog</span>
               <span className="text-[10px]">↗</span>
@@ -332,7 +332,7 @@ export default function LabsPage() {
               href="https://github.com/Ashish-Dhankecha"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-neutral-700 bg-neutral-900 px-3 py-1 text-white hover:border-emerald-500 hover:text-emerald-400 transition-all font-semibold"
+              className="rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 text-neutral-900 hover:border-[#059669] hover:text-[#059669] transition-all font-semibold"
             >
               GitHub ↗
             </a>
@@ -342,29 +342,29 @@ export default function LabsPage() {
 
       <main className="relative">
         {/* Hero Section with Massive Pixelated Wordmark */}
-        <section className="relative px-4 sm:px-6 lg:px-8 pt-20 pb-16 sm:pt-28 sm:pb-20 border-b border-neutral-800">
+        <section className="relative px-4 sm:px-6 lg:px-8 pt-20 pb-16 sm:pt-28 sm:pb-20 border-b border-neutral-200">
           <div className="mx-auto max-w-7xl">
             {/* Giant Pixelated Bitmap Wordmark */}
             <div className="overflow-x-auto overflow-y-hidden py-4 scrollbar-none select-none">
-              <h1 className="font-pixel-square text-4xl sm:text-7xl md:text-8xl lg:text-[120px] font-medium tracking-tight text-white uppercase whitespace-nowrap leading-none">
+              <h1 className="font-pixel-square text-4xl sm:text-7xl md:text-8xl lg:text-[120px] font-medium tracking-tight text-neutral-900 uppercase whitespace-nowrap leading-none">
                 Ashish Labs
               </h1>
             </div>
 
             {/* Subtitle / Mission Statement */}
             <div className="mt-8 sm:mt-12 max-w-4xl">
-              <p className="text-2xl sm:text-3xl md:text-4xl lg:text-[38px] font-normal tracking-tight text-white leading-tight">
+              <p className="text-2xl sm:text-3xl md:text-4xl lg:text-[38px] font-normal tracking-tight text-neutral-800 leading-tight">
                 Ashish Labs creates sovereign cognitive runtimes, empirical benchmarks, and invariant-verified architectures. Every experiment has documented proof of work, real trace lines, and zero fabricated metrics.
               </p>
             </div>
 
             {/* 4-Stat Empirical Summary Strip */}
-            <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 border-t border-neutral-800 pt-8">
-              <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/60">
+            <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 border-t border-neutral-200 pt-8">
+              <div className="p-4 rounded-xl border border-neutral-200 bg-neutral-50/80 shadow-xs">
                 <div className="font-mono text-2xl sm:text-3xl font-extrabold text-[#059669]">
                   67.8%
                 </div>
-                <div className="mt-1 font-mono text-xs text-neutral-400">
+                <div className="mt-1 font-mono text-xs text-neutral-800 font-semibold">
                   SWE-bench Verified (339/500)
                 </div>
                 <div className="text-[11px] text-neutral-500 mt-0.5">
@@ -372,11 +372,11 @@ export default function LabsPage() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/60">
+              <div className="p-4 rounded-xl border border-neutral-200 bg-neutral-50/80 shadow-xs">
                 <div className="font-mono text-2xl sm:text-3xl font-extrabold text-[#059669]">
                   0 Lost
                 </div>
-                <div className="mt-1 font-mono text-xs text-neutral-400">
+                <div className="mt-1 font-mono text-xs text-neutral-800 font-semibold">
                   Events in kill -9 trials
                 </div>
                 <div className="text-[11px] text-neutral-500 mt-0.5">
@@ -384,11 +384,11 @@ export default function LabsPage() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/60">
+              <div className="p-4 rounded-xl border border-neutral-200 bg-neutral-50/80 shadow-xs">
                 <div className="font-mono text-2xl sm:text-3xl font-extrabold text-[#059669]">
                   1ms
                 </div>
-                <div className="mt-1 font-mono text-xs text-neutral-400">
+                <div className="mt-1 font-mono text-xs text-neutral-800 font-semibold">
                   Voice barge-in latency (p99)
                 </div>
                 <div className="text-[11px] text-neutral-500 mt-0.5">
@@ -396,11 +396,11 @@ export default function LabsPage() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/60">
+              <div className="p-4 rounded-xl border border-neutral-200 bg-neutral-50/80 shadow-xs">
                 <div className="font-mono text-2xl sm:text-3xl font-extrabold text-[#059669]">
                   {counts.all}
                 </div>
-                <div className="mt-1 font-mono text-xs text-neutral-400">
+                <div className="mt-1 font-mono text-xs text-neutral-800 font-semibold">
                   Empirical Experiments
                 </div>
                 <div className="text-[11px] text-neutral-500 mt-0.5">
@@ -412,26 +412,26 @@ export default function LabsPage() {
         </section>
 
         {/* Section: Projects (Sovereign Systems & Core Builds) */}
-        <section id="projects" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-800">
+        <section id="projects" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-200">
           <div className="mx-auto max-w-7xl">
             {/* Header */}
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-12">
               <div>
-                <div className="flex items-center gap-2 mb-2 font-mono text-xs uppercase tracking-wider text-emerald-400">
+                <div className="flex items-center gap-2 mb-2 font-mono text-xs uppercase tracking-wider text-[#059669]">
                   <span className="h-2 w-2 rounded-full bg-[#059669] animate-pulse" />
                   <span>Sovereign Architectures // Core Builds</span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-white">
+                <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-neutral-900">
                   Projects
                 </h2>
-                <p className="mt-2 text-sm sm:text-base text-neutral-400 max-w-2xl leading-relaxed">
+                <p className="mt-2 text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed">
                   Full-scale cognitive systems and air-gapped runtimes engineered from first principles. Each system is documented with architectural blueprints, invariant verification suites, and empirical failure post-mortems.
                 </p>
               </div>
 
               <a
                 href="#experiments"
-                className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-400 hover:text-emerald-400 transition-colors group"
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-600 hover:text-[#059669] transition-colors group font-medium"
               >
                 <span>Explore Empirical Experiments ({counts.all})</span>
                 <span className="text-[10px] group-hover:translate-x-0.5 transition-transform">→</span>
@@ -443,7 +443,7 @@ export default function LabsPage() {
               {LAB_FEATURED_PROJECTS.map((project) => (
                 <article
                   key={project.id}
-                  className="group relative flex flex-col justify-between rounded-3xl border border-neutral-800 bg-neutral-950/70 p-6 sm:p-8 lg:p-9 shadow-2xl hover:border-neutral-700 transition-all duration-300"
+                  className="group relative flex flex-col justify-between rounded-3xl border border-neutral-200 bg-white p-6 sm:p-8 lg:p-9 shadow-lg hover:border-neutral-300 transition-all duration-300"
                 >
                   {/* Subtle top-right ambient glow */}
                   <div
@@ -458,29 +458,29 @@ export default function LabsPage() {
                         <span className="rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#059669] uppercase tracking-wider">
                           {project.badge}
                         </span>
-                        <span className="font-mono text-xs text-neutral-400">
+                        <span className="font-mono text-xs text-neutral-600">
                           {project.statusTag}
                         </span>
                       </div>
-                      <span className="font-mono text-xs text-neutral-500">
+                      <span className="font-mono text-xs text-neutral-400">
                         {"// 0"}{project.id === "aeon" ? "1" : "2"}
                       </span>
                     </div>
 
                     {/* Title & Subtitle */}
                     <div>
-                      <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white group-hover:text-emerald-300 transition-colors">
+                      <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 group-hover:text-[#059669] transition-colors">
                         {project.name}
                       </h3>
                       <p className="mt-1 font-mono text-xs text-[#059669] font-medium">
                         {project.subtitle}
                       </p>
-                      <p className="mt-3 text-sm text-neutral-300 leading-relaxed font-sans">
+                      <p className="mt-3 text-sm text-neutral-600 leading-relaxed font-sans">
                         {project.desc}
                       </p>
                     </div>
 
-                    {/* System Telemetry Terminal Box */}
+                    {/* System Telemetry Terminal Box - Preserved dark monospace block for readability */}
                     <div className="rounded-2xl border border-neutral-800/90 bg-[#070b09] p-4 sm:p-4.5 font-mono text-xs shadow-inner">
                       <div className="flex items-center justify-between border-b border-neutral-800/80 pb-2 mb-2.5">
                         <div className="flex items-center gap-1.5">
@@ -502,7 +502,7 @@ export default function LabsPage() {
                             <span
                               className={`font-mono text-[11px] truncate ${
                                 line.highlight
-                                  ? "text-[#059669] font-semibold"
+                                    ? "text-[#059669] font-semibold"
                                   : "text-neutral-200"
                               }`}
                             >
@@ -514,16 +514,16 @@ export default function LabsPage() {
                     </div>
 
                     {/* 4 Key Metrics Grid */}
-                    <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-neutral-800/80 font-mono">
+                    <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-neutral-200 font-mono">
                       {project.metrics.map((metric, idx) => (
                         <div
                           key={idx}
-                          className="p-3 rounded-xl border border-neutral-800/80 bg-neutral-900/60 flex flex-col justify-center"
+                          className="p-3 rounded-xl border border-neutral-200 bg-neutral-50 flex flex-col justify-center"
                         >
-                          <div className="text-white font-semibold text-xs sm:text-[13px]">
+                          <div className="text-neutral-900 font-semibold text-xs sm:text-[13px]">
                             {metric.value}
                           </div>
-                          <div className="text-[10px] text-neutral-400 mt-0.5 leading-snug">
+                          <div className="text-[10px] text-neutral-500 mt-0.5 leading-snug">
                             {metric.label}
                           </div>
                         </div>
@@ -535,7 +535,7 @@ export default function LabsPage() {
                       {project.stack.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2 py-0.5 rounded-md text-[10px] bg-neutral-900 border border-neutral-800 text-neutral-300"
+                          className="px-2 py-0.5 rounded-md text-[10px] bg-neutral-100 border border-neutral-200 text-neutral-700"
                         >
                           {tag}
                         </span>
@@ -544,7 +544,7 @@ export default function LabsPage() {
                   </div>
 
                   {/* Actions Bar */}
-                  <div className="mt-8 pt-4 border-t border-neutral-800 flex flex-wrap items-center justify-between gap-3 relative z-10 font-mono text-xs">
+                  <div className="mt-8 pt-4 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3 relative z-10 font-mono text-xs">
                     <div className="flex items-center gap-3">
                       <Link
                         href={project.caseStudyUrl}
@@ -557,7 +557,7 @@ export default function LabsPage() {
                       {project.dossierUrl && (
                         <Link
                           href={project.dossierUrl}
-                          className="hidden sm:inline-flex items-center gap-1 rounded-full border border-neutral-800 bg-neutral-900/80 hover:border-neutral-700 hover:text-white px-3.5 py-2 text-neutral-300 transition-colors"
+                          className="hidden sm:inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-neutral-100 hover:border-neutral-300 hover:text-neutral-900 px-3.5 py-2 text-neutral-700 transition-colors font-medium"
                         >
                           <span>{project.dossierLabel}</span>
                           <span className="text-[10px]">↗</span>
@@ -569,7 +569,7 @@ export default function LabsPage() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-neutral-400 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1 text-neutral-600 hover:text-neutral-900 transition-colors font-medium"
                     >
                       <span>GitHub</span>
                       <span className="text-[10px]">↗</span>
@@ -582,19 +582,19 @@ export default function LabsPage() {
         </section>
 
         {/* Section: Comprehensive Experiments Section (Every Genuine Experiment) */}
-        <section id="experiments" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-800">
+        <section id="experiments" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-200">
           <div className="mx-auto max-w-7xl">
             {/* Header + Search & Category Filters */}
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-10">
               <div>
-                <div className="flex items-center gap-2 mb-2 font-mono text-xs uppercase tracking-wider text-emerald-400">
+                <div className="flex items-center gap-2 mb-2 font-mono text-xs uppercase tracking-wider text-[#059669]">
                   <span className="h-2 w-2 rounded-full bg-[#059669] animate-pulse" />
                   <span>The Empirical Archive</span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-white">
+                <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-neutral-900">
                   Experiments
                 </h2>
-                <p className="mt-2 text-sm sm:text-base text-neutral-400 max-w-2xl leading-relaxed">
+                <p className="mt-2 text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed">
                   Every benchmark, soak test, failure analysis, and invariant verification conducted across our local runtimes. Click any experiment to view its complete technical dossier with exact local proofs.
                 </p>
               </div>
@@ -611,13 +611,13 @@ export default function LabsPage() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={`Search ${counts.all} experiments (e.g. kill -9, swe-bench, voice)...`}
-                    className="w-full rounded-full border border-neutral-800 bg-neutral-900/90 px-4 py-2 text-xs font-mono text-white placeholder-neutral-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-all"
+                    className="w-full rounded-full border border-neutral-300 bg-white px-4 py-2 text-xs font-mono text-neutral-900 placeholder-neutral-400 focus:border-[#059669] focus:outline-none focus:ring-1 focus:ring-[#059669] transition-all shadow-xs"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white font-mono text-xs"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-900 font-mono text-xs"
                       aria-label="Clear search"
                     >
                       ✕
@@ -628,7 +628,7 @@ export default function LabsPage() {
             </div>
 
             {/* Filter Pills */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-neutral-800 pb-6 mb-8 overflow-x-auto scrollbar-none">
+            <div className="flex flex-wrap items-center gap-2 border-b border-neutral-200 pb-6 mb-8 overflow-x-auto scrollbar-none">
               {[
                 { id: "all", label: "All Experiments", count: counts.all },
                 { id: "benchmarks", label: "Benchmarks & Leaderboards", count: counts.benchmarks },
@@ -645,16 +645,16 @@ export default function LabsPage() {
                     onClick={() => setSelectedCategory(tab.id as ExperimentCategory)}
                     className={`rounded-full px-3.5 py-1.5 font-mono text-xs transition-all whitespace-nowrap flex items-center gap-1.5 ${
                       isActive
-                        ? "bg-white text-black font-semibold shadow-sm"
-                        : "border border-neutral-800 bg-neutral-900/60 text-neutral-400 hover:border-neutral-700 hover:text-white"
+                        ? "bg-neutral-900 text-white font-semibold shadow-xs"
+                        : "border border-neutral-200 bg-neutral-50 text-neutral-600 hover:border-neutral-300 hover:text-neutral-900"
                     }`}
                   >
                     <span>{tab.label}</span>
                     <span
                       className={`text-[10px] px-1.5 py-0.2 rounded-full ${
                         isActive
-                          ? "bg-neutral-200 text-neutral-800 font-bold"
-                          : "bg-neutral-800 text-neutral-400"
+                          ? "bg-neutral-800 text-neutral-200 font-bold"
+                          : "bg-neutral-200 text-neutral-600"
                       }`}
                     >
                       {tab.count}
@@ -666,7 +666,7 @@ export default function LabsPage() {
 
             {/* Results Counter if Filtered */}
             {(selectedCategory !== "all" || searchQuery) && (
-              <div className="mb-6 flex items-center justify-between text-xs font-mono text-neutral-400">
+              <div className="mb-6 flex items-center justify-between text-xs font-mono text-neutral-600">
                 <p>
                   Showing {filteredExperiments.length} of {LAB_EXPERIMENTS.length} experiments
                 </p>
@@ -676,7 +676,7 @@ export default function LabsPage() {
                     setSelectedCategory("all");
                     setSearchQuery("");
                   }}
-                  className="text-emerald-400 hover:underline"
+                  className="text-[#059669] hover:underline font-semibold"
                 >
                   Reset filters
                 </button>
@@ -685,26 +685,26 @@ export default function LabsPage() {
 
             {/* Experiments Grid (Links to /labs/[id]) */}
             {filteredExperiments.length === 0 ? (
-              <div className="py-16 text-center border border-dashed border-neutral-800 rounded-xl">
-                <p className="font-mono text-sm text-neutral-400">
+              <div className="py-16 text-center border border-dashed border-neutral-200 rounded-xl bg-neutral-50/50">
+                <p className="font-mono text-sm text-neutral-500">
                   No experiments found matching &quot;{searchQuery}&quot;.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="mt-3 text-xs font-mono text-emerald-400 underline"
+                  className="mt-3 text-xs font-mono text-[#059669] underline font-semibold"
                 >
                   Clear search query
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-neutral-800">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-neutral-200">
                 {filteredExperiments.map((exp, idx) => (
                   <article
                     key={exp.id}
-                    className={`group relative flex flex-col justify-between p-6 sm:p-8 border-b border-neutral-800 transition-colors hover:bg-neutral-950/80 cursor-pointer ${
-                      idx % 3 !== 0 ? "lg:border-l lg:border-neutral-800" : ""
-                    } ${idx % 2 !== 0 ? "md:max-lg:border-l md:max-lg:border-neutral-800" : ""}`}
+                    className={`group relative flex flex-col justify-between p-6 sm:p-8 border-b border-neutral-200 transition-colors hover:bg-neutral-50/80 cursor-pointer ${
+                      idx % 3 !== 0 ? "lg:border-l lg:border-neutral-200" : ""
+                    } ${idx % 2 !== 0 ? "md:max-lg:border-l md:max-lg:border-neutral-200" : ""}`}
                   >
                     {/* Stretched Link to Dedicated Lab Experiment Page */}
                     <Link
@@ -713,7 +713,7 @@ export default function LabsPage() {
                       aria-label={exp.name}
                     />
 
-                    {/* Left edge white/emerald hover indicator slider */}
+                    {/* Left edge emerald hover indicator slider */}
                     <span
                       className="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-[#059669] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 z-20"
                       aria-hidden="true"
@@ -723,7 +723,7 @@ export default function LabsPage() {
                     <div className="relative z-0 pointer-events-none">
                       {/* Category & Status Row */}
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="font-mono text-[11px] text-neutral-400 uppercase tracking-wider">
+                        <span className="font-mono text-[11px] text-neutral-500 uppercase tracking-wider">
                           {exp.categoryLabel}
                         </span>
 
@@ -731,14 +731,14 @@ export default function LabsPage() {
                         <span
                           className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
                             exp.status === "VERIFIED"
-                              ? "border border-emerald-800/80 bg-emerald-950/50 text-emerald-400"
+                              ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
                               : exp.status === "CERTIFIED"
-                              ? "border border-purple-800/80 bg-purple-950/50 text-purple-300"
+                              ? "border border-purple-200 bg-purple-50 text-purple-700"
                               : exp.status === "AIR-GAPPED"
-                              ? "border border-cyan-800/80 bg-cyan-950/50 text-cyan-300"
+                              ? "border border-cyan-200 bg-cyan-50 text-cyan-800"
                               : exp.status === "POST-MORTEM"
-                              ? "border border-amber-800/80 bg-amber-950/50 text-amber-300"
-                              : "border border-neutral-700 bg-neutral-900 text-neutral-300"
+                              ? "border border-amber-200 bg-amber-50 text-amber-800"
+                              : "border border-neutral-200 bg-neutral-100 text-neutral-700"
                           }`}
                         >
                           {exp.status}
@@ -746,20 +746,20 @@ export default function LabsPage() {
                       </div>
 
                       {/* Experiment Name */}
-                      <h3 className="text-xl font-medium tracking-tight text-white group-hover:text-emerald-300 transition-colors">
+                      <h3 className="text-xl font-medium tracking-tight text-neutral-900 group-hover:text-[#059669] transition-colors">
                         {exp.name}
                       </h3>
 
                       {/* Prominent Monospace Metric Display */}
-                      <div className="mt-3 rounded-lg border border-neutral-800 bg-neutral-900/60 p-2.5 font-mono">
+                      <div className="mt-3 rounded-lg border border-neutral-200 bg-neutral-50 p-2.5 font-mono">
                         <div className="text-[10px] text-neutral-500 uppercase tracking-wider">
                           Measured Metric
                         </div>
                         <div
                           className={`text-sm font-bold ${
                             exp.metricHighlight
-                              ? "text-emerald-400"
-                              : "text-neutral-200"
+                              ? "text-[#059669]"
+                              : "text-neutral-900"
                           }`}
                         >
                           {exp.metric}
@@ -767,24 +767,24 @@ export default function LabsPage() {
                       </div>
 
                       {/* Finding & Description */}
-                      <p className="mt-4 text-xs text-neutral-400 leading-relaxed line-clamp-3">
+                      <p className="mt-4 text-xs text-neutral-600 leading-relaxed line-clamp-3">
                         {exp.hypothesis}
                       </p>
 
                       {/* Target Model / Engine */}
-                      <div className="mt-4 pt-3 border-t border-neutral-900 flex flex-col gap-1 font-mono text-[11px] text-neutral-500">
+                      <div className="mt-4 pt-3 border-t border-neutral-200 flex flex-col gap-1 font-mono text-[11px] text-neutral-500">
                         <p className="truncate">
-                          <span className="text-neutral-400">Target:</span> {exp.target}
+                          <span className="text-neutral-700 font-medium">Target:</span> {exp.target}
                         </p>
                         <p className="truncate">
-                          <span className="text-neutral-400">Scope:</span> {exp.dataset}
+                          <span className="text-neutral-700 font-medium">Scope:</span> {exp.dataset}
                         </p>
                       </div>
                     </div>
 
                     {/* Bottom Metadata & Source Link */}
-                    <div className="mt-6 pt-4 border-t border-neutral-900 flex items-center justify-between relative z-0 pointer-events-none">
-                      <span className="inline-flex items-center gap-1 font-mono text-xs text-neutral-300 group-hover:text-emerald-400 transition-colors">
+                    <div className="mt-6 pt-4 border-t border-neutral-200 flex items-center justify-between relative z-0 pointer-events-none">
+                      <span className="inline-flex items-center gap-1 font-mono text-xs text-neutral-700 group-hover:text-[#059669] transition-colors font-medium">
                         <span>View Details &amp; Proofs</span>
                         <span className="text-[10px]">→</span>
                       </span>
@@ -804,28 +804,28 @@ export default function LabsPage() {
         </section>
 
         {/* Section: Labs Products Grid */}
-        <section id="products" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-800">
+        <section id="products" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-200">
           <div className="mx-auto max-w-7xl">
             <div className="mb-12">
-              <div className="flex items-center gap-2 mb-2 font-mono text-xs uppercase tracking-wider text-emerald-400">
+              <div className="flex items-center gap-2 mb-2 font-mono text-xs uppercase tracking-wider text-[#059669]">
                 <span>Production Kernels</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-white">
+              <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-neutral-900">
                 Labs products
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-neutral-400 max-w-2xl leading-relaxed">
+              <p className="mt-2 text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed">
                 Architectural kernels and invariant-backed tools that evolved out of empirical research and are actively maintained in CI.
               </p>
             </div>
 
-            {/* 3-Column Grid with Vercel Divider Lines & Left Hover Slider */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-neutral-800">
+            {/* 3-Column Grid with Divider Lines & Left Hover Slider */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-neutral-200">
               {LABS_PRODUCTS.map((prod, idx) => (
                 <article
                   key={prod.id}
-                  className={`group relative flex flex-col justify-between p-6 sm:p-8 border-b border-neutral-800 transition-colors hover:bg-neutral-950 cursor-pointer ${
-                    idx % 3 !== 0 ? "lg:border-l lg:border-neutral-800" : ""
-                  } ${idx % 2 !== 0 ? "md:max-lg:border-l md:max-lg:border-neutral-800" : ""}`}
+                  className={`group relative flex flex-col justify-between p-6 sm:p-8 border-b border-neutral-200 transition-colors hover:bg-neutral-50 cursor-pointer ${
+                    idx % 3 !== 0 ? "lg:border-l lg:border-neutral-200" : ""
+                  } ${idx % 2 !== 0 ? "md:max-lg:border-l md:max-lg:border-neutral-200" : ""}`}
                 >
                   <Link
                     href={prod.url}
@@ -834,33 +834,33 @@ export default function LabsPage() {
                   />
 
                   <span
-                    className="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-white opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 z-20"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-neutral-900 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 z-20"
                     aria-hidden="true"
                   />
 
                   <div className="relative z-0 pointer-events-none">
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <h3 className="text-[22px] font-medium tracking-tight text-white group-hover:text-emerald-300 transition-colors">
+                      <h3 className="text-[22px] font-medium tracking-tight text-neutral-900 group-hover:text-[#059669] transition-colors">
                         {prod.name}
                       </h3>
                       {prod.badge && (
-                        <span className="rounded-full border border-neutral-700 bg-neutral-900 px-2 py-0.5 font-mono text-[10px] text-neutral-300">
+                        <span className="rounded-full border border-neutral-200 bg-neutral-100 px-2 py-0.5 font-mono text-[10px] text-neutral-700 font-medium">
                           {prod.badge}
                         </span>
                       )}
                     </div>
-                    <p className="text-sm text-neutral-400 leading-relaxed max-w-[36ch]">
+                    <p className="text-sm text-neutral-600 leading-relaxed max-w-[36ch]">
                       {prod.desc}
                     </p>
                   </div>
 
                   <div className="mt-8 flex items-center justify-between pt-4 relative z-0 pointer-events-none">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-800 bg-neutral-900/90 px-3 py-1 font-mono text-xs text-neutral-300 group-hover:border-emerald-600 group-hover:text-emerald-300 transition-all">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1 font-mono text-xs text-neutral-700 group-hover:border-[#059669] group-hover:text-[#059669] transition-all font-medium shadow-xs">
                       <span>Explore</span>
                       <span className="text-[10px]">→</span>
                     </span>
 
-                    <span className="font-mono text-xs text-neutral-400 font-medium">
+                    <span className="font-mono text-xs text-neutral-600 font-medium">
                       {prod.metric}
                     </span>
                   </div>
@@ -871,39 +871,39 @@ export default function LabsPage() {
         </section>
 
         {/* Section: Classifications */}
-        <section id="classifications" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-800">
+        <section id="classifications" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-200">
           <div className="mx-auto max-w-7xl">
-            <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-white mb-3">
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-neutral-900 mb-3">
               Classifications
             </h2>
-            <p className="text-sm sm:text-base text-neutral-400 max-w-2xl leading-relaxed mb-14">
+            <p className="text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed mb-14">
               Each project is classified by its current stage, so you know what&apos;s actively maintained, what&apos;s still taking shape, and what&apos;s no longer in development.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 border-t border-neutral-800 pt-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 border-t border-neutral-200 pt-8">
               <div>
-                <h3 className="text-lg font-medium text-white mb-2">
+                <h3 className="text-lg font-medium text-neutral-900 mb-2">
                   Labs products
                 </h3>
-                <p className="text-sm text-neutral-400 leading-relaxed">
+                <p className="text-sm text-neutral-600 leading-relaxed">
                   Projects that have proven useful and resilient over time. Maintained, invariant-verified in CI, and built to be relied on.
                 </p>
               </div>
 
               <div>
-                <h3 className="text-lg font-medium text-white mb-2">
+                <h3 className="text-lg font-medium text-neutral-900 mb-2">
                   Active experiments
                 </h3>
-                <p className="text-sm text-neutral-400 leading-relaxed">
+                <p className="text-sm text-neutral-600 leading-relaxed">
                   Projects we are building and learning from right now. Expect fast iteration, empirical benchmarks, and breaking changes.
                 </p>
               </div>
 
               <div>
-                <h3 className="text-lg font-medium text-white mb-2">
+                <h3 className="text-lg font-medium text-neutral-900 mb-2">
                   Past experiments &amp; audits
                 </h3>
-                <p className="text-sm text-neutral-400 leading-relaxed">
+                <p className="text-sm text-neutral-600 leading-relaxed">
                   Projects no longer in development. Some became foundational kernels, some folded into existing architectures, and some showed us what to avoid.
                 </p>
               </div>
@@ -912,24 +912,24 @@ export default function LabsPage() {
         </section>
 
         {/* Section: Past Experiments & Post-Mortems */}
-        <section id="archive" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-800">
+        <section id="archive" className="px-4 sm:px-6 lg:px-8 py-20 border-b border-neutral-200">
           <div className="mx-auto max-w-7xl">
             <div className="mb-12">
-              <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-white">
+              <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-neutral-900">
                 Past experiments &amp; post-mortems
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-neutral-400 max-w-2xl leading-relaxed">
+              <p className="mt-2 text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed">
                 Failure mode audits and decommissioned approaches. Engineering breakthroughs come from facing failure directly and verifying fixes in production code.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-neutral-800">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-neutral-200">
               {PAST_EXPERIMENTS.map((past, idx) => (
                 <article
                   key={past.id}
-                  className={`group relative flex flex-col justify-between p-6 sm:p-8 border-b border-neutral-800 transition-colors hover:bg-neutral-950 cursor-pointer ${
-                    idx % 3 !== 0 ? "lg:border-l lg:border-neutral-800" : ""
-                  } ${idx % 2 !== 0 ? "md:max-lg:border-l md:max-lg:border-neutral-800" : ""}`}
+                  className={`group relative flex flex-col justify-between p-6 sm:p-8 border-b border-neutral-200 transition-colors hover:bg-neutral-50 cursor-pointer ${
+                    idx % 3 !== 0 ? "lg:border-l lg:border-neutral-200" : ""
+                  } ${idx % 2 !== 0 ? "md:max-lg:border-l md:max-lg:border-neutral-200" : ""}`}
                 >
                   <Link
                     href={past.url}
@@ -944,22 +944,22 @@ export default function LabsPage() {
 
                   <div className="relative z-0 pointer-events-none">
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <h3 className="text-[22px] font-medium tracking-tight text-white group-hover:text-amber-300 transition-colors">
+                      <h3 className="text-[22px] font-medium tracking-tight text-neutral-900 group-hover:text-amber-700 transition-colors">
                         {past.name}
                       </h3>
                       {past.badge && (
-                        <span className="rounded-full border border-amber-900/60 bg-amber-950/40 px-2 py-0.5 font-mono text-[10px] text-amber-400">
+                        <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[10px] text-amber-800 font-medium">
                           {past.badge}
                         </span>
                       )}
                     </div>
-                    <p className="mt-2 text-sm text-neutral-400 leading-relaxed max-w-[36ch]">
+                    <p className="mt-2 text-sm text-neutral-600 leading-relaxed max-w-[36ch]">
                       {past.desc}
                     </p>
                   </div>
 
                   <div className="mt-8 flex items-center justify-between pt-4 relative z-0 pointer-events-none">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-300 group-hover:text-white underline decoration-neutral-600 underline-offset-4">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-700 group-hover:text-neutral-900 underline decoration-neutral-300 underline-offset-4 font-medium">
                       <span>Read Post-Mortem</span>
                       <span>→</span>
                     </span>
@@ -975,23 +975,23 @@ export default function LabsPage() {
         </section>
 
         {/* Section: Bottom Pixel Marquee ("Experiment in public.") */}
-        <section className="relative px-4 sm:px-6 lg:px-8 py-24 sm:py-36 overflow-hidden border-b border-neutral-800">
+        <section className="relative px-4 sm:px-6 lg:px-8 py-24 sm:py-36 overflow-hidden border-b border-neutral-200">
           <div className="mx-auto max-w-7xl">
             {/* Massive Pixel Text */}
             <div className="overflow-x-auto overflow-y-hidden py-4 scrollbar-none select-none">
-              <p className="font-pixel-square text-4xl sm:text-6xl md:text-8xl lg:text-[100px] font-medium tracking-tight text-white uppercase whitespace-nowrap leading-none">
+              <p className="font-pixel-square text-4xl sm:text-6xl md:text-8xl lg:text-[100px] font-medium tracking-tight text-neutral-900 uppercase whitespace-nowrap leading-none">
                 Experiment in public.
               </p>
             </div>
 
-            <p className="mt-6 font-mono text-sm sm:text-base text-neutral-400 max-w-xl">
+            <p className="mt-6 font-mono text-sm sm:text-base text-neutral-600 max-w-xl">
               Every failure mode documented. Every invariant verified in code.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/blog"
-                className="rounded-full border border-neutral-700 bg-white text-black hover:bg-neutral-200 px-6 py-2.5 font-mono text-xs font-bold transition-all"
+                className="rounded-full border border-neutral-300 bg-neutral-900 text-white hover:bg-neutral-800 px-6 py-2.5 font-mono text-xs font-bold transition-all shadow-xs"
               >
                 Read 62 Lab Notes in Blog ↗
               </Link>
@@ -999,7 +999,7 @@ export default function LabsPage() {
                 href="https://github.com/Ashish-Dhankecha"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-neutral-700 bg-neutral-900 text-white hover:border-[#059669] hover:text-[#059669] px-6 py-2.5 font-mono text-xs font-bold transition-all"
+                className="rounded-full border border-neutral-200 bg-neutral-100 text-neutral-900 hover:border-[#059669] hover:text-[#059669] px-6 py-2.5 font-mono text-xs font-bold transition-all"
               >
                 GitHub Repositories ↗
               </a>
@@ -1010,34 +1010,34 @@ export default function LabsPage() {
 
       {/* Dedicated Vercel Labs Directory Footer */}
       <footer className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 text-sm text-neutral-500 font-sans">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-neutral-800">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-neutral-200">
           <div>
-            <h4 className="font-mono text-xs font-semibold text-white uppercase tracking-wider mb-4">
+            <h4 className="font-mono text-xs font-semibold text-neutral-900 uppercase tracking-wider mb-4">
               Directory
             </h4>
             <ul className="space-y-2.5 text-xs font-mono">
               <li>
-                <a href="#projects" className="hover:text-emerald-400 transition-colors">
+                <a href="#projects" className="hover:text-[#059669] transition-colors">
                   Featured Projects (2)
                 </a>
               </li>
               <li>
-                <a href="#experiments" className="hover:text-emerald-400 transition-colors">
+                <a href="#experiments" className="hover:text-[#059669] transition-colors">
                   All {counts.all} Experiments
                 </a>
               </li>
               <li>
-                <a href="#products" className="hover:text-white transition-colors">
+                <a href="#products" className="hover:text-neutral-900 transition-colors">
                   Labs Products
                 </a>
               </li>
               <li>
-                <a href="#classifications" className="hover:text-white transition-colors">
+                <a href="#classifications" className="hover:text-neutral-900 transition-colors">
                   Classifications
                 </a>
               </li>
               <li>
-                <a href="#archive" className="hover:text-white transition-colors">
+                <a href="#archive" className="hover:text-neutral-900 transition-colors">
                   Past Experiments
                 </a>
               </li>
@@ -1045,27 +1045,27 @@ export default function LabsPage() {
           </div>
 
           <div>
-            <h4 className="font-mono text-xs font-semibold text-white uppercase tracking-wider mb-4">
+            <h4 className="font-mono text-xs font-semibold text-neutral-900 uppercase tracking-wider mb-4">
               Core Runtimes
             </h4>
             <ul className="space-y-2.5 text-xs font-mono">
               <li>
-                <Link href="/labs/aeon" className="hover:text-white transition-colors">
+                <Link href="/labs/aeon" className="hover:text-[#059669] transition-colors">
                   ÆON Cognitive OS
                 </Link>
               </li>
               <li>
-                <Link href="/labs/sih" className="hover:text-white transition-colors">
+                <Link href="/labs/sih" className="hover:text-[#059669] transition-colors">
                   SIH26117 Sovereign Workbench
                 </Link>
               </li>
               <li>
-                <Link href="/blog/sub-2b-model-benchmark-aeon" className="hover:text-white transition-colors">
+                <Link href="/blog/sub-2b-model-benchmark-aeon" className="hover:text-neutral-900 transition-colors">
                   llama.cpp Quantized SLMs
                 </Link>
               </li>
               <li>
-                <Link href="/labs/vacuous-success-bug-elimination" className="hover:text-white transition-colors">
+                <Link href="/labs/vacuous-success-bug-elimination" className="hover:text-neutral-900 transition-colors">
                   Truth Guard Invariants
                 </Link>
               </li>
@@ -1073,22 +1073,22 @@ export default function LabsPage() {
           </div>
 
           <div>
-            <h4 className="font-mono text-xs font-semibold text-white uppercase tracking-wider mb-4">
+            <h4 className="font-mono text-xs font-semibold text-neutral-900 uppercase tracking-wider mb-4">
               Research &amp; Notes
             </h4>
             <ul className="space-y-2.5 text-xs font-mono">
               <li>
-                <Link href="/blog" className="hover:text-white transition-colors">
+                <Link href="/blog" className="hover:text-neutral-900 transition-colors">
                   All 62 Lab Articles
                 </Link>
               </li>
               <li>
-                <Link href="/blog/behavioral-integrity-audit-aeon" className="hover:text-white transition-colors">
+                <Link href="/blog/behavioral-integrity-audit-aeon" className="hover:text-neutral-900 transition-colors">
                   Behavioral Integrity Audits
                 </Link>
               </li>
               <li>
-                <Link href="/labs/destructive-db-teardown-interlock" className="hover:text-white transition-colors">
+                <Link href="/labs/destructive-db-teardown-interlock" className="hover:text-neutral-900 transition-colors">
                   Destructive Test Interlocks
                 </Link>
               </li>
@@ -1096,12 +1096,12 @@ export default function LabsPage() {
           </div>
 
           <div>
-            <h4 className="font-mono text-xs font-semibold text-white uppercase tracking-wider mb-4">
+            <h4 className="font-mono text-xs font-semibold text-neutral-900 uppercase tracking-wider mb-4">
               Connect
             </h4>
             <ul className="space-y-2.5 text-xs font-mono">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link href="/" className="hover:text-neutral-900 transition-colors">
                   Main Portfolio
                 </Link>
               </li>
@@ -1110,7 +1110,7 @@ export default function LabsPage() {
                   href="https://github.com/Ashish-Dhankecha"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-neutral-900 transition-colors"
                 >
                   GitHub (github.com/Ashish-Dhankecha)
                 </a>
@@ -1120,7 +1120,7 @@ export default function LabsPage() {
                   href="https://www.linkedin.com/in/ashish-dhankecha"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-neutral-900 transition-colors"
                 >
                   LinkedIn (linkedin.com/in/ashish-dhankecha)
                 </a>
@@ -1129,7 +1129,7 @@ export default function LabsPage() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="hover:text-emerald-400 transition-colors text-left"
+                  className="hover:text-[#059669] transition-colors text-left"
                 >
                   {copiedEmail ? "ashishdhankecha256@gmail.com copied! ✓" : "Copy ashishdhankecha256@gmail.com"}
                 </button>

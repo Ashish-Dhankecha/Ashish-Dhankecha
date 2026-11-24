@@ -97,7 +97,7 @@ export default async function BlogPostPage({ params }: Props) {
   };
 
   return (
-    <article className="min-h-screen bg-black text-white selection:bg-white selection:text-black font-sans antialiased pt-28 pb-20 md:pt-36 md:pb-28 relative overflow-hidden">
+    <article className="min-h-screen bg-white text-neutral-900 selection:bg-black selection:text-white font-sans antialiased pt-28 pb-20 md:pt-36 md:pb-28 relative overflow-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
@@ -113,7 +113,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div>
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 font-mono text-xs text-neutral-400 hover:text-emerald-400 transition-colors group"
+            className="inline-flex items-center gap-2 font-mono text-xs text-neutral-600 hover:text-[#059669] transition-colors group font-medium"
           >
             <span className="group-hover:-translate-x-1 transition-transform">←</span>
             <span>Back to all blog articles</span>
@@ -121,35 +121,35 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
 
         {/* Article Header */}
-        <header className="space-y-6 pb-8 border-b border-neutral-800">
+        <header className="space-y-6 pb-8 border-b border-neutral-200">
           <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-            <span className="px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-emerald-400 uppercase font-semibold">
+            <span className="px-3 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-emerald-700 uppercase font-semibold">
               {piece.content_type_display}
             </span>
-            <span className="text-neutral-700">•</span>
-            <span className="text-neutral-400">
+            <span className="text-neutral-300">•</span>
+            <span className="text-neutral-500">
               {Math.max(1, Math.ceil(piece.raw_body.split(/\s+/).length / 200))} min read
             </span>
-            <span className="text-neutral-700">•</span>
-            <span className="text-neutral-400">{piece.date}</span>
+            <span className="text-neutral-300">•</span>
+            <span className="text-neutral-500">{piece.date}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white font-sans tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-neutral-900 font-sans tracking-tight leading-tight">
             {piece.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-neutral-300 font-sans leading-relaxed border-l-2 border-[#059669] pl-4 py-1">
+          <p className="text-base sm:text-lg text-neutral-600 font-sans leading-relaxed border-l-2 border-[#059669] pl-4 py-1">
             {piece.one_line_summary}
           </p>
 
           {/* Author Byline */}
           <div className="flex items-center gap-3 pt-4 font-sans text-xs">
-            <div className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center font-bold text-emerald-400 font-mono">
+            <div className="w-10 h-10 rounded-full bg-neutral-100 border border-neutral-200 flex items-center justify-center font-bold text-[#059669] font-mono shadow-xs">
               AD
             </div>
             <div>
-              <p className="font-bold text-white">Ashish Dhankecha</p>
-              <p className="text-neutral-400 text-[11px] font-mono">
+              <p className="font-bold text-neutral-900">Ashish Dhankecha</p>
+              <p className="text-neutral-500 text-[11px] font-mono">
                 AI Systems Engineer &amp; Researcher · Gujarat, India
               </p>
             </div>
@@ -157,27 +157,27 @@ export default async function BlogPostPage({ params }: Props) {
         </header>
 
         {/* Article Body */}
-        <div className="prose prose-invert prose-emerald max-w-none font-sans leading-relaxed text-neutral-300">
+        <div className="prose prose-neutral prose-emerald max-w-none font-sans leading-relaxed text-neutral-700">
           <MarkdownRenderer content={piece.raw_body} />
         </div>
 
         {/* Footer Author Box */}
-        <div className="bg-neutral-950 p-6 sm:p-8 rounded-2xl border border-neutral-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="bg-neutral-50 p-6 sm:p-8 rounded-2xl border border-neutral-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xs">
           <div className="space-y-1">
             <span className="font-mono text-[10px] text-[#059669] uppercase tracking-widest font-bold">
               ABOUT THE AUTHOR
             </span>
-            <h4 className="text-lg font-bold text-white font-sans">
+            <h4 className="text-lg font-bold text-neutral-900 font-sans">
               Ashish Dhankecha
             </h4>
-            <p className="text-xs text-neutral-400 font-sans max-w-lg leading-relaxed">
+            <p className="text-xs text-neutral-600 font-sans max-w-lg leading-relaxed">
               Computer Engineering student at SSASIT, Surat. Building cognitive operating systems,
               multi-agent swarms, and sovereign local-first AI software from first principles.
             </p>
           </div>
           <Link
             href="/#contact"
-            className="px-5 py-2.5 rounded-full bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-all shrink-0 shadow-xs"
+            className="px-5 py-2.5 rounded-full bg-neutral-900 text-white font-semibold text-xs hover:bg-neutral-800 transition-all shrink-0 shadow-xs"
           >
             Get In Touch →
           </Link>
@@ -185,14 +185,14 @@ export default async function BlogPostPage({ params }: Props) {
 
         {/* Related Articles */}
         {related.length > 0 && (
-          <div className="space-y-6 pt-6 border-t border-neutral-800">
+          <div className="space-y-6 pt-6 border-t border-neutral-200">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs text-[#059669] uppercase tracking-wider font-semibold">
                 RELATED ARTICLES
               </span>
               <Link
                 href="/blog"
-                className="font-mono text-xs text-neutral-400 hover:text-white transition-colors"
+                className="font-mono text-xs text-neutral-500 hover:text-[#059669] transition-colors font-medium"
               >
                 View All Articles →
               </Link>
@@ -203,12 +203,12 @@ export default async function BlogPostPage({ params }: Props) {
                 <Link
                   key={rel.slug}
                   href={`/blog/${rel.slug}`}
-                  className="bg-neutral-950 p-5 rounded-xl border border-neutral-800 hover:border-neutral-700 hover:bg-neutral-900/60 transition-all group block"
+                  className="bg-white p-5 rounded-xl border border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50 transition-all group block shadow-xs"
                 >
-                  <span className="font-mono text-[10px] text-emerald-400 block mb-1">
+                  <span className="font-mono text-[10px] text-emerald-700 block mb-1 font-medium">
                     {rel.content_type_display} · {rel.reading_time_minutes || 3} min read
                   </span>
-                  <h5 className="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors leading-snug">
+                  <h5 className="text-sm font-bold text-neutral-900 group-hover:text-[#059669] transition-colors leading-snug">
                     {rel.title}
                   </h5>
                 </Link>

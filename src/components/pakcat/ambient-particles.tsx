@@ -140,10 +140,14 @@ export function AmbientParticles() {
             }
           }
 
+          // Check if dark theme
+          const isDark = typeof document !== "undefined" && document.documentElement.classList.contains("dark");
+          const particleRgb = isDark ? "255, 255, 255" : "5, 150, 105";
+
           // Draw node
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+          ctx.fillStyle = `rgba(${particleRgb}, ${p.alpha * (isDark ? 1 : 0.6)})`;
           ctx.fill();
 
           // Connect nearby particles
@@ -158,7 +162,7 @@ export function AmbientParticles() {
               ctx.beginPath();
               ctx.moveTo(p.x, p.y);
               ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = `rgba(255, 255, 255, ${lineAlpha})`;
+              ctx.strokeStyle = `rgba(${particleRgb}, ${lineAlpha * (isDark ? 1 : 0.5)})`;
               ctx.lineWidth = 0.5;
               ctx.stroke();
             }

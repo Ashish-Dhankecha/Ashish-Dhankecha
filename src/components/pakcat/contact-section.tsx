@@ -52,7 +52,7 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-800 bg-black text-white"
+      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-200 bg-white text-neutral-900"
     >
       <div className="mx-auto max-w-6xl">
         {/* Eyebrow and Heading in Labs theme */}
@@ -64,7 +64,7 @@ export function ContactSection() {
 
           <h2
             id="contact-heading"
-            className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white"
+            className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-neutral-900"
           >
             Let&apos;s build something
           </h2>
@@ -74,7 +74,7 @@ export function ContactSection() {
             aria-hidden="true"
           />
 
-          <p className="mt-4 max-w-2xl text-base sm:text-lg text-neutral-400 mx-auto font-sans">
+          <p className="mt-4 max-w-2xl text-base sm:text-lg text-neutral-600 mx-auto font-sans">
             Have an ambitious problem involving cognitive AI architectures, autonomous swarms, or systems engineering? My inbox is open.
           </p>
         </div>
@@ -83,40 +83,40 @@ export function ContactSection() {
         <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-5 items-start">
           {/* Left Column (2 Cols): Direct Reachout, Status Card & Profiles */}
           <div className="space-y-4 lg:col-span-2">
-            {/* Currently Available Card (Image 3 from User Specification) */}
-            <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5 shadow-xl space-y-3">
+            {/* Currently Available Card */}
+            <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm space-y-3">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#059669] animate-pulse" />
-                <span className="font-mono text-sm font-bold text-white">
+                <span className="font-mono text-sm font-bold text-neutral-900">
                   Currently Available
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-neutral-300 font-sans leading-relaxed">
+              <p className="text-xs sm:text-sm text-neutral-600 font-sans leading-relaxed">
                 Open to collaborations, systems engineering, and research inquiries.
               </p>
               <div className="flex flex-wrap gap-1.5 pt-1 font-mono text-xs">
                 <span className="rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3 py-1 font-semibold text-[#059669]">
                   Cognitive Systems
                 </span>
-                <span className="rounded-full border border-neutral-800 bg-neutral-900 px-3 py-1 text-neutral-300">
+                <span className="rounded-full border border-neutral-200 bg-white px-3 py-1 text-neutral-700">
                   Local SLMs
                 </span>
-                <span className="rounded-full border border-neutral-800 bg-neutral-900 px-3 py-1 text-neutral-300">
+                <span className="rounded-full border border-neutral-200 bg-white px-3 py-1 text-neutral-700">
                   Agent Swarms
                 </span>
               </div>
             </div>
 
             {/* Direct Email Card */}
-            <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5 shadow-xl hover:border-neutral-700 transition-all duration-200">
+            <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm hover:border-neutral-300 transition-all duration-200">
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="font-mono text-[11px] text-neutral-400 uppercase tracking-wider font-semibold">
+                  <p className="font-mono text-[11px] text-neutral-500 uppercase tracking-wider font-semibold">
                     Direct Email
                   </p>
                   <a
                     href={`mailto:${directEmail}`}
-                    className="mt-1 block font-mono text-xs sm:text-sm font-bold text-white hover:text-[#059669] transition-colors truncate"
+                    className="mt-1 block font-mono text-xs sm:text-sm font-bold text-neutral-900 hover:text-[#059669] transition-colors truncate"
                   >
                     {directEmail}
                   </a>
@@ -124,7 +124,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="shrink-0 rounded-lg border border-neutral-800 bg-neutral-900 px-3 py-1.5 font-mono text-xs text-[#059669] font-bold hover:bg-neutral-800 hover:text-[#10b981] transition-colors cursor-pointer"
+                  className="shrink-0 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 font-mono text-xs text-[#059669] font-bold hover:bg-neutral-100 transition-colors cursor-pointer"
                 >
                   {copied ? "Copied! ✓" : "Copy"}
                 </button>
@@ -136,13 +136,13 @@ export function ContactSection() {
               href="https://github.com/Ashish-Dhankecha"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5 shadow-xl hover:border-neutral-700 hover:bg-neutral-900 transition-all duration-200 block"
+              className="group flex items-center justify-between rounded-2xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm hover:border-neutral-300 hover:bg-neutral-100/60 transition-all duration-200 block"
             >
               <div className="min-w-0">
-                <p className="font-mono text-[11px] text-neutral-400 uppercase tracking-wider font-semibold">
+                <p className="font-mono text-[11px] text-neutral-500 uppercase tracking-wider font-semibold">
                   GitHub Profile
                 </p>
-                <p className="mt-1 font-mono text-xs sm:text-sm font-bold text-white group-hover:text-[#059669] transition-colors truncate">
+                <p className="mt-1 font-mono text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-[#059669] transition-colors truncate">
                   github.com/Ashish-Dhankecha
                 </p>
               </div>
@@ -156,13 +156,13 @@ export function ContactSection() {
               href="https://www.linkedin.com/in/ashish-dhankecha"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5 shadow-xl hover:border-neutral-700 hover:bg-neutral-900 transition-all duration-200 block"
+              className="group flex items-center justify-between rounded-2xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm hover:border-neutral-300 hover:bg-neutral-100/60 transition-all duration-200 block"
             >
               <div className="min-w-0">
-                <p className="font-mono text-[11px] text-neutral-400 uppercase tracking-wider font-semibold">
+                <p className="font-mono text-[11px] text-neutral-500 uppercase tracking-wider font-semibold">
                   LinkedIn Profile
                 </p>
-                <p className="mt-1 font-mono text-xs sm:text-sm font-bold text-white group-hover:text-[#059669] transition-colors truncate">
+                <p className="mt-1 font-mono text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-[#059669] transition-colors truncate">
                   linkedin.com/in/ashish-dhankecha
                 </p>
               </div>
@@ -172,7 +172,7 @@ export function ContactSection() {
             </a>
 
             {/* Response Time Note */}
-            <div className="rounded-2xl border border-neutral-800/80 bg-neutral-950 p-4">
+            <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-4">
               <p className="font-mono text-xs text-neutral-500">
                 {"// I usually reply within 24-48 hours"}
               </p>
@@ -183,7 +183,7 @@ export function ContactSection() {
           <div className="lg:col-span-3">
             <form
               onSubmit={handleSubmit}
-              className="rounded-2xl border border-neutral-800 bg-neutral-950 p-6 sm:p-8 shadow-2xl space-y-4"
+              className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 shadow-sm space-y-4"
             >
               {submitted && (
                 <div className="p-4 rounded-xl border border-[#059669]/30 bg-[#059669]/10 text-[#059669] text-xs font-mono">
@@ -194,7 +194,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block font-mono text-xs font-bold text-neutral-400 uppercase tracking-wider mb-1.5"
+                  className="block font-mono text-xs font-bold text-neutral-600 uppercase tracking-wider mb-1.5"
                 >
                   Your Name *
                 </label>
@@ -207,14 +207,14 @@ export function ContactSection() {
                     setFormData({ ...formData, name: e.target.value })
                   }
                   placeholder="Ada Lovelace"
-                  className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-2.5 font-sans text-sm text-white placeholder-neutral-500 focus:border-[#059669] focus:bg-neutral-900 focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-neutral-300 bg-neutral-50/50 px-4 py-2.5 font-sans text-sm text-neutral-900 placeholder-neutral-400 focus:border-[#059669] focus:bg-white focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block font-mono text-xs font-bold text-neutral-400 uppercase tracking-wider mb-1.5"
+                  className="block font-mono text-xs font-bold text-neutral-600 uppercase tracking-wider mb-1.5"
                 >
                   Your Email *
                 </label>
@@ -227,14 +227,14 @@ export function ContactSection() {
                     setFormData({ ...formData, email: e.target.value })
                   }
                   placeholder="ada@analytical-engine.io"
-                  className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-2.5 font-sans text-sm text-white placeholder-neutral-500 focus:border-[#059669] focus:bg-neutral-900 focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-neutral-300 bg-neutral-50/50 px-4 py-2.5 font-sans text-sm text-neutral-900 placeholder-neutral-400 focus:border-[#059669] focus:bg-white focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block font-mono text-xs font-bold text-neutral-400 uppercase tracking-wider mb-1.5"
+                  className="block font-mono text-xs font-bold text-neutral-600 uppercase tracking-wider mb-1.5"
                 >
                   Subject
                 </label>
@@ -246,14 +246,14 @@ export function ContactSection() {
                     setFormData({ ...formData, subject: e.target.value })
                   }
                   placeholder="Cognitive OS Architecture / Collaboration"
-                  className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-2.5 font-sans text-sm text-white placeholder-neutral-500 focus:border-[#059669] focus:bg-neutral-900 focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-neutral-300 bg-neutral-50/50 px-4 py-2.5 font-sans text-sm text-neutral-900 placeholder-neutral-400 focus:border-[#059669] focus:bg-white focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block font-mono text-xs font-bold text-neutral-400 uppercase tracking-wider mb-1.5"
+                  className="block font-mono text-xs font-bold text-neutral-600 uppercase tracking-wider mb-1.5"
                 >
                   Message *
                 </label>
@@ -266,7 +266,7 @@ export function ContactSection() {
                     setFormData({ ...formData, message: e.target.value })
                   }
                   placeholder="Tell me about what you're building..."
-                  className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-2.5 font-sans text-sm text-white placeholder-neutral-500 focus:border-[#059669] focus:bg-neutral-900 focus:outline-none transition-colors resize-none"
+                  className="w-full rounded-xl border border-neutral-300 bg-neutral-50/50 px-4 py-2.5 font-sans text-sm text-neutral-900 placeholder-neutral-400 focus:border-[#059669] focus:bg-white focus:outline-none transition-colors resize-none"
                 />
               </div>
 

@@ -11,7 +11,7 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: "dark",
+  theme: "light",
   setTheme: () => {},
   toggleTheme: () => {},
 });
@@ -19,7 +19,7 @@ const ThemeContext = createContext<ThemeContextType>({
 const STORAGE_KEY = "ashish_site_theme";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setThemeState] = useState<Theme>("light");
 
   const applyTheme = useCallback((newTheme: Theme, persist = true) => {
     setThemeState(newTheme);
@@ -44,14 +44,17 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // In Labs obsidian theme, always enforce dark
     try {
-      localStorage.removeItem(STORAGE_KEY);
+      const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
+      if (stored === "dark" || stored === "light") {
+        applyTheme(stored, false);
+        return;
+      }
     } catch {
       // Ignore localStorage errors
     }
 
-    applyTheme("dark", false);
+    applyTheme("light", false);
   }, [applyTheme]);
 
   const setTheme = useCallback(

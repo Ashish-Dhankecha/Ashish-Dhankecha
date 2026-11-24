@@ -51,7 +51,7 @@ export function WritingSection() {
     <section
       id="writing"
       aria-labelledby="writing-heading"
-      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-800 bg-black text-white"
+      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-200 bg-white text-neutral-900"
     >
       <div className="mx-auto max-w-6xl">
         {/* Eyebrow and Heading in Labs theme */}
@@ -63,7 +63,7 @@ export function WritingSection() {
 
           <h2
             id="writing-heading"
-            className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white"
+            className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-neutral-900"
           >
             Lab notes
           </h2>
@@ -73,7 +73,7 @@ export function WritingSection() {
             aria-hidden="true"
           />
 
-          <p className="mt-4 max-w-2xl text-base sm:text-lg text-neutral-400 mx-auto font-sans">
+          <p className="mt-4 max-w-2xl text-base sm:text-lg text-neutral-600 mx-auto font-sans">
             Notes from the workbench — what I&apos;m building, what broke, and what the numbers said.
           </p>
         </div>
@@ -83,11 +83,11 @@ export function WritingSection() {
           {FEATURED_ARTICLES.map((article) => (
             <article
               key={article.slug}
-              className="group relative flex h-full flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-900/60 p-6 shadow-xl hover:border-neutral-700 hover:bg-neutral-900 transition-all duration-200"
+              className="group relative flex h-full flex-col justify-between rounded-2xl border border-neutral-200 bg-neutral-50 p-6 shadow-sm hover:border-neutral-300 hover:bg-white hover:shadow-md transition-all duration-200"
             >
               <div>
                 {/* Meta info */}
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-neutral-400 mb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-neutral-500 mb-3">
                   <span>{article.date}</span>
                   <span>·</span>
                   <span>{article.readTime}</span>
@@ -97,7 +97,7 @@ export function WritingSection() {
                 </div>
 
                 {/* Title */}
-                <h3 className="font-sans text-lg font-bold text-white group-hover:text-[#059669] transition-colors leading-snug">
+                <h3 className="font-sans text-lg font-bold text-neutral-900 group-hover:text-[#059669] transition-colors leading-snug">
                   <Link href={`/blog/${article.slug}`}>
                     <span className="absolute inset-0" aria-hidden="true" />
                     {article.title}
@@ -105,13 +105,13 @@ export function WritingSection() {
                 </h3>
 
                 {/* Excerpt */}
-                <p className="mt-3 text-sm text-neutral-400 leading-relaxed font-sans line-clamp-3">
+                <p className="mt-3 text-sm text-neutral-600 leading-relaxed font-sans line-clamp-3">
                   {article.excerpt}
                 </p>
               </div>
 
               {/* Bottom tag & Read link */}
-              <div className="mt-5 flex items-center justify-between border-t border-neutral-800 pt-4 font-mono text-xs">
+              <div className="mt-5 flex items-center justify-between border-t border-neutral-200 pt-4 font-mono text-xs">
                 <span className="text-neutral-500">{article.tag}</span>
                 <span className="text-[#059669] font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                   Read note <span>→</span>
@@ -125,7 +125,7 @@ export function WritingSection() {
         <div className="mt-12 text-center">
           <Link
             href="/blog"
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-neutral-800 bg-neutral-900 hover:bg-neutral-800 hover:border-neutral-700 text-white font-mono font-medium px-7 py-3 text-sm shadow-xs transition-all"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-neutral-200 bg-neutral-100 hover:bg-neutral-200 hover:border-neutral-300 text-neutral-900 font-mono font-medium px-7 py-3 text-sm shadow-xs transition-all"
           >
             <span>Explore all 62 articles in the Blog</span>
             <span className="text-[#059669] font-bold">↗</span>
