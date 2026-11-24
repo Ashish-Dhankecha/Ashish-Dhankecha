@@ -92,7 +92,7 @@ export default async function ExperimentDetailPage({ params }: Props) {
               href="/labs"
               className="flex items-center gap-1.5 text-white hover:text-emerald-400 transition-colors font-bold"
             >
-              <span className="text-base text-[#059669]">▲</span>
+              <span className="text-xs text-[#059669] font-bold" aria-hidden="true">◆</span>
               <span>Ashish Labs</span>
             </Link>
             <span className="text-neutral-600">/</span>

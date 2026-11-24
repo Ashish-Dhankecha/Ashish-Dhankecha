@@ -199,7 +199,7 @@ export default function LabsPage() {
               href="/labs"
               className="flex items-center gap-2 group font-mono text-sm font-bold tracking-tight text-white hover:text-neutral-300 transition-colors"
             >
-              <span className="text-base text-[#059669]">▲</span>
+              <span className="text-xs text-[#059669] font-bold" aria-hidden="true">◆</span>
               <span>Ashish Labs</span>
             </Link>
             <span className="rounded-full border border-neutral-700 bg-neutral-900 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-400 uppercase tracking-wider">
