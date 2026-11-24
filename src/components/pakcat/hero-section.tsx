@@ -10,29 +10,6 @@ const ROLES = [
   "evaluating multi-agent systems",
 ];
 
-const STATS = [
-  {
-    value: "28+",
-    label: "packages in acyclic uv monorepo",
-    href: "/projects/aeon",
-  },
-  {
-    value: "100%",
-    label: "local offline SLM inference",
-    href: "/labs/sub-2b-model-benchmark-aeon",
-  },
-  {
-    value: "62",
-    label: "technical lab notes published",
-    href: "/blog",
-  },
-  {
-    value: "∞",
-    label: "curiosity & first-principles resolve",
-    href: "/labs",
-  },
-];
-
 export function HeroSection() {
   const [roleIndex, setRoleIndex] = useState(0);
 
@@ -118,30 +95,6 @@ export function HeroSection() {
             <span>Ashish Labs</span>
             <span className="text-xs text-neutral-400">[24]</span>
           </Link>
-        </div>
-
-        {/* 4 Stat Cards (Image 1 from User Specification) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full pt-8 text-left">
-          {STATS.map((stat) => (
-            <Link
-              key={stat.label}
-              href={stat.href}
-              className="group rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5 hover:border-neutral-700 hover:bg-neutral-900 transition-all flex flex-col justify-between"
-            >
-              <div>
-                <p className="font-mono text-3xl sm:text-4xl font-extrabold text-[#059669] tracking-tight">
-                  {stat.value}
-                </p>
-                <p className="mt-2 text-xs sm:text-sm text-neutral-300 font-sans leading-snug">
-                  {stat.label}
-                </p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 font-mono text-xs text-[#059669] group-hover:text-[#10b981] group-hover:translate-x-1 transition-all">
-                <span>see for yourself</span>
-                <span>→</span>
-              </span>
-            </Link>
-          ))}
         </div>
       </div>
     </section>
