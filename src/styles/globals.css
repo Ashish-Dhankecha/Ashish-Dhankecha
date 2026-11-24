@@ -403,3 +403,8 @@ html.dark .glass-dock {
     transform: none !important;
   }
 }
+
+.watermark-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+}
+

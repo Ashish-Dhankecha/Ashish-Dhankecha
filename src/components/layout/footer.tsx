@@ -46,12 +46,7 @@ export function Footer() {
         {/* Giant Watermark Monogram */}
         <p
           aria-hidden="true"
-          className="mb-10 font-sans font-black whitespace-nowrap text-transparent uppercase select-none text-center sm:text-left"
-          style={{
-            fontSize: "clamp(2.5rem, 11vw, 9.5rem)",
-            WebkitTextStroke: "1px rgba(255, 255, 255, 0.08)",
-            lineHeight: 1,
-          }}
+          className="watermark-stroke mb-10 font-sans font-black whitespace-nowrap text-transparent uppercase select-none text-center sm:text-left text-[clamp(2.5rem,11vw,9.5rem)] leading-none"
         >
           ASHISH
         </p>
@@ -75,7 +70,7 @@ export function Footer() {
               </p>
               <p>
                 local time:{" "}
-                <span className="text-white tabular-nums font-semibold">
+                <span className="text-white tabular-nums font-semibold" suppressHydrationWarning>
                   {localTime || "12:00:00 PM"} IST
                 </span>
               </p>

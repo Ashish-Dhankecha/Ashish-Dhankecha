@@ -52,22 +52,19 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                const storedTheme = localStorage.getItem('ashish_site_theme');
-                const theme = storedTheme === 'light' ? 'light' : 'dark';
-                document.documentElement.dataset.theme = theme;
-                if (theme === 'light') {
-                  document.documentElement.classList.add('light');
-                  document.documentElement.classList.remove('dark');
-                } else {
-                  document.documentElement.classList.add('dark');
-                  document.documentElement.classList.remove('light');
-                }
+                localStorage.removeItem('ashish_site_theme');
+                document.documentElement.dataset.theme = 'dark';
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
               } catch (e) {}
             `,
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#050505] text-white font-body antialiased selection:bg-white selection:text-black overflow-x-hidden">
+      <body
+        className="min-h-screen flex flex-col bg-[#050505] text-white font-body antialiased selection:bg-white selection:text-black overflow-x-hidden"
+        suppressHydrationWarning
+      >
         {/* Signature Viewport Glass Frame (mal1k.xyz aesthetic) */}
         <div 
           className="fixed inset-0 pointer-events-none z-[9998] rounded-2xl border border-white/[0.08] m-2 sm:m-3 shadow-[inset_0_0_20px_rgba(255,255,255,0.02)]" 

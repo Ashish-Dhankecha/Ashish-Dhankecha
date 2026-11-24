@@ -33,8 +33,8 @@ export function ScrollProgressBar() {
   return (
     <div
       ref={barRef}
-      className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-400 via-white to-cyan-400 shadow-[0_0_10px_rgba(255,255,255,0.6)] z-[9999] origin-left pointer-events-none will-change-transform"
-      style={{ transform: "scaleX(0)" }}
+      className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-400 via-white to-cyan-400 shadow-[0_0_10px_rgba(255,255,255,0.6)] z-[9999] origin-left pointer-events-none will-change-transform scale-x-0"
+      suppressHydrationWarning
       aria-hidden="true"
     />
   );

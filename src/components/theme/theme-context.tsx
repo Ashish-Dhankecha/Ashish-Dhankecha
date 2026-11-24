@@ -44,18 +44,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // Initial theme detection - default to dark (Labs Obsidian theme)
-    let initialTheme: Theme = "dark";
+    // In Labs obsidian theme, always enforce dark
     try {
-      const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
-      if (stored === "light" || stored === "dark") {
-        initialTheme = stored;
-      }
+      localStorage.removeItem(STORAGE_KEY);
     } catch {
-      // Default to dark
+      // Ignore localStorage errors
     }
 
-    applyTheme(initialTheme, false);
+    applyTheme("dark", false);
   }, [applyTheme]);
 
   const setTheme = useCallback(

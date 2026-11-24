@@ -201,29 +201,30 @@ export function AmbientParticles() {
       <div
         className="hidden sm:block fixed inset-0 pointer-events-none z-0 overflow-hidden"
         aria-hidden="true"
+        suppressHydrationWarning
       >
         <div
-          className="absolute -top-32 -right-32 w-[450px] h-[450px] rounded-full opacity-[0.06]"
+          className="absolute -top-32 -right-32 w-[450px] h-[450px] rounded-full opacity-[0.06] blur-[60px]"
+          suppressHydrationWarning
           style={{
             background:
               "radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(139, 92, 246, 0.15) 40%, transparent 70%)",
-            filter: "blur(60px)",
           }}
         />
         <div
-          className="absolute top-1/2 -left-48 w-[400px] h-[400px] rounded-full opacity-[0.04]"
+          className="absolute top-1/2 -left-48 w-[400px] h-[400px] rounded-full opacity-[0.04] blur-[60px]"
+          suppressHydrationWarning
           style={{
             background:
               "radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(6, 182, 212, 0.15) 50%, transparent 70%)",
-            filter: "blur(60px)",
           }}
         />
         <div
-          className="absolute -bottom-40 right-1/4 w-[500px] h-[500px] rounded-full opacity-[0.05]"
+          className="absolute -bottom-40 right-1/4 w-[500px] h-[500px] rounded-full opacity-[0.05] blur-[70px]"
+          suppressHydrationWarning
           style={{
             background:
               "radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%)",
-            filter: "blur(70px)",
           }}
         />
       </div>
