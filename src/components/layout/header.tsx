@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "@/components/theme/theme-context";
 
 const NAV_LINKS = [
   { id: "about", label: "About", href: "/#about" },
@@ -11,13 +10,13 @@ const NAV_LINKS = [
   { id: "projects", label: "Projects", href: "/#projects" },
   { id: "writing", label: "Writing", href: "/#writing" },
   { id: "education", label: "Education", href: "/#education" },
+  { id: "contact", label: "Contact", href: "/#contact" },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const isLabsPage = pathname.startsWith("/labs") || pathname.startsWith("/lab");
   const isMainPage = pathname === "/" || pathname === "";
-  const { theme, toggleTheme } = useTheme();
   const [activeSection, setActiveSection] = useState<string>("about");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -55,187 +54,148 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isMainPage, isLabsPage]);
 
-  // On Labs page, render the specialized Vercel-style Labs layout without the main portfolio floating header
+  // On Labs pages, Labs renders its own dedicated internal subheader
   if (isLabsPage) {
     return null;
   }
 
   return (
-    <header className="fixed top-3 sm:top-4 left-0 right-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none">
-      {/* Refined Floating White Nav Container with Deep Emerald Accents */}
-      <nav
-        aria-label="Main Navigation"
-        className="pointer-events-auto w-full max-w-5xl bg-white/95 backdrop-blur-md text-slate-900 border border-slate-200/90 rounded-full px-4 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] transition-all duration-300"
-      >
-        {/* Left: Brand Identity */}
-        <div className="flex flex-col justify-center">
+    <header className="sticky top-0 z-50 w-full border-b border-neutral-800 bg-black/85 backdrop-blur-md text-white font-sans">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Left: Brand Mark in Labs aesthetic */}
+        <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="flex items-center gap-1.5 group leading-none select-none"
+            className="flex items-center gap-2 group font-mono text-sm font-bold tracking-tight text-white hover:text-neutral-300 transition-colors"
           >
-            <span className="font-sans font-extrabold text-slate-900 text-sm sm:text-base tracking-tight hover:text-[#059669] transition-colors">
-              Ashish
-            </span>
-            <span className="text-[#059669] text-xs font-bold" aria-hidden="true">
+            <span className="text-xs text-[#059669] font-bold" aria-hidden="true">
               ◆
             </span>
-            <span className="font-sans font-extrabold text-slate-900 text-sm sm:text-base tracking-tight hover:text-[#059669] transition-colors">
-              Dhankecha
+            <span>Ashish Dhankecha</span>
+            <span className="hidden sm:inline-flex text-[11px] font-mono font-medium text-[#059669] border border-[#059669]/30 bg-[#059669]/10 px-2 py-0.5 rounded-full ml-1">
+              AI SYSTEMS
             </span>
           </Link>
-          <span className="font-mono text-[8px] sm:text-[9px] font-semibold text-slate-400 tracking-wider uppercase block mt-0.5 select-none">
-            AI Systems &amp; Agentic Architect
-          </span>
         </div>
 
-        {/* Center: Main Page Navigation OR Subpage "Back to portfolio" */}
+        {/* Center: In-page navigation on home, or back to portfolio */}
         {isMainPage ? (
-          <div className="hidden md:flex items-center gap-5 lg:gap-7 font-sans">
+          <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-6 font-mono text-xs">
             {NAV_LINKS.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <Link
                   key={item.id}
                   href={item.href}
-                  className={`text-xs sm:text-[13px] transition-colors ${
+                  className={`transition-colors py-1 ${
                     isActive
-                      ? "text-[#059669] font-bold"
-                      : "text-slate-600 hover:text-[#059669] font-medium"
+                      ? "text-[#059669] font-bold border-b border-[#059669]"
+                      : "text-neutral-400 hover:text-white"
                   }`}
                 >
                   {item.label}
                 </Link>
               );
             })}
-            {/* Highlighted Contact Pill */}
-            <Link
-              href="/#contact"
-              className="px-3 py-1 rounded-full border border-emerald-200 bg-emerald-50 text-[#059669] font-semibold text-xs hover:bg-emerald-100 transition-all"
-            >
-              Contact
-            </Link>
-          </div>
+          </nav>
         ) : (
           <div className="hidden md:flex items-center">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-[#059669] transition-colors group"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-400 hover:text-white transition-colors group"
             >
-              <span className="text-sm group-hover:-translate-x-0.5 transition-transform">
-                ←
-              </span>
+              <span className="group-hover:-translate-x-0.5 transition-transform">←</span>
               <span>Back to portfolio</span>
             </Link>
           </div>
         )}
 
-        {/* Right: Action Buttons + Theme Toggle */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* Subtle Vertical Divider */}
-          <div className="hidden sm:block h-4 w-px bg-slate-200 mx-0.5" />
-
-          {/* Blog ↗ Pill Button */}
+        {/* Right: Technical action badges */}
+        <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs">
           <Link
-            href="/blog"
-            className="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-[#059669] font-semibold text-xs border border-slate-200/80 hover:border-emerald-200 transition-all"
+            href="/labs"
+            className="text-white bg-neutral-900 border border-neutral-800 hover:border-neutral-700 px-3 py-1.5 rounded-md flex items-center gap-1.5 transition-all"
           >
-            <span>Blog</span>
-            <span className="text-[11px] font-mono leading-none">↗</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#059669] animate-pulse" />
+            <span>Labs [24]</span>
           </Link>
 
-          {/* ● Let's Talk Pill Button (Deep Emerald) */}
+          <Link
+            href="/blog"
+            className="hidden sm:inline-flex text-neutral-400 hover:text-white px-2 py-1.5 transition-colors"
+          >
+            Blog ↗
+          </Link>
+
+          <a
+            href="https://github.com/Ashish-Dhankecha"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex text-white bg-neutral-900 border border-neutral-800 hover:border-neutral-700 px-3 py-1.5 rounded-md items-center gap-1.5 transition-all"
+          >
+            GitHub ↗
+          </a>
+
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-semibold text-xs shadow-xs hover:shadow-emerald-500/20 transition-all"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#059669] hover:bg-[#047857] text-white font-semibold transition-all shadow-xs"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
             <span>Let&apos;s Talk</span>
           </Link>
 
-          {/* ☼ Day / ☾ Dark Theme Toggle */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="Toggle visual theme"
-            className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-600 font-medium text-xs border border-slate-200 transition-all cursor-pointer"
-          >
-            {theme === "dark" ? (
-              <>
-                <span className="text-amber-500 font-bold text-sm leading-none">☼</span>
-                <span className="hidden xs:inline">Day</span>
-              </>
-            ) : (
-              <>
-                <span className="text-slate-700 font-bold text-xs leading-none">☾</span>
-                <span className="hidden xs:inline">Dark</span>
-              </>
-            )}
-          </button>
-
-          {/* Mobile Drawer Hamburger */}
+          {/* Mobile Menu Hamburger */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
-            className="md:hidden p-1.5 px-2.5 text-slate-700 font-medium text-xs border border-slate-200 rounded-full bg-slate-50 transition-all"
+            className="md:hidden p-1.5 px-2 text-neutral-400 hover:text-white border border-neutral-800 rounded-md bg-neutral-900 transition-all font-mono"
           >
             {mobileMenuOpen ? "✕" : "☰"}
           </button>
         </div>
-      </nav>
+      </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (Labs Dark theme) */}
       {mobileMenuOpen && (
-        <div className="pointer-events-auto fixed top-16 left-4 right-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-xl flex flex-col gap-2 md:hidden animate-fade-in z-50 text-slate-900">
+        <div className="md:hidden border-b border-neutral-800 bg-black/95 px-4 py-4 flex flex-col gap-2 font-mono text-xs animate-fade-in">
           {!isMainPage && (
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-colors flex items-center justify-between border border-slate-100 mb-1"
+              className="px-3 py-2 rounded-md text-neutral-300 hover:text-white hover:bg-neutral-900 border border-neutral-800 mb-1 flex items-center justify-between"
             >
               <span>← Back to portfolio</span>
-              <span className="text-xs font-mono">🏠</span>
             </Link>
           )}
 
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.id}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-[#059669] hover:bg-slate-50 transition-colors flex items-center justify-between"
-              >
-                <span>{item.label}</span>
-                <span className="text-[10px] font-mono text-slate-400">→</span>
-              </Link>
-            ))}
+          {NAV_LINKS.map((item) => (
             <Link
-              href="/#contact"
+              key={item.id}
+              href={item.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-xl text-xs font-bold text-[#059669] bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors flex items-center justify-between mt-1"
+              className="px-3 py-2 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-900 transition-colors flex items-center justify-between"
             >
-              <span>Contact</span>
-              <span className="text-[10px] font-mono text-[#059669]">→</span>
+              <span>{item.label}</span>
+              <span className="text-neutral-600">→</span>
             </Link>
-          </div>
+          ))}
 
-          <div className="pt-2 border-t border-black/10 flex items-center justify-between gap-2">
+          <div className="pt-2 border-t border-neutral-800 flex items-center justify-between gap-2 mt-1">
+            <Link
+              href="/labs"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800 text-white flex items-center gap-1.5"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
+              <span>Labs [24]</span>
+            </Link>
             <Link
               href="/blog"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-1.5 rounded-full bg-[#D1FAE5] text-[#065F46] border border-black text-xs font-bold shadow-[2px_2px_0px_#000000] flex items-center gap-1"
+              className="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300"
             >
-              <span>Blog</span>
-              <span>↗</span>
-            </Link>
-            <Link
-              href="/#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3.5 py-1.5 rounded-full bg-[#059669] text-white border border-black text-xs font-bold shadow-[2px_2px_0px_#000000]"
-            >
-              Let&apos;s Talk
+              Blog ↗
             </Link>
           </div>
         </div>

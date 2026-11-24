@@ -30,19 +30,19 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 bg-white text-slate-900"
+      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-800 bg-black text-white"
     >
       <div className="mx-auto max-w-6xl">
-        {/* Eyebrow and Heading */}
+        {/* Eyebrow and Heading in Labs theme */}
         <div className="mb-16 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200/90 bg-emerald-50 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#059669]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#059669]">
             <span className="h-2 w-2 rounded-full bg-[#059669]" aria-hidden="true" />
             01 — About
           </span>
 
           <h2
             id="about-heading"
-            className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900"
+            className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white"
           >
             The person behind the systems
           </h2>
@@ -57,24 +57,24 @@ export function AboutSection() {
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-start">
           {/* Left Column: Human narrative */}
           <div className="space-y-6">
-            <div className="space-y-5 text-base sm:text-lg leading-relaxed text-slate-600">
+            <div className="space-y-5 text-base sm:text-lg leading-relaxed text-neutral-300 font-sans">
               <p>
                 I&apos;m an AI developer and systems builder focused on{" "}
-                <strong className="font-semibold text-slate-900">
+                <strong className="font-semibold text-white">
                   cognitive runtimes and autonomous agent architectures
                 </strong>{" "}
                 — the layer where models stop being prompt wrappers and start operating with stateful memory, tool sandboxes, and mathematical truth boundaries.
               </p>
               <p>
                 Lately that means{" "}
-                <strong className="font-semibold text-slate-900">
+                <strong className="font-semibold text-white">
                   sovereign local inference
                 </strong>{" "}
                 — episodic memory management units, tool-using agents with strict token budgets, and verification invariants that keep them honest. I care about the unglamorous parts: package cycle elimination, failure modes, latency budgets, and what happens when the model hallucinates.
               </p>
               <p>
                 When I&apos;m not building, I write post-mortems and lab notes on what I learned — because{" "}
-                <strong className="font-semibold text-slate-900">
+                <strong className="font-semibold text-white">
                   explaining a system is the fastest way to find its gaps
                 </strong>
                 .
@@ -82,11 +82,11 @@ export function AboutSection() {
             </div>
 
             {/* Signature Block */}
-            <div className="mt-8 border-t border-slate-200 pt-6">
-              <p className="font-serif text-2xl font-bold text-slate-900 italic tracking-wide">
+            <div className="mt-8 border-t border-neutral-800 pt-6">
+              <p className="font-serif text-2xl font-bold text-white italic tracking-wide">
                 Ashish Dhankecha
               </p>
-              <p className="mt-1 font-mono text-xs tracking-wider text-slate-400 uppercase">
+              <p className="mt-1 font-mono text-xs tracking-wider text-neutral-500 uppercase">
                 AI Developer &amp; Systems Builder · SSASIT Surat
               </p>
             </div>
@@ -94,14 +94,14 @@ export function AboutSection() {
 
           {/* Right Column: How I Operate Principles */}
           <div>
-            <h3 className="mb-6 font-sans text-xl font-bold text-slate-900">
-              How I Operate
+            <h3 className="mb-6 font-mono text-xs font-bold text-neutral-400 uppercase tracking-widest">
+              HOW I OPERATE
             </h3>
             <div className="space-y-4">
               {PRINCIPLES.map((item) => (
                 <div
                   key={item.num}
-                  className="group flex gap-4 rounded-2xl border border-slate-200/90 bg-slate-50/50 p-5 shadow-xs hover:border-[#059669]/60 hover:bg-white hover:shadow-sm transition-all duration-200"
+                  className="group flex gap-4 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5 hover:border-neutral-700 hover:bg-neutral-900 transition-all duration-200"
                 >
                   <span
                     className="font-mono text-2xl font-extrabold text-[#059669] select-none"
@@ -110,10 +110,10 @@ export function AboutSection() {
                     {item.num}
                   </span>
                   <div>
-                    <h4 className="font-sans font-bold text-slate-900 text-base">
+                    <h4 className="font-sans font-bold text-white text-base">
                       {item.title}
                     </h4>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-600 font-sans">
+                    <p className="mt-1 text-sm leading-relaxed text-neutral-400 font-sans">
                       {item.desc}
                     </p>
                   </div>

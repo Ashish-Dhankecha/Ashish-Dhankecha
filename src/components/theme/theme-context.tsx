@@ -11,7 +11,7 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: "light",
+  theme: "dark",
   setTheme: () => {},
   toggleTheme: () => {},
 });
@@ -19,18 +19,18 @@ const ThemeContext = createContext<ThemeContextType>({
 const STORAGE_KEY = "ashish_site_theme";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("light");
+  const [theme, setThemeState] = useState<Theme>("dark");
 
   const applyTheme = useCallback((newTheme: Theme, persist = true) => {
     setThemeState(newTheme);
     if (typeof document !== "undefined") {
       document.documentElement.dataset.theme = newTheme;
-      if (newTheme === "dark") {
-        document.documentElement.classList.add("dark");
-        document.documentElement.classList.remove("light");
-      } else {
+      if (newTheme === "light") {
         document.documentElement.classList.add("light");
         document.documentElement.classList.remove("dark");
+      } else {
+        document.documentElement.classList.add("dark");
+        document.documentElement.classList.remove("light");
       }
     }
 
@@ -44,15 +44,15 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // Initial theme detection - default to light
-    let initialTheme: Theme = "light";
+    // Initial theme detection - default to dark (Labs Obsidian theme)
+    let initialTheme: Theme = "dark";
     try {
       const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
       if (stored === "light" || stored === "dark") {
         initialTheme = stored;
       }
     } catch {
-      // Default to light
+      // Default to dark
     }
 
     applyTheme(initialTheme, false);

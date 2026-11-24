@@ -51,19 +51,19 @@ export function WritingSection() {
     <section
       id="writing"
       aria-labelledby="writing-heading"
-      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 bg-white text-slate-900"
+      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-800 bg-black text-white"
     >
       <div className="mx-auto max-w-6xl">
-        {/* Eyebrow and Heading */}
+        {/* Eyebrow and Heading in Labs theme */}
         <div className="mb-16 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200/90 bg-emerald-50 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#059669]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#059669]">
             <span className="h-2 w-2 rounded-full bg-[#059669]" aria-hidden="true" />
             04 — Writing
           </span>
 
           <h2
             id="writing-heading"
-            className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900"
+            className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white"
           >
             Lab notes
           </h2>
@@ -73,7 +73,7 @@ export function WritingSection() {
             aria-hidden="true"
           />
 
-          <p className="mt-4 max-w-2xl text-base sm:text-lg text-slate-600 mx-auto">
+          <p className="mt-4 max-w-2xl text-base sm:text-lg text-neutral-400 mx-auto font-sans">
             Notes from the workbench — what I&apos;m building, what broke, and what the numbers said.
           </p>
         </div>
@@ -83,21 +83,21 @@ export function WritingSection() {
           {FEATURED_ARTICLES.map((article) => (
             <article
               key={article.slug}
-              className="group relative flex h-full flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs hover:border-[#059669]/60 hover:shadow-md transition-all duration-200"
+              className="group relative flex h-full flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-900/60 p-6 shadow-xl hover:border-neutral-700 hover:bg-neutral-900 transition-all duration-200"
             >
               <div>
                 {/* Meta info */}
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-slate-400 mb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-neutral-400 mb-3">
                   <span>{article.date}</span>
                   <span>·</span>
                   <span>{article.readTime}</span>
-                  <span className="ml-auto rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] text-[#059669] font-semibold uppercase">
+                  <span className="ml-auto rounded-full border border-[#059669]/30 bg-[#059669]/10 px-2 py-0.5 text-[10px] text-[#059669] font-semibold uppercase">
                     {article.badge}
                   </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="font-sans text-lg font-bold text-slate-900 group-hover:text-[#059669] transition-colors leading-snug">
+                <h3 className="font-sans text-lg font-bold text-white group-hover:text-[#059669] transition-colors leading-snug">
                   <Link href={`/blog/${article.slug}`}>
                     <span className="absolute inset-0" aria-hidden="true" />
                     {article.title}
@@ -105,14 +105,14 @@ export function WritingSection() {
                 </h3>
 
                 {/* Excerpt */}
-                <p className="mt-3 text-sm text-slate-600 leading-relaxed font-sans line-clamp-3">
+                <p className="mt-3 text-sm text-neutral-400 leading-relaxed font-sans line-clamp-3">
                   {article.excerpt}
                 </p>
               </div>
 
               {/* Bottom tag & Read link */}
-              <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 font-mono text-xs">
-                <span className="text-slate-400">{article.tag}</span>
+              <div className="mt-5 flex items-center justify-between border-t border-neutral-800 pt-4 font-mono text-xs">
+                <span className="text-neutral-500">{article.tag}</span>
                 <span className="text-[#059669] font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                   Read note <span>→</span>
                 </span>
@@ -125,7 +125,7 @@ export function WritingSection() {
         <div className="mt-12 text-center">
           <Link
             href="/blog"
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-200 text-slate-800 hover:text-[#059669] font-medium px-7 py-3 text-sm shadow-xs transition-all"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-neutral-800 bg-neutral-900 hover:bg-neutral-800 hover:border-neutral-700 text-white font-mono font-medium px-7 py-3 text-sm shadow-xs transition-all"
           >
             <span>Explore all 62 articles in the Blog</span>
             <span className="text-[#059669] font-bold">↗</span>

@@ -28,7 +28,7 @@ export function ProjectPageView({
   nextProject,
 }: ProjectPageViewProps) {
   return (
-    <article className="min-h-screen bg-white text-slate-900 selection:bg-[#059669] selection:text-white">
+    <article className="min-h-screen bg-black text-white selection:bg-white selection:text-black font-sans">
       {/* 01 — PROJECT HERO */}
       <ProjectHero project={project} />
 

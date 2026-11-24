@@ -97,14 +97,14 @@ export default async function BlogPostPage({ params }: Props) {
   };
 
   return (
-    <article className="min-h-screen bg-white text-slate-900 pt-28 pb-20 md:pt-36 md:pb-28 relative overflow-hidden">
+    <article className="min-h-screen bg-black text-white selection:bg-white selection:text-black font-sans antialiased pt-28 pb-20 md:pt-36 md:pb-28 relative overflow-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
       />
       {/* Background Ambient Soft Emerald Glows */}
       <div
-        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(5,150,105,0.04),transparent_70%)]"
+        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(5,150,105,0.06),transparent_70%)]"
         aria-hidden="true"
       />
 
@@ -113,7 +113,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div>
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 font-mono text-xs text-slate-500 hover:text-[#059669] transition-colors group"
+            className="inline-flex items-center gap-2 font-mono text-xs text-neutral-400 hover:text-emerald-400 transition-colors group"
           >
             <span className="group-hover:-translate-x-1 transition-transform">←</span>
             <span>Back to all blog articles</span>
@@ -121,63 +121,63 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
 
         {/* Article Header */}
-        <header className="space-y-6 pb-8 border-b border-slate-200">
+        <header className="space-y-6 pb-8 border-b border-neutral-800">
           <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-            <span className="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#059669] uppercase font-semibold">
+            <span className="px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-emerald-400 uppercase font-semibold">
               {piece.content_type_display}
             </span>
-            <span className="text-slate-300">•</span>
-            <span className="text-slate-500">
+            <span className="text-neutral-700">•</span>
+            <span className="text-neutral-400">
               {Math.max(1, Math.ceil(piece.raw_body.split(/\s+/).length / 200))} min read
             </span>
-            <span className="text-slate-300">•</span>
-            <span className="text-slate-500">{piece.date}</span>
+            <span className="text-neutral-700">•</span>
+            <span className="text-neutral-400">{piece.date}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 font-sans tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white font-sans tracking-tight leading-tight">
             {piece.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-600 font-body leading-relaxed border-l-2 border-[#059669] pl-4 py-1">
+          <p className="text-base sm:text-lg text-neutral-300 font-sans leading-relaxed border-l-2 border-[#059669] pl-4 py-1">
             {piece.one_line_summary}
           </p>
 
           {/* Author Byline */}
           <div className="flex items-center gap-3 pt-4 font-sans text-xs">
-            <div className="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center font-bold text-[#059669]">
+            <div className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center font-bold text-emerald-400 font-mono">
               AD
             </div>
             <div>
-              <p className="font-bold text-slate-900">Ashish Dhankecha</p>
-              <p className="text-slate-500 text-[11px] font-mono">
-                AI Developer &amp; Systems Builder · Gujarat, India
+              <p className="font-bold text-white">Ashish Dhankecha</p>
+              <p className="text-neutral-400 text-[11px] font-mono">
+                AI Systems Engineer &amp; Researcher · Gujarat, India
               </p>
             </div>
           </div>
         </header>
 
         {/* Article Body */}
-        <div className="prose max-w-none font-body leading-relaxed text-slate-700">
+        <div className="prose prose-invert prose-emerald max-w-none font-sans leading-relaxed text-neutral-300">
           <MarkdownRenderer content={piece.raw_body} />
         </div>
 
         {/* Footer Author Box */}
-        <div className="bg-slate-50/70 p-6 sm:p-8 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="bg-neutral-950 p-6 sm:p-8 rounded-2xl border border-neutral-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-1">
             <span className="font-mono text-[10px] text-[#059669] uppercase tracking-widest font-bold">
               ABOUT THE AUTHOR
             </span>
-            <h4 className="text-lg font-bold text-slate-900 font-sans">
+            <h4 className="text-lg font-bold text-white font-sans">
               Ashish Dhankecha
             </h4>
-            <p className="text-xs text-slate-600 font-body max-w-lg leading-relaxed">
+            <p className="text-xs text-neutral-400 font-sans max-w-lg leading-relaxed">
               Computer Engineering student at SSASIT, Surat. Building cognitive operating systems,
               multi-agent swarms, and sovereign local-first AI software from first principles.
             </p>
           </div>
           <Link
             href="/#contact"
-            className="px-5 py-2.5 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-semibold text-xs transition-all shrink-0 shadow-xs"
+            className="px-5 py-2.5 rounded-full bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-all shrink-0 shadow-xs"
           >
             Get In Touch →
           </Link>
@@ -185,14 +185,14 @@ export default async function BlogPostPage({ params }: Props) {
 
         {/* Related Articles */}
         {related.length > 0 && (
-          <div className="space-y-6 pt-6 border-t border-slate-200">
+          <div className="space-y-6 pt-6 border-t border-neutral-800">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs text-[#059669] uppercase tracking-wider font-semibold">
                 RELATED ARTICLES
               </span>
               <Link
                 href="/blog"
-                className="font-mono text-xs text-slate-500 hover:text-[#059669] transition-colors"
+                className="font-mono text-xs text-neutral-400 hover:text-white transition-colors"
               >
                 View All Articles →
               </Link>
@@ -203,12 +203,12 @@ export default async function BlogPostPage({ params }: Props) {
                 <Link
                   key={rel.slug}
                   href={`/blog/${rel.slug}`}
-                  className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs hover:border-[#059669]/60 hover:shadow-md transition-all group block"
+                  className="bg-neutral-950 p-5 rounded-xl border border-neutral-800 hover:border-neutral-700 hover:bg-neutral-900/60 transition-all group block"
                 >
-                  <span className="font-mono text-[10px] text-[#059669] block mb-1">
+                  <span className="font-mono text-[10px] text-emerald-400 block mb-1">
                     {rel.content_type_display} · {Math.max(1, Math.ceil(rel.raw_body.split(/\s+/).length / 200))} min read
                   </span>
-                  <h5 className="text-sm font-bold text-slate-900 group-hover:text-[#059669] transition-colors leading-snug">
+                  <h5 className="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors leading-snug">
                     {rel.title}
                   </h5>
                 </Link>

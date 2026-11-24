@@ -426,7 +426,7 @@ export default async function ExperimentDetailPage({ params }: Props) {
               <CopyButton text={exp.proof.rawOutput} label="Copy Raw Output" />
             </div>
 
-            <div className="relative rounded-lg border border-neutral-800 bg-black p-4 font-mono text-xs leading-relaxed text-slate-300 max-h-96 overflow-y-auto scrollbar-thin">
+            <div className="relative rounded-lg border border-neutral-800 bg-black p-4 font-mono text-xs leading-relaxed text-neutral-300 max-h-96 overflow-y-auto scrollbar-thin">
               <pre className="whitespace-pre-wrap break-words">{exp.proof.rawOutput}</pre>
             </div>
           </div>
