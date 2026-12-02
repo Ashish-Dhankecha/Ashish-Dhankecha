@@ -97,7 +97,7 @@ export default async function BlogPostPage({ params }: Props) {
   };
 
   return (
-    <article className="min-h-screen bg-white text-neutral-900 selection:bg-black selection:text-white font-sans antialiased pt-28 pb-20 md:pt-36 md:pb-28 relative overflow-hidden">
+    <article className="min-h-screen bg-[#faf6f0] text-neutral-900 selection:bg-neutral-900 selection:text-white font-sans antialiased pt-28 pb-20 md:pt-36 md:pb-28 relative overflow-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
@@ -121,9 +121,9 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
 
         {/* Article Header */}
-        <header className="space-y-6 pb-8 border-b border-neutral-200">
+        <header className="space-y-6 pb-8 border-b border-[#e8dfd1]">
           <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-            <span className="px-3 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-emerald-700 uppercase font-semibold">
+            <span className="px-3 py-1 rounded-full bg-[#f3ede2] border border-[#e8dfd1] text-emerald-800 uppercase font-semibold">
               {piece.content_type_display}
             </span>
             <span className="text-neutral-300">•</span>
@@ -144,7 +144,7 @@ export default async function BlogPostPage({ params }: Props) {
 
           {/* Author Byline */}
           <div className="flex items-center gap-3 pt-4 font-sans text-xs">
-            <div className="w-10 h-10 rounded-full bg-neutral-100 border border-neutral-200 flex items-center justify-center font-bold text-[#059669] font-mono shadow-xs">
+            <div className="w-10 h-10 rounded-full bg-white border border-[#e8dfd1] flex items-center justify-center font-bold text-[#059669] font-mono shadow-xs">
               AD
             </div>
             <div>
@@ -162,7 +162,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
 
         {/* Footer Author Box */}
-        <div className="bg-neutral-50 p-6 sm:p-8 rounded-2xl border border-neutral-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xs">
+        <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#e8dfd1] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xs">
           <div className="space-y-1">
             <span className="font-mono text-[10px] text-[#059669] uppercase tracking-widest font-bold">
               ABOUT THE AUTHOR
@@ -185,14 +185,14 @@ export default async function BlogPostPage({ params }: Props) {
 
         {/* Related Articles */}
         {related.length > 0 && (
-          <div className="space-y-6 pt-6 border-t border-neutral-200">
+          <div className="space-y-6 pt-6 border-t border-[#e8dfd1]">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs text-[#059669] uppercase tracking-wider font-semibold">
                 RELATED ARTICLES
               </span>
               <Link
                 href="/blog"
-                className="font-mono text-xs text-neutral-500 hover:text-[#059669] transition-colors font-medium"
+                className="font-mono text-xs text-neutral-600 hover:text-[#059669] transition-colors font-medium"
               >
                 View All Articles →
               </Link>
@@ -203,9 +203,9 @@ export default async function BlogPostPage({ params }: Props) {
                 <Link
                   key={rel.slug}
                   href={`/blog/${rel.slug}`}
-                  className="bg-white p-5 rounded-xl border border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50 transition-all group block shadow-xs"
+                  className="bg-white p-5 rounded-xl border border-[#e8dfd1] hover:border-[#059669] hover:bg-[#faf6f0] transition-all group block shadow-xs"
                 >
-                  <span className="font-mono text-[10px] text-emerald-700 block mb-1 font-medium">
+                  <span className="font-mono text-[10px] text-emerald-800 block mb-1 font-medium">
                     {rel.content_type_display} · {rel.reading_time_minutes || 3} min read
                   </span>
                   <h5 className="text-sm font-bold text-neutral-900 group-hover:text-[#059669] transition-colors leading-snug">

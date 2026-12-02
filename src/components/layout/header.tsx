@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { siteConfig } from "@/config/site";
 
 const NAV_LINKS = [
   { id: "about", label: "About", href: "/#about" },
@@ -15,13 +16,12 @@ const NAV_LINKS = [
 
 export function Header() {
   const pathname = usePathname();
-  const isLabsPage = pathname.startsWith("/labs") || pathname.startsWith("/lab");
   const isMainPage = pathname === "/" || pathname === "";
   const [activeSection, setActiveSection] = useState<string>("about");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    if (!isMainPage || isLabsPage) return;
+    if (!isMainPage) return;
     let ticking = false;
 
     const checkActiveSection = () => {
@@ -52,15 +52,10 @@ export function Header() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     checkActiveSection();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isMainPage, isLabsPage]);
-
-  // On Labs pages, Labs renders its own dedicated internal subheader
-  if (isLabsPage) {
-    return null;
-  }
+  }, [isMainPage]);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-neutral-200 bg-white/85 backdrop-blur-md text-neutral-900 font-sans">
+    <header className="sticky top-0 z-50 w-full border-b border-[#e8dfd1] bg-[#faf6f0]/85 backdrop-blur-md text-neutral-900 font-sans">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Left: Brand Mark */}
         <div className="flex items-center gap-3">
@@ -112,13 +107,15 @@ export function Header() {
 
         {/* Right: Technical action badges */}
         <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs">
-          <Link
-            href="/labs"
-            className="text-neutral-900 bg-neutral-100 border border-neutral-200 hover:border-neutral-300 px-3 py-1.5 rounded-md flex items-center gap-1.5 transition-all"
+          <a
+            href={siteConfig.labUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-neutral-900 bg-[#f3ede2] border border-[#e8dfd1] hover:border-[#d9ccb9] px-3 py-1.5 rounded-md flex items-center gap-1.5 transition-all"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#059669] animate-pulse" />
             <span>Labs [24]</span>
-          </Link>
+          </a>
 
           <Link
             href="/blog"
@@ -131,7 +128,7 @@ export function Header() {
             href="https://github.com/Ashish-Dhankecha"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex text-neutral-900 bg-neutral-100 border border-neutral-200 hover:border-neutral-300 px-3 py-1.5 rounded-md items-center gap-1.5 transition-all"
+            className="hidden sm:inline-flex text-neutral-900 bg-[#f3ede2] border border-[#e8dfd1] hover:border-[#d9ccb9] px-3 py-1.5 rounded-md items-center gap-1.5 transition-all"
           >
             GitHub ↗
           </a>
@@ -149,7 +146,7 @@ export function Header() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
-            className="md:hidden p-1.5 px-2 text-neutral-700 hover:text-neutral-900 border border-neutral-200 rounded-md bg-neutral-100 transition-all font-mono"
+            className="md:hidden p-1.5 px-2 text-neutral-700 hover:text-neutral-900 border border-[#e8dfd1] rounded-md bg-[#f3ede2] transition-all font-mono"
           >
             {mobileMenuOpen ? "✕" : "☰"}
           </button>
@@ -158,12 +155,12 @@ export function Header() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-neutral-200 bg-white/95 px-4 py-4 flex flex-col gap-2 font-mono text-xs animate-fade-in shadow-lg">
+        <div className="md:hidden border-b border-[#e8dfd1] bg-[#faf6f0]/95 px-4 py-4 flex flex-col gap-2 font-mono text-xs animate-fade-in shadow-lg">
           {!isMainPage && (
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-md text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 border border-neutral-200 mb-1 flex items-center justify-between"
+              className="px-3 py-2 rounded-md text-neutral-700 hover:text-neutral-900 hover:bg-[#f3ede2] border border-[#e8dfd1] mb-1 flex items-center justify-between"
             >
               <span>← Back to portfolio</span>
             </Link>
@@ -174,26 +171,28 @@ export function Header() {
               key={item.id}
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-md text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 transition-colors flex items-center justify-between"
+              className="px-3 py-2 rounded-md text-neutral-600 hover:text-neutral-900 hover:bg-[#f3ede2] transition-colors flex items-center justify-between"
             >
               <span>{item.label}</span>
               <span className="text-neutral-400">→</span>
             </Link>
           ))}
 
-          <div className="pt-2 border-t border-neutral-200 flex items-center justify-between gap-2 mt-1">
-            <Link
-              href="/labs"
+          <div className="pt-2 border-t border-[#e8dfd1] flex items-center justify-between gap-2 mt-1">
+            <a
+              href={siteConfig.labUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-1.5 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-900 flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-md bg-[#f3ede2] border border-[#e8dfd1] text-neutral-900 flex items-center gap-1.5"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
               <span>Labs [24]</span>
-            </Link>
+            </a>
             <Link
               href="/blog"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-1.5 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700"
+              className="px-3 py-1.5 rounded-md bg-[#f3ede2] border border-[#e8dfd1] text-neutral-700"
             >
               Blog ↗
             </Link>

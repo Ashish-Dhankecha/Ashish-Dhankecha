@@ -30,7 +30,7 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-200 bg-white text-neutral-900"
+      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-[#e8dfd1] bg-[#faf6f0] text-neutral-900"
     >
       <div className="mx-auto max-w-6xl">
         {/* Eyebrow and Heading in Labs theme */}
@@ -82,7 +82,7 @@ export function AboutSection() {
             </div>
 
             {/* Signature Block */}
-            <div className="mt-8 border-t border-neutral-200 pt-6">
+            <div className="mt-8 border-t border-[#e8dfd1] pt-6">
               <p className="font-serif text-2xl font-bold text-neutral-900 italic tracking-wide">
                 Ashish Dhankecha
               </p>
@@ -101,7 +101,7 @@ export function AboutSection() {
               {PRINCIPLES.map((item) => (
                 <div
                   key={item.num}
-                  className="group flex gap-4 rounded-2xl border border-neutral-200 bg-neutral-50/80 p-5 hover:border-neutral-300 hover:bg-neutral-100/90 shadow-xs transition-all duration-200"
+                  className="group flex gap-4 rounded-2xl border border-[#e8dfd1] bg-white p-5 hover:border-[#059669]/60 hover:shadow-sm shadow-xs transition-all duration-200"
                 >
                   <span
                     className="font-mono text-2xl font-extrabold text-[#059669] select-none"

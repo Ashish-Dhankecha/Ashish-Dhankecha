@@ -25,7 +25,7 @@ export function EducationSection() {
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-200 bg-white text-neutral-900"
+      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-[#e8dfd1] bg-[#faf6f0] text-neutral-900"
     >
       <div className="mx-auto max-w-6xl">
         {/* Eyebrow and Heading in Labs theme */}
@@ -55,7 +55,7 @@ export function EducationSection() {
         {/* 2-Column Layout */}
         <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-2 items-start">
           {/* Left Column: Degree Card */}
-          <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-6 sm:p-8 space-y-4 shadow-sm hover:border-neutral-300 hover:bg-white hover:shadow-md transition-all duration-200">
+          <div className="rounded-2xl border border-[#e8dfd1] bg-white p-6 sm:p-8 space-y-4 shadow-xs hover:border-[#059669]/60 hover:shadow-md transition-all duration-200">
             <p className="font-mono text-xs font-bold tracking-widest text-[#059669] uppercase">
               2024 — PRESENT
             </p>
@@ -69,7 +69,7 @@ export function EducationSection() {
               </p>
             </div>
 
-            <div className="pt-2 border-t border-neutral-200">
+            <div className="pt-2 border-t border-[#e8dfd1]">
               <p className="font-sans font-bold text-neutral-900 text-base">
                 SSASIT, Surat · Gujarat Technological University
               </p>
@@ -83,16 +83,16 @@ export function EducationSection() {
                 Academic Focus
               </p>
               <div className="flex flex-wrap gap-1.5 font-mono text-[11px] text-neutral-700">
-                <span className="rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-1">
+                <span className="rounded-md border border-[#e8dfd1] bg-[#f3ede2] px-2.5 py-1">
                   Operating Systems
                 </span>
-                <span className="rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-1">
+                <span className="rounded-md border border-[#e8dfd1] bg-[#f3ede2] px-2.5 py-1">
                   Computer Architecture
                 </span>
-                <span className="rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-1">
+                <span className="rounded-md border border-[#e8dfd1] bg-[#f3ede2] px-2.5 py-1">
                   Discrete Math
                 </span>
-                <span className="rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-1">
+                <span className="rounded-md border border-[#e8dfd1] bg-[#f3ede2] px-2.5 py-1">
                   Distributed Systems
                 </span>
               </div>
@@ -109,7 +109,7 @@ export function EducationSection() {
               {DISCIPLINES.map((d, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm hover:border-neutral-300 hover:bg-white hover:shadow-md transition-all duration-200"
+                  className="rounded-2xl border border-[#e8dfd1] bg-white p-5 shadow-xs hover:border-[#059669]/60 hover:shadow-md transition-all duration-200"
                 >
                   <h4 className="font-sans font-bold text-neutral-900 text-base">
                     {d.title}

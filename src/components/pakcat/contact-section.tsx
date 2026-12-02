@@ -52,7 +52,7 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-200 bg-white text-neutral-900"
+      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-[#e8dfd1] bg-[#faf6f0] text-neutral-900"
     >
       <div className="mx-auto max-w-6xl">
         {/* Eyebrow and Heading in Labs theme */}
@@ -84,7 +84,7 @@ export function ContactSection() {
           {/* Left Column (2 Cols): Direct Reachout, Status Card & Profiles */}
           <div className="space-y-4 lg:col-span-2">
             {/* Currently Available Card */}
-            <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm space-y-3">
+            <div className="rounded-2xl border border-[#e8dfd1] bg-white p-5 shadow-xs space-y-3">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#059669] animate-pulse" />
                 <span className="font-mono text-sm font-bold text-neutral-900">
@@ -98,17 +98,17 @@ export function ContactSection() {
                 <span className="rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3 py-1 font-semibold text-[#059669]">
                   Cognitive Systems
                 </span>
-                <span className="rounded-full border border-neutral-200 bg-white px-3 py-1 text-neutral-700">
+                <span className="rounded-full border border-[#e8dfd1] bg-[#f3ede2] px-3 py-1 text-neutral-700">
                   Local SLMs
                 </span>
-                <span className="rounded-full border border-neutral-200 bg-white px-3 py-1 text-neutral-700">
+                <span className="rounded-full border border-[#e8dfd1] bg-[#f3ede2] px-3 py-1 text-neutral-700">
                   Agent Swarms
                 </span>
               </div>
             </div>
 
             {/* Direct Email Card */}
-            <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm hover:border-neutral-300 transition-all duration-200">
+            <div className="rounded-2xl border border-[#e8dfd1] bg-white p-5 shadow-xs hover:border-[#059669]/60 transition-all duration-200">
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <p className="font-mono text-[11px] text-neutral-500 uppercase tracking-wider font-semibold">
@@ -124,7 +124,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="shrink-0 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 font-mono text-xs text-[#059669] font-bold hover:bg-neutral-100 transition-colors cursor-pointer"
+                  className="shrink-0 rounded-lg border border-[#e8dfd1] bg-[#f3ede2] px-3 py-1.5 font-mono text-xs text-[#059669] font-bold hover:bg-[#ece5d8] transition-colors cursor-pointer"
                 >
                   {copied ? "Copied! ✓" : "Copy"}
                 </button>
@@ -136,7 +136,7 @@ export function ContactSection() {
               href="https://github.com/Ashish-Dhankecha"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-2xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm hover:border-neutral-300 hover:bg-neutral-100/60 transition-all duration-200 block"
+              className="group flex items-center justify-between rounded-2xl border border-[#e8dfd1] bg-white p-5 shadow-xs hover:border-[#059669]/60 hover:shadow-sm transition-all duration-200 block"
             >
               <div className="min-w-0">
                 <p className="font-mono text-[11px] text-neutral-500 uppercase tracking-wider font-semibold">
@@ -156,7 +156,7 @@ export function ContactSection() {
               href="https://www.linkedin.com/in/ashish-dhankecha"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-2xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm hover:border-neutral-300 hover:bg-neutral-100/60 transition-all duration-200 block"
+              className="group flex items-center justify-between rounded-2xl border border-[#e8dfd1] bg-white p-5 shadow-xs hover:border-[#059669]/60 hover:shadow-sm transition-all duration-200 block"
             >
               <div className="min-w-0">
                 <p className="font-mono text-[11px] text-neutral-500 uppercase tracking-wider font-semibold">
@@ -172,7 +172,7 @@ export function ContactSection() {
             </a>
 
             {/* Response Time Note */}
-            <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-4">
+            <div className="rounded-2xl border border-[#e8dfd1] bg-[#f3ede2] p-4">
               <p className="font-mono text-xs text-neutral-500">
                 {"// I usually reply within 24-48 hours"}
               </p>
@@ -183,7 +183,7 @@ export function ContactSection() {
           <div className="lg:col-span-3">
             <form
               onSubmit={handleSubmit}
-              className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 shadow-sm space-y-4"
+              className="rounded-2xl border border-[#e8dfd1] bg-white p-6 sm:p-8 shadow-sm space-y-4"
             >
               {submitted && (
                 <div className="p-4 rounded-xl border border-[#059669]/30 bg-[#059669]/10 text-[#059669] text-xs font-mono">
@@ -207,7 +207,7 @@ export function ContactSection() {
                     setFormData({ ...formData, name: e.target.value })
                   }
                   placeholder="Ada Lovelace"
-                  className="w-full rounded-xl border border-neutral-300 bg-neutral-50/50 px-4 py-2.5 font-sans text-sm text-neutral-900 placeholder-neutral-400 focus:border-[#059669] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-[#e8dfd1] bg-[#faf6f0] px-4 py-2.5 font-sans text-sm text-neutral-900 placeholder-neutral-400 focus:border-[#059669] focus:bg-white focus:outline-none transition-colors"
                 />
               </div>
 
@@ -227,7 +227,7 @@ export function ContactSection() {
                     setFormData({ ...formData, email: e.target.value })
                   }
                   placeholder="ada@analytical-engine.io"
-                  className="w-full rounded-xl border border-neutral-300 bg-neutral-50/50 px-4 py-2.5 font-sans text-sm text-neutral-900 placeholder-neutral-400 focus:border-[#059669] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-[#e8dfd1] bg-[#faf6f0] px-4 py-2.5 font-sans text-sm text-neutral-900 placeholder-neutral-400 focus:border-[#059669] focus:bg-white focus:outline-none transition-colors"
                 />
               </div>
 
@@ -246,7 +246,7 @@ export function ContactSection() {
                     setFormData({ ...formData, subject: e.target.value })
                   }
                   placeholder="Cognitive OS Architecture / Collaboration"
-                  className="w-full rounded-xl border border-neutral-300 bg-neutral-50/50 px-4 py-2.5 font-sans text-sm text-neutral-900 placeholder-neutral-400 focus:border-[#059669] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-[#e8dfd1] bg-[#faf6f0] px-4 py-2.5 font-sans text-sm text-neutral-900 placeholder-neutral-400 focus:border-[#059669] focus:bg-white focus:outline-none transition-colors"
                 />
               </div>
 
@@ -266,7 +266,7 @@ export function ContactSection() {
                     setFormData({ ...formData, message: e.target.value })
                   }
                   placeholder="Tell me about what you're building..."
-                  className="w-full rounded-xl border border-neutral-300 bg-neutral-50/50 px-4 py-2.5 font-sans text-sm text-neutral-900 placeholder-neutral-400 focus:border-[#059669] focus:bg-white focus:outline-none transition-colors resize-none"
+                  className="w-full rounded-xl border border-[#e8dfd1] bg-[#faf6f0] px-4 py-2.5 font-sans text-sm text-neutral-900 placeholder-neutral-400 focus:border-[#059669] focus:bg-white focus:outline-none transition-colors resize-none"
                 />
               </div>
 

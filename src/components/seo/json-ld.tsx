@@ -1,7 +1,5 @@
 import React from "react";
 import { siteConfig } from "@/config/site";
-import { LAB_EXPERIMENTS, LabExperiment } from "@/data/lab-experiments";
-import { ProjectCaseStudy } from "@/types/project-case-study";
 
 /**
  * Global Person and WebSite JSON-LD Schema.org representation.
@@ -155,107 +153,6 @@ export function FaqJsonLd() {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-    />
-  );
-}
-
-/**
- * CollectionPage & ItemList JSON-LD for the 24 Verified Lab Experiments at /labs
- */
-export function LabsCollectionJsonLd() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Empirical Systems Lab — 24 Verified Experiments",
-    description:
-      "A directory of 24 empirical AI and cognitive systems experiments engineered and verified by Ashish Dhankecha. Covering sub-2B SLM inference, chaos audits, episodic memory, and container sandboxing.",
-    url: `${siteConfig.url}/labs`,
-    author: {
-      "@id": `${siteConfig.url}/#person`,
-    },
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: LAB_EXPERIMENTS.length,
-      itemListElement: LAB_EXPERIMENTS.map((exp, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        url: `${siteConfig.url}/labs/${exp.id}`,
-        name: exp.name,
-        description: exp.hypothesis,
-      })),
-    },
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
-}
-
-/**
- * TechArticle & SoftwareSourceCode JSON-LD for individual experiment detail pages at /labs/[id]
- */
-export function ExperimentJsonLd({ experiment }: { experiment: LabExperiment }) {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    headline: `${experiment.name} (${experiment.metric})`,
-    description: experiment.hypothesis,
-    url: `${siteConfig.url}/labs/${experiment.id}`,
-    datePublished: "2026-11-20",
-    author: {
-      "@id": `${siteConfig.url}/#person`,
-    },
-    publisher: {
-      "@id": `${siteConfig.url}/#website`,
-    },
-    articleBody: `Hypothesis: ${experiment.hypothesis}. Measured Findings: ${Array.isArray(experiment.findings) ? experiment.findings.join("; ") : experiment.findings}. Failure Mode Analysis: ${Array.isArray(experiment.failureModes) ? experiment.failureModes.join("; ") : experiment.failureModes || ""}. Reproduction Command: ${experiment.proof?.reproduceCommand || ""}`,
-    dependencies: experiment.environment?.dependencies || "POSIX Linux, Python 3.12",
-    about: [
-      {
-        "@type": "Thing",
-        name: experiment.category,
-      },
-      {
-        "@type": "Thing",
-        name: experiment.categoryLabel,
-      },
-    ],
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
-}
-
-/**
- * SoftwareApplication JSON-LD for project case studies at /labs/[slug]
- */
-export function ProjectJsonLd({ project }: { project: ProjectCaseStudy }) {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: project.title,
-    headline: project.tagline,
-    description: project.summary,
-    url: `${siteConfig.url}/labs/${project.slug}`,
-    applicationCategory: "DeveloperApplication",
-    operatingSystem: "Linux",
-    author: {
-      "@id": `${siteConfig.url}/#person`,
-    },
-    featureList: project.verification?.metrics?.map((m) => `${m.label}: ${m.value}`) || [],
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
   );
 }

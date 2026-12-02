@@ -1,14 +1,14 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 export function ProjectsSection() {
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-200 bg-white text-neutral-900"
+      className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-t border-[#e8dfd1] bg-[#faf6f0] text-neutral-900"
     >
       <div className="mx-auto max-w-6xl">
         {/* Eyebrow and Heading in Labs theme */}
@@ -38,11 +38,20 @@ export function ProjectsSection() {
         {/* Projects Showcase Container */}
         <div className="space-y-12 sm:space-y-16">
           {/* Project 1: ÆON Cognitive OS */}
-          <div className="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-10 shadow-lg hover:border-neutral-300 hover:shadow-xl transition-all duration-300">
+          <div className="group relative rounded-3xl border border-[#e8dfd1] bg-white p-6 sm:p-10 shadow-md hover:border-[#059669]/60 hover:shadow-lg transition-all duration-300 cursor-pointer">
+            {/* Stretched link so clicking anywhere on the card opens the full project page */}
+            <a
+              href={`${siteConfig.labUrl}/aeon`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute inset-0 z-10 rounded-3xl"
+              aria-label="Open ÆON Cognitive OS project case study"
+            />
+
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Terminal / System Telemetry View */}
               <div className="lg:col-span-5 flex justify-center">
-                <div className="w-full rounded-2xl border border-neutral-800 bg-[#070b09] p-4 sm:p-5 font-mono text-xs shadow-inner">
+                <div className="w-full rounded-2xl border border-neutral-800 bg-[#070b09] p-4 sm:p-5 font-mono text-xs shadow-inner group-hover:border-[#059669]/40 transition-colors">
                   <div className="flex items-center justify-between border-b border-neutral-800 pb-2 mb-3">
                     <div className="flex items-center gap-1.5">
                       <span className="h-2.5 w-2.5 rounded-full bg-[#059669]" />
@@ -73,7 +82,7 @@ export function ProjectsSection() {
                   </span>
                 </div>
 
-                <h3 className="font-sans text-2xl sm:text-3xl font-extrabold text-neutral-900">
+                <h3 className="font-sans text-2xl sm:text-3xl font-extrabold text-neutral-900 group-hover:text-[#059669] transition-colors">
                   ÆON Cognitive OS
                 </h3>
 
@@ -87,7 +96,7 @@ export function ProjectsSection() {
                     (tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-1 text-neutral-700 font-medium"
+                        className="rounded-md border border-[#e8dfd1] bg-[#f3ede2] px-2.5 py-1 text-neutral-700 font-medium"
                       >
                         {tag}
                       </span>
@@ -97,19 +106,19 @@ export function ProjectsSection() {
 
                 {/* Action Links */}
                 <div className="flex items-center gap-5 pt-3 font-mono text-xs">
-                  <Link
-                    href="/labs/aeon"
-                    className="inline-flex items-center gap-1.5 font-semibold text-[#059669] hover:text-[#047857] underline decoration-[#059669] underline-offset-4 transition-colors"
+                  <span
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#059669] group-hover:text-[#047857] underline decoration-[#059669] underline-offset-4 transition-colors"
                   >
                     <span>Read Architecture Case Study</span>
-                    <span>→</span>
-                  </Link>
+                    <span className="group-hover:translate-x-1 transition-transform">→</span>
+                  </span>
 
                   <a
                     href="https://github.com/Ashish-Dhankecha"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-900 transition-colors"
+                    onClick={(e) => e.stopPropagation()}
+                    className="relative z-20 inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-900 transition-colors"
                   >
                     <span>GitHub</span>
                     <span>↗</span>
@@ -120,7 +129,16 @@ export function ProjectsSection() {
           </div>
 
           {/* Project 2: SIH26117 Sovereign Workbench */}
-          <div className="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-10 shadow-lg hover:border-neutral-300 hover:shadow-xl transition-all duration-300">
+          <div className="group relative rounded-3xl border border-[#e8dfd1] bg-white p-6 sm:p-10 shadow-md hover:border-[#059669]/60 hover:shadow-lg transition-all duration-300 cursor-pointer">
+            {/* Stretched link so clicking anywhere on the card opens the full project page */}
+            <a
+              href={`${siteConfig.labUrl}/sih`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute inset-0 z-10 rounded-3xl"
+              aria-label="Open SIH26117 Sovereign Workbench project case study"
+            />
+
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Text & Architecture Details */}
               <div className="lg:col-span-7 order-2 lg:order-1 space-y-4">
@@ -133,7 +151,7 @@ export function ProjectsSection() {
                   </span>
                 </div>
 
-                <h3 className="font-sans text-2xl sm:text-3xl font-extrabold text-neutral-900">
+                <h3 className="font-sans text-2xl sm:text-3xl font-extrabold text-neutral-900 group-hover:text-[#059669] transition-colors">
                   SIH26117 Sovereign Workbench
                 </h3>
 
@@ -147,7 +165,7 @@ export function ProjectsSection() {
                     (tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-1 text-neutral-700 font-medium"
+                        className="rounded-md border border-[#e8dfd1] bg-[#f3ede2] px-2.5 py-1 text-neutral-700 font-medium"
                       >
                         {tag}
                       </span>
@@ -157,19 +175,19 @@ export function ProjectsSection() {
 
                 {/* Action Links */}
                 <div className="flex items-center gap-5 pt-3 font-mono text-xs">
-                  <Link
-                    href="/labs/sih"
-                    className="inline-flex items-center gap-1.5 font-semibold text-[#059669] hover:text-[#047857] underline decoration-[#059669] underline-offset-4 transition-colors"
+                  <span
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#059669] group-hover:text-[#047857] underline decoration-[#059669] underline-offset-4 transition-colors"
                   >
                     <span>Read Architecture Case Study</span>
-                    <span>→</span>
-                  </Link>
+                    <span className="group-hover:translate-x-1 transition-transform">→</span>
+                  </span>
 
                   <a
                     href="https://github.com/Ashish-Dhankecha"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-900 transition-colors"
+                    onClick={(e) => e.stopPropagation()}
+                    className="relative z-20 inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-900 transition-colors"
                   >
                     <span>GitHub</span>
                     <span>↗</span>
@@ -179,7 +197,7 @@ export function ProjectsSection() {
 
               {/* Terminal / Mockup Preview */}
               <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center">
-                <div className="w-full rounded-2xl border border-neutral-800 bg-[#070b09] p-4 sm:p-5 font-mono text-xs shadow-inner">
+                <div className="w-full rounded-2xl border border-neutral-800 bg-[#070b09] p-4 sm:p-5 font-mono text-xs shadow-inner group-hover:border-[#059669]/40 transition-colors">
                   <div className="flex items-center justify-between border-b border-neutral-800 pb-2 mb-3">
                     <div className="flex items-center gap-1.5">
                       <span className="h-2.5 w-2.5 rounded-full bg-[#059669]" />
@@ -203,7 +221,7 @@ export function ProjectsSection() {
         </div>
 
         {/* Bottom Banner: Want the full story behind a build? */}
-        <div className="mt-16 mx-auto max-w-5xl rounded-2xl border border-neutral-200 bg-neutral-50 p-8 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="mt-16 mx-auto max-w-5xl rounded-2xl border border-[#e8dfd1] bg-[#f3ede2] p-8 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
             <h3 className="font-sans text-xl sm:text-2xl font-bold text-neutral-900">
               Want the full story behind a build?
@@ -213,13 +231,15 @@ export function ProjectsSection() {
             </p>
           </div>
 
-          <Link
-            href="/labs#projects"
+          <a
+            href={`${siteConfig.labUrl}#projects`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-mono font-medium px-6 py-2.5 text-sm shadow-xs transition-all shrink-0"
           >
             <span>Read deep case studies</span>
             <span>→</span>
-          </Link>
+          </a>
         </div>
       </div>
     </section>

@@ -1,38 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
-import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
+import { Geist, Geist_Mono } from "next/font/google";
 import { SkipToContent } from "@/components/layout/skip-to-content";
-import { ThemeProvider } from "@/components/theme/theme-context";
+import { Navbar } from "@/components/portfolio/navbar";
+import { Footer } from "@/components/portfolio/footer";
+import { CustomCursor } from "@/components/portfolio/custom-cursor";
 import { constructMetadata } from "@/lib/metadata";
 import { PersonAndWebSiteJsonLd, FaqJsonLd } from "@/components/seo/json-ld";
 import "@/styles/globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-geist-sans",
   display: "swap",
-  fallback: ["system-ui", "-apple-system", "sans-serif"],
 });
 
-const inter = Inter({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-geist-mono",
   display: "swap",
-  fallback: ["system-ui", "-apple-system", "sans-serif"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-  fallback: ["ui-monospace", "monospace"],
 });
 
 export const metadata: Metadata = constructMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#292D32",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -46,32 +37,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="light"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} light`}
+      data-theme="dark"
+      className={`${geistSans.variable} ${geistMono.variable} dark`}
       suppressHydrationWarning
     >
       <body
-        className="min-h-screen flex flex-col bg-white text-neutral-900 font-body antialiased selection:bg-black selection:text-white overflow-x-hidden"
+        className="min-h-screen flex flex-col bg-[#292d32] text-zinc-300 font-sans antialiased"
         suppressHydrationWarning
       >
-        {/* Signature Viewport Glass Frame (mal1k.xyz aesthetic) */}
-        <div 
-          className="fixed inset-0 pointer-events-none z-[9998] rounded-2xl border border-black/[0.08] m-2 sm:m-3 shadow-[inset_0_0_20px_rgba(0,0,0,0.02)]" 
-          aria-hidden="true" 
-        />
-        {/* Ambient Subtle Noise Layer */}
-        <div className="noise-overlay" aria-hidden="true" />
-
-        <ThemeProvider>
-          <PersonAndWebSiteJsonLd />
-          <FaqJsonLd />
-          <SkipToContent />
-          <Header />
-          <main id="main-content" className="flex-1 flex flex-col relative z-10">
-            {children}
-          </main>
-          <Footer />
-        </ThemeProvider>
+        <PersonAndWebSiteJsonLd />
+        <FaqJsonLd />
+        <CustomCursor />
+        <SkipToContent />
+        <Navbar />
+        <main id="main-content" className="flex-1 flex flex-col relative z-10">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

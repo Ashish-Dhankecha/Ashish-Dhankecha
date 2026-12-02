@@ -54,7 +54,7 @@ export function BlogCatalog({ initialPieces }: Props) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search articles by title, keyword, failure mode, or tech..."
-            className="w-full px-4 py-3 sm:py-3.5 pl-11 rounded-2xl bg-white border border-neutral-300 hover:border-neutral-400 focus:border-[#059669] text-neutral-900 text-sm outline-none transition-all placeholder:text-neutral-400 font-sans shadow-sm"
+            className="w-full px-4 py-3 sm:py-3.5 pl-11 rounded-2xl bg-white border border-[#e8dfd1] hover:border-[#d9ccb9] focus:border-[#059669] text-neutral-900 text-sm outline-none transition-all placeholder:text-neutral-400 font-sans shadow-xs"
           />
           <span className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 font-mono text-sm">
             🔍
@@ -87,7 +87,7 @@ export function BlogCatalog({ initialPieces }: Props) {
                 className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs transition-all flex items-center gap-1.5 cursor-pointer ${
                   isSelected
                     ? "bg-neutral-900 text-white font-semibold shadow-xs"
-                    : "bg-neutral-100 border border-neutral-200 text-neutral-600 hover:text-neutral-900 hover:border-neutral-300"
+                    : "bg-[#f3ede2] border border-[#e8dfd1] text-neutral-600 hover:text-neutral-900 hover:border-[#059669]"
                 }`}
               >
                 <span>{cat}</span>
@@ -95,7 +95,7 @@ export function BlogCatalog({ initialPieces }: Props) {
                   className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
                     isSelected
                       ? "bg-neutral-800 text-neutral-200"
-                      : "bg-neutral-200 text-neutral-600"
+                      : "bg-[#e8dfd1] text-neutral-700"
                   }`}
                 >
                   {count}
@@ -107,7 +107,7 @@ export function BlogCatalog({ initialPieces }: Props) {
       </div>
 
       {/* Results Header Count */}
-      <div className="flex items-center justify-between text-xs font-mono text-neutral-500 border-b border-neutral-200 pb-3">
+      <div className="flex items-center justify-between text-xs font-mono text-neutral-500 border-b border-[#e8dfd1] pb-3">
         <span>
           SHOWING{" "}
           <strong className="text-[#059669] font-bold">
@@ -131,7 +131,7 @@ export function BlogCatalog({ initialPieces }: Props) {
 
       {/* Articles Grid */}
       {filteredPieces.length === 0 ? (
-        <div className="p-12 text-center rounded-2xl bg-neutral-50 border border-neutral-200 text-neutral-500 font-mono text-xs space-y-4">
+        <div className="p-12 text-center rounded-2xl bg-white border border-[#e8dfd1] text-neutral-500 font-mono text-xs space-y-4 shadow-xs">
           <p>NO ARTICLES MATCH YOUR CURRENT SEARCH OR CATEGORY FILTER.</p>
           <button
             type="button"
@@ -149,7 +149,7 @@ export function BlogCatalog({ initialPieces }: Props) {
           {filteredPieces.map((piece) => (
             <article
               key={piece.slug}
-              className="bg-white p-6 sm:p-7 rounded-2xl border border-neutral-200 shadow-md flex flex-col justify-between hover:border-neutral-300 hover:shadow-lg transition-all duration-300 group relative overflow-hidden"
+              className="bg-white p-6 sm:p-7 rounded-2xl border border-[#e8dfd1] shadow-xs flex flex-col justify-between hover:border-[#059669] hover:shadow-md transition-all duration-300 group relative overflow-hidden"
             >
               <div>
                 {/* Meta Top Line: Category Badge + Reading Time + Date */}
@@ -190,7 +190,7 @@ export function BlogCatalog({ initialPieces }: Props) {
                   {piece.topics.slice(0, 3).map((topic) => (
                     <span
                       key={topic}
-                      className="px-2 py-0.5 rounded-md text-[10px] bg-neutral-100 border border-neutral-200 text-neutral-600"
+                      className="px-2 py-0.5 rounded-md text-[10px] bg-[#f3ede2] border border-[#e8dfd1] text-neutral-600"
                     >
                       #{topic}
                     </span>
@@ -198,7 +198,7 @@ export function BlogCatalog({ initialPieces }: Props) {
                 </div>
 
                 {/* Read Link */}
-                <div className="pt-3 border-t border-neutral-200 flex items-center justify-between font-mono text-xs">
+                <div className="pt-3 border-t border-[#e8dfd1] flex items-center justify-between font-mono text-xs">
                   <span className="text-[10px] text-neutral-500 uppercase">
                     {piece.project}
                   </span>
