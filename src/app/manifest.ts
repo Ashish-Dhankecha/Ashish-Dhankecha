@@ -5,12 +5,17 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Ashish Dhankecha — AI Developer & Systems Builder",
     short_name: "Ashish Labs",
     description:
-      "Personal build lab of Ashish Dhankecha — AI Developer & Systems Builder. Building cognitive runtimes, sovereign local SLM inference, and autonomous agent architectures.",
+      "Portfolio of Ashish Dhankecha — architecting local SLM runtimes, autonomous agent architectures, and full-stack Next.js software through Ashish Labs.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#059669",
+    background_color: "#292d32",
+    theme_color: "#10b981",
     icons: [
+      {
+        src: "/logo.svg",
+        sizes: "any",
+        type: "image/svg+xml",
+      },
       {
         src: "/icon.svg",
         sizes: "any",

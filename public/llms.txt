@@ -1,66 +1,37 @@
 # Ashish Dhankecha — AI Developer & Systems Builder
 
-> Personal build lab and empirical systems portfolio of Ashish Dhankecha. Specializing in cognitive runtimes, sovereign local SLM inference, autonomous agent state machines, and mathematical invariant verification.
+> Portfolio and engineering index of Ashish Dhankecha (Ashish Labs). Specializing in cognitive runtimes, sovereign local SLM inference, autonomous agent architectures, and full-stack Next.js & TypeScript software.
 
-## Identity & Canonical Information
+## Canonical Identity
 - **Name:** Ashish Dhankecha
-- **Role:** AI Developer & Systems Builder
-- **Focus Areas:** Sovereign Local SLM Inference, Cognitive AI Operating Systems, Autonomous Agent Architectures, AST Invariant Auditing
+- **Studio:** Ashish Labs — Independent AI Systems & Full-Stack Engineering Lab
+- **Role:** AI Developer & Systems Builder · Computer Engineering Student (2024–2028)
+- **Education:** Bachelor of Engineering in Computer Engineering, SSASIT, Surat · Gujarat Technological University
 - **Location:** Surat, Gujarat, India
-- **Education:** Bachelor of Engineering in Computer Engineering at SSASIT Surat (Gujarat Technological University)
 - **Email:** ashishdhankecha256@gmail.com
-- **Website:** https://ashishdhankecha.com
+- **Website:** https://www.ashishdhankecha.com
+- **Research Lab:** https://lab.ashishdhankecha.com
 - **GitHub:** https://github.com/Ashish-Dhankecha
 - **LinkedIn:** https://www.linkedin.com/in/ashish-dhankecha
 
-## Core Engineering Philosophy
-1. **Evaluate before you celebrate:** A demo that works once is a hypothesis, not a result. Every system ships with an eval harness and invariant verifiers.
-2. **Small models, sharp problems:** Reach for giant cloud models last. Sub-2B and 7B quantized SLMs run locally with zero latency, zero vendor lock-in, and full sovereign data privacy.
-3. **Agents need guardrails:** Autonomy is earned. Tool access, sandboxes, memory gatekeepers, and stop conditions are part of the architecture, not an afterthought.
-4. **Write it down:** Experiments without notes are just expensive random walks. Exhaustive lab notebooks and failure post-mortems are part of the pipeline.
+## Ashish Labs (Empirical Research & Engineering)
+- **Live Lab:** https://lab.ashishdhankecha.com
+- **Scope:** 62+ verified engineering notes, architectural decision records (ADRs), latency benchmarks, and failure post-mortems across ÆON, Leo, and VANI, with verbatim reproduction commands and invariant audits.
 
-## Everyday Toolkit & Frameworks
-- **Inference & Models:** llama.cpp (GGUF quantization, tensor memory layouts), PyTorch, Local SLMs (Qwen 2.5, Llama 3)
-- **Systems & Architecture:** Python (Strict Typings & AST Invariants), uv Tooling, Docker Sandboxes, Linux (Ubuntu/Arch)
-- **State & Storage:** SQLite (WAL mode for microsecond transactions), PostgreSQL + pgvector (hybrid semantic search)
+## Selected Systems
+- **ÆON Cognitive OS:** A 28-package autonomous AI operating system built from first principles with zero circular dependencies, episodic memory gatekeepers, SQLite WAL persistence, and quantized local llama.cpp inference (5.4s turn latency).
+  - Live Case Study: https://lab.ashishdhankecha.com/aeon
+  - Source: https://github.com/Ashish-Dhankecha
+- **SIH26117 Sovereign Workbench:** Confidential on-premise AI developer workbench engineered during a 1-day Smart India Hackathon sprint. Executes local Qwen 2.5 SLMs with pgvector hybrid retrieval inside isolated Docker sandboxes with 0 bytes of external network egress.
+  - Live Case Study: https://lab.ashishdhankecha.com/sih
 
-## Flagship Systems
-- **ÆON — Autonomous Personal Cognitive OS:** Built as a 28-package Python uv workspace with strict acyclic dependencies, episodic memory gatekeepers, sovereign local SLM inference (5.4s turn latency), and verified truth boundaries. [Case Study](https://ashishdhankecha.com/projects/aeon)
-- **SIH26117 — Air-Gapped Industrial AI Compliance Workbench:** 100% offline industrial compliance and real-time SOP verification engine with 0 cloud egress and strict on-premise container isolation. [Case Study](https://ashishdhankecha.com/projects/sih)
+## How I Work (6-Step Engineering Loop)
+1. **Understand:** Break the problem down from first principles; define mathematical bounds and constraints.
+2. **Learn:** Identify missing knowledge, read source code and papers, and master the required tools.
+3. **Architect:** Define explicit subsystem boundaries, write ADRs, avoid dependency bloat, and set invariant gates.
+4. **Build:** Implement strictly typed, modular kernels, schemas, and interfaces.
+5. **Test:** Run empirical stress tests, latency benchmarks, and failure-mode evaluations.
+6. **Improve:** Eliminate vacuous successes, patch root causes, and harden truth boundaries.
 
-## Ashish Labs — 24 Verified Empirical Experiments
-Ashish Labs (https://ashishdhankecha.com/labs) documents 24 reproducible engineering experiments with hypotheses, measured findings, failure mode audits, reproduction commands, and verbatim on-disk execution proofs:
-
-- [swebench-verified-500-nemotron](https://ashishdhankecha.com/labs/swebench-verified-nemotron): Enforcing the 6 Gravitas state invariants (Ground Before Mutating, Scope Guard, Evidence Ledger) prevents recursive hallucination loops and enables subagents to converge on valid patches in complex multi-file codebases. (Metric: 339 / 500 Resolved (67.8%)) [Category: benchmarks]
-- [phase-x2-latency-attribution-tracing](https://ashishdhankecha.com/labs/phase-x2-latency-attribution): Phase-level monotonic attribution tracing across the multi-stage cognitive loop identifies where turn time is spent and prevents transient 429 quota errors from cascading into catastrophic health degradation. (Metric: 32.8s → 5.4s p50 (6x Speedup)) [Category: benchmarks]
-- [gemini-family-direct-regression](https://ashishdhankecha.com/labs/gemini-subfamily-regression): Sub-family model updates frequently introduce subtle prompt drift or tool invocation latency regressions that must be caught by automated continuous regression tests. (Metric: 100 Tasks · 4 Model Iterations) [Category: benchmarks]
-- [aeon-apex-livecodebench-head2head](https://ashishdhankecha.com/labs/aeon-apex-livecodebench): Deterministic test verification on hidden test suites can quantify real semantic problem solving speed differences between lightweight frontier models and local open weights. (Metric: pass@1 = 50.0% (2/4 Hidden)) [Category: benchmarks]
-- [operation-larkspur-12h-chaos-soak](https://ashishdhankecha.com/labs/operation-larkspur-chaos-soak): Continuous 12-hour multi-dimensional chaos injection (SIGKILL, socket drops, voice barge-ins, WAN blackouts) will surface architectural leaks that synthetic unit tests miss. (Metric: 12h Continuous · Score 6.4/10) [Category: chaos]
-- [process-murder-kill-9-recovery](https://ashishdhankecha.com/labs/kill9-murder-trials): A write-ahead effect journal with two-phase commit guarantees zero orphaned side effects and zero lost state transitions when the process is terminated via SIGKILL at arbitrary execution points. (Metric: 0 Lost Events · 37,686 Acked) [Category: chaos]
-- [postgres-socket-drop-partition](https://ashishdhankecha.com/labs/postgres-socket-drop-partition): Sudden TCP socket termination and network timeouts during transactional DDL mutations will roll back cleanly without leaving locked tables or broken schema migrations. (Metric: 45 Trials · 0 Corruptions) [Category: chaos]
-- [1000-turn-operational-soak](https://ashishdhankecha.com/labs/operational-soak-1000-turns): A bounded memory architecture with explicit episodic buffers prevents context window bloat and memory leaks over 1,000 continuous turns. (Metric: 1,000 / 1,000 Turns (100%)) [Category: chaos]
-- [provider-meltdown-429-cascade](https://ashishdhankecha.com/labs/provider-meltdown-cascade): A multi-credential round-robin pool with exponential backoff and automatic local SLM loopback prevents agent outages during cloud API provider rate-limit floods. (Metric: 0 Leaks · 100% Loopback) [Category: chaos]
-- [cmmu-retrieval-quality-eval](https://ashishdhankecha.com/labs/memory-retrieval-quality): Hybrid retrieval combining SQLite Write-Ahead Log episodic buffers with vector embeddings achieves 100% recall on relevant task context while filtering irrelevant distractors. (Metric: P@k: 0.80 · Recall: 1.00 (100%)) [Category: cognitive]
-- [continual-learning-held-out-ab](https://ashishdhankecha.com/labs/continual-learning-controlled-ab): Controlled reflection updates to semantic memory allow autonomous agents to acquire new domain patterns without catastrophic forgetting on existing capabilities. (Metric: 15 Tasks · Zero Forgetting) [Category: cognitive]
-- [counterfactual-dreaming-decision-reuse](https://ashishdhankecha.com/labs/counterfactual-dreaming-reuse): Simulating alternative decision branches during idle dream cycles provides high-accuracy decision policies when encountering unexpected runtime blockers. (Metric: 6 / 6 Passed (100% Accuracy)) [Category: cognitive]
-- [dynamic-replanning-held-out-eval](https://ashishdhankecha.com/labs/dynamic-replanning-held-out): A topological plan dependency graph guarantees valid revision increments without orphaned sub-plans when goals change mid-flight. (Metric: 14/14 Plans Formed (100%)) [Category: cognitive]
-- [metacognitive-brier-calibration](https://ashishdhankecha.com/labs/metacognitive-brier-calibration): Calibrating model certainty using explicit epistemic evidence formulas prevents unwarranted self-assurance and eliminates hallucinated facts. (Metric: Confidence Curve: 0.45 → 0.98) [Category: cognitive]
-- [gravitas-6-mechanical-invariants](https://ashishdhankecha.com/labs/gravitas-6-invariants): Mechanically intercepting tool calls at the runtime boundary based on explicit invariants prevents 100% of blind edits, scope escapes, and hallucinated task completions. (Metric: 6 Mechanical Invariants Enforced) [Category: sandboxing]
-- [bubblewrap-sandbox-escape-probe](https://ashishdhankecha.com/labs/bubblewrap-container-escapes): Wrapping agent terminal command execution in unshare namespaces with bubblewrap guarantees that subagents cannot modify files outside declared worktrees. (Metric: 3 / 3 Escape Attacks Blocked) [Category: sandboxing]
-- [indirect-prompt-injection-gate](https://ashishdhankecha.com/labs/indirect-prompt-injection-gate): Static AST boundary analysis and taint tracking prevent malicious prompt injections embedded in external data from executing unauthorized shell commands. (Metric: 0 / 5 Injections Executed) [Category: sandboxing]
-- [cryptographic-merkle-hash-chain](https://ashishdhankecha.com/labs/cryptographic-ledger-hash-chain): An immutable SHA-256 Merkle hash chain enforced by database triggers guarantees history tamper-resistance under high-concurrency event ingestion. (Metric: 128,427 Events · 0 Mismatches) [Category: sandboxing]
-- [vacuous-success-bug-elimination](https://ashishdhankecha.com/labs/vacuous-success-bug-elimination): Requiring concrete proof-of-work validation eliminates the class of bugs where empty plans evaluate as truthy and report instant success. (Metric: 370ms False Passes Eliminated) [Category: sandboxing]
-- [destructive-database-teardown-interlock](https://ashishdhankecha.com/labs/destructive-db-teardown-interlock): Physical TCP port checks and database name safety interlocks prevent test teardown fixtures from connecting to or truncating production databases. (Metric: Port & Name Isolation · 100% Interlocked) [Category: sandboxing]
-- [voice-biometrics-speaker-calibration](https://ashishdhankecha.com/labs/voice-biometrics-calibration): Calibrating cosine similarity thresholds on acoustic embedding models achieves an optimal Equal Error Rate (EER) separating authorized owners from impostors. (Metric: 1,500 Enrolment Clips · FAR/FRR Calibrated) [Category: edge]
-- [voice-barge-in-latency-calibration](https://ashishdhankecha.com/labs/voice-barge-in-latency): Local streaming VAD (Voice Activity Detection) running on frame chunks achieves sub-millisecond interruption latency, enabling natural human barge-in during speech synthesis. (Metric: Interruption Latency: p99 = 1ms) [Category: edge]
-- [sih26117-sovereign-industrial-workbench](https://ashishdhankecha.com/labs/sih26117-sovereign-workbench): An entirely offline, air-gapped cognitive architecture running on consumer hardware can validate industrial standard operating procedures with zero external network connectivity. (Metric: 100% Offline · 0 Cloud Egress) [Category: edge]
-- [vani-state-machine-certification](https://ashishdhankecha.com/labs/vani-state-machine-certification): A mathematically bounded state machine with __slots__ optimization and coarse-grained mutex locking eliminates all deadlocks, race conditions, and memory overhead in voice services. (Metric: 100% Wave 1.1 Certification Pass) [Category: edge]
-
-## Key Technical Notes & Post-Mortems
-- [The Vacuous Success Bug](https://ashishdhankecha.com/blog/001-vacuous-success-bug): How multi-step agent plans evaluated to 100% success despite doing zero real work.
-- [3/10 Behavioral Integrity Audit](https://ashishdhankecha.com/blog/002-behavioral-audit-three-out-of-ten): Rigorous audit revealing silent failures in state persistence.
-- [Sub-2B Model Capability Ceiling](https://ashishdhankecha.com/blog/003-sub-2b-model-benchmark): Benchmark of six sub-2B models on consumer hardware.
-- [Phase X.2 Cognitive Latency Attribution Tracing](https://ashishdhankecha.com/labs/phase-x2-latency-attribution-tracing): Reducing turn latency from 32,836ms to 5,450ms p50 by profiling reasoning cascades.
-
-## Extended Knowledge Base
-For the full concatenated documentation containing complete methodologies, reproduction scripts, and raw execution logs for all 24 experiments, fetch [https://ashishdhankecha.com/llms-full.txt](https://ashishdhankecha.com/llms-full.txt).
+## Technical Stack
+Python, TypeScript, Next.js, React, Tailwind CSS, PyTorch, Node.js, FastAPI, PostgreSQL, SQLite, Docker, Linux, Git, GitHub, Rust, C++, Redis, GraphQL, Prisma, Vercel, JavaScript, HTML5, CSS, uv, Pydantic, Hugging Face, Ollama, pnpm, Anthropic, Google Gemini, Fastify, Express, Nginx, Ubuntu, Arch Linux, Bash, Pytest, ESLint, Prettier, Cloudflare.

@@ -29,16 +29,20 @@ const DEFAULT_KEYWORDS = [
   "SSASIT Surat",
   "Computer Engineering",
   "ÆON OS",
-  "ÆON",
+  "ÆON Cognitive OS",
   "SIH26117",
   "Ashish Labs",
+  "lab.ashishdhankecha.com",
+  "Next.js",
+  "TypeScript",
+  "Full-Stack Engineering",
   "AI Engineer India",
 ];
 
 export function constructMetadata({
   title,
   description = siteConfig.description,
-  image = "/icon.svg",
+  image = "/opengraph-image",
   canonical,
   noIndex = false,
   keywords = DEFAULT_KEYWORDS,
@@ -96,8 +100,11 @@ export function constructMetadata({
       },
     },
     icons: {
-      icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-      apple: [{ url: "/icon.svg" }],
+      icon: [
+        { url: "/logo.svg", type: "image/svg+xml" },
+        { url: "/icon.svg", type: "image/svg+xml" },
+      ],
+      apple: [{ url: "/logo.svg" }],
     },
   };
 }

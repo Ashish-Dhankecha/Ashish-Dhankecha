@@ -1,10 +1,11 @@
 import React from "react";
 import { siteConfig } from "@/config/site";
+import { PERSON, PROJECTS } from "@/data/portfolio";
 
 /**
- * Global Person and WebSite JSON-LD Schema.org representation.
- * Informs Google, Bing, and AI Answer Engines (ChatGPT, Claude, Perplexity, Gemini)
- * about Ashish Dhankecha's canonical identity, credentials, specialties, and profiles.
+ * Global Person, WebSite, ProfilePage, and Featured Systems JSON-LD Schema.org graph.
+ * Informs search engines and AI Answer Engines (ChatGPT, Claude, Perplexity, Gemini)
+ * about Ashish Dhankecha's canonical identity, credentials, and shipped systems.
  */
 export function PersonAndWebSiteJsonLd() {
   const schema = {
@@ -13,18 +14,24 @@ export function PersonAndWebSiteJsonLd() {
       {
         "@type": "Person",
         "@id": `${siteConfig.url}/#person`,
-        name: "Ashish Dhankecha",
+        name: PERSON.fullName,
         givenName: "Ashish",
         familyName: "Dhankecha",
         jobTitle: "AI Developer & Systems Builder",
-        description:
-          "AI developer and systems builder specialized in cognitive runtimes, sovereign local SLM inference, autonomous agent state machines, and empirical AST invariant verification.",
+        description: siteConfig.description,
         url: siteConfig.url,
-        image: `${siteConfig.url}/icon.svg`,
-        email: "mailto:ashishdhankecha256@gmail.com",
+        image: `${siteConfig.url}/opengraph-image`,
+        email: `mailto:${PERSON.contact.email}`,
+        worksFor: {
+          "@type": "Organization",
+          name: PERSON.brandName,
+          url: siteConfig.labUrl,
+          description: PERSON.brandDescription,
+        },
         sameAs: [
-          "https://github.com/Ashish-Dhankecha",
-          "https://www.linkedin.com/in/ashish-dhankecha",
+          PERSON.contact.github,
+          PERSON.contact.linkedin,
+          siteConfig.labUrl,
           "https://twitter.com/Ashishdhankecha",
         ],
         address: {
@@ -35,7 +42,7 @@ export function PersonAndWebSiteJsonLd() {
         },
         alumniOf: {
           "@type": "CollegeOrUniversity",
-          name: "SSASIT Surat · Gujarat Technological University",
+          name: PERSON.education.institution,
           address: {
             "@type": "PostalAddress",
             addressLocality: "Surat",
@@ -47,14 +54,13 @@ export function PersonAndWebSiteJsonLd() {
           "Cognitive AI Operating Systems",
           "Autonomous Agent Architectures",
           "Sovereign Local SLM Inference",
-          "llama.cpp Quantization & Memory Layouts",
-          "PyTorch Deep Learning & Attention Kernels",
+          "llama.cpp Quantization & GGUF",
+          "PyTorch",
           "Python Strict Typing & AST Invariants",
-          "Sub-2B and 7B Small Language Models (SLMs)",
+          "Next.js & TypeScript Full-Stack Engineering",
           "Air-Gapped Docker Sandboxing",
           "PostgreSQL & pgvector Hybrid Search",
           "SQLite Write-Ahead Logging (WAL)",
-          "Multi-Agent Swarm Evaluation",
           "Deterministic State Machine Design",
         ],
       },
@@ -74,7 +80,7 @@ export function PersonAndWebSiteJsonLd() {
         "@type": "ProfilePage",
         "@id": `${siteConfig.url}/#profile`,
         url: siteConfig.url,
-        name: "Ashish Dhankecha — Portfolio & Empirical Systems Lab",
+        name: siteConfig.title,
         isPartOf: {
           "@id": `${siteConfig.url}/#website`,
         },
@@ -84,6 +90,28 @@ export function PersonAndWebSiteJsonLd() {
         mainEntity: {
           "@id": `${siteConfig.url}/#person`,
         },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${siteConfig.url}/#selected-work`,
+        name: "Selected Systems & Projects by Ashish Dhankecha",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Ashish Labs",
+            url: siteConfig.labUrl,
+            description:
+              "Empirical AI and systems engineering lab publishing 62+ verified engineering notes, ADRs, and post-mortems across ÆON, Leo, and VANI.",
+          },
+          ...PROJECTS.map((project, idx) => ({
+            "@type": "ListItem",
+            position: idx + 2,
+            name: project.title,
+            url: project.liveUrl,
+            description: project.summary,
+          })),
+        ],
       },
     ],
   };
@@ -98,8 +126,8 @@ export function PersonAndWebSiteJsonLd() {
 
 /**
  * FAQ Schema for AI Answer Engine Optimization (AEO).
- * Answers the most frequent queries AI search engines (Perplexity, ChatGPT, Claude)
- * receive regarding Ashish Dhankecha, his systems, and his lab experiments.
+ * Answers common queries AI search engines receive about Ashish Dhankecha,
+ * Ashish Labs, his shipped systems, engineering process, and availability.
  */
 export function FaqJsonLd() {
   const faqSchema = {
@@ -111,7 +139,7 @@ export function FaqJsonLd() {
         name: "Who is Ashish Dhankecha?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Ashish Dhankecha is an AI Developer and Systems Builder based in Surat, Gujarat, India. He specializes in cognitive runtimes, sovereign local SLM inference, autonomous agent state machines, and empirical systems engineering.",
+          text: "Ashish Dhankecha is an AI Developer, Systems Builder, and Computer Engineering student (SSASIT Surat, 2024–2028) based in Surat, Gujarat, India. Through Ashish Labs, he builds local SLM runtimes, autonomous agent architectures, and full-stack Next.js and TypeScript software.",
         },
       },
       {
@@ -119,23 +147,31 @@ export function FaqJsonLd() {
         name: "What is Ashish Labs?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Ashish Labs (accessible at /labs) is Ashish Dhankecha's empirical research lab documenting 24 reproducible engineering experiments across local SLM inference benchmarks, chaos testing, cognitive memory architectures, container sandboxing, and edge intelligence. Every experiment includes verifiable reproduction CLI commands, failure mode audits, and raw execution logs.",
+          text: "Ashish Labs (https://lab.ashishdhankecha.com) is Ashish Dhankecha's independent AI systems and software engineering lab. It publishes 62+ verified engineering notes, architectural decision records (ADRs), latency benchmarks, and failure post-mortems across ÆON, Leo, and VANI.",
         },
       },
       {
         "@type": "Question",
-        name: "What flagship projects has Ashish Dhankecha built?",
+        name: "What flagship systems has Ashish Dhankecha built?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Ashish Dhankecha is the architect behind ÆON, an autonomous personal cognitive operating system featuring a 28-package uv workspace with zero circular dependencies, episodic memory gatekeepers, and sovereign offline SLM inference. He also engineered the SIH26117 air-gapped on-premise industrial AI compliance workbench.",
+          text: "Ashish Dhankecha architected ÆON Cognitive OS (https://lab.ashishdhankecha.com/aeon), a 28-package acyclic Python AI operating system with SQLite WAL episodic memory and 5.4s local llama.cpp turn latency, and SIH26117 Sovereign Workbench (https://lab.ashishdhankecha.com/sih), an air-gapped on-premise compliance workbench running local Qwen SLMs and pgvector inside Docker sandboxes with zero external network egress.",
         },
       },
       {
         "@type": "Question",
-        name: "What is Ashish Dhankecha's technology toolkit?",
+        name: "How does Ashish Dhankecha approach engineering?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "His primary everyday toolkit includes llama.cpp (quantized local inference and GGUF layouts), PyTorch, Python with strict AST validation, Docker sandboxes, PostgreSQL with pgvector, SQLite in WAL mode, uv modern Python tooling, Linux (Ubuntu/Arch), and local SLMs (Qwen 2.5, Llama 3).",
+          text: "He follows a 6-step engineering loop: Understand (first-principles constraints), Learn (master required tools rapidly), Architect (explicit subsystem boundaries and ADRs), Build (strictly typed modular code), Test (empirical stress tests and latency benchmarks), and Improve (eliminate vacuous successes and patch root causes).",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What is Ashish Dhankecha's tech stack?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "His stack spans Python, TypeScript, Next.js, React, Tailwind CSS, PyTorch, llama.cpp, FastAPI, Node.js, PostgreSQL, SQLite, Docker, Linux, Rust, C++, Redis, GraphQL, Prisma, uv, Pydantic, Hugging Face, Ollama, and Cloudflare.",
         },
       },
       {
@@ -143,7 +179,7 @@ export function FaqJsonLd() {
         name: "How can I contact Ashish Dhankecha?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "You can reach Ashish directly via email at ashishdhankecha256@gmail.com, on GitHub at github.com/Ashish-Dhankecha, or on LinkedIn at linkedin.com/in/ashish-dhankecha.",
+          text: "You can reach Ashish Dhankecha via email at ashishdhankecha256@gmail.com, on GitHub at https://github.com/Ashish-Dhankecha, or on LinkedIn at https://www.linkedin.com/in/ashish-dhankecha. He is available for freelance engineering and software roles.",
         },
       },
     ],
