@@ -1,6 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { getAllLabPieces, getLabPieceBySlug, getRelatedPieces } from "@/lib/lab";
 import { siteConfig } from "@/config/site";
@@ -68,9 +68,9 @@ export default async function BlogPostPage({ params }: Props) {
     notFound();
   }
 
-  // Automatically 307/308 redirect legacy slugs (e.g. *-ashi) to canonical *-aeon
+  // Automatically 308 permanent redirect legacy slugs (e.g. *-ashi) to canonical *-aeon
   if (piece.slug !== slug) {
-    redirect(`/blog/${piece.slug}`);
+    permanentRedirect(`/blog/${piece.slug}`);
   }
 
   const { sameProject, broaderLab } = getRelatedPieces(piece, 2);

@@ -160,64 +160,137 @@ const CATEGORY_GROUPS = {
   "BUILD_LOG": "Build Logs",
 };
 
+function unescapeDoubleQuoted(str) {
+  return str
+    .replace(/\\\n[ \t]*/g, "")
+    .replace(/\n[ \t]*/g, " ")
+    .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+    .replace(/\\n/g, "\n")
+    .replace(/\\r/g, "\r")
+    .replace(/\\t/g, "\t")
+    .replace(/\\ /g, " ")
+    .replace(/\\"/g, '"')
+    .replace(/\\\\/g, "\\");
+}
+
+function unescapeSingleQuoted(str) {
+  return str
+    .replace(/\n[ \t]*/g, " ")
+    .replace(/''/g, "'");
+}
+
+function findClosingSingleQuote(str, startIdx) {
+  for (let i = startIdx; i < str.length; i++) {
+    if (str[i] === "'") {
+      if (str[i + 1] === "'") {
+        i++;
+        continue;
+      }
+      return i;
+    }
+  }
+  return -1;
+}
+
+function findClosingDoubleQuote(str, startIdx) {
+  for (let i = startIdx; i < str.length; i++) {
+    if (str[i] === "\\") {
+      i++;
+      continue;
+    }
+    if (str[i] === '"') {
+      return i;
+    }
+  }
+  return -1;
+}
+
 function parseYamlFrontmatter(raw) {
   const result = {};
-  const lines = raw.split("\n");
+  const lines = raw.replace(/\r\n/g, "\n").split("\n");
   let currentKey = null;
   let inArray = false;
 
-  for (let line of lines) {
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith("#")) continue;
 
-    // Check for array item
     if (trimmed.startsWith("- ") && currentKey && inArray) {
       let item = trimmed.slice(2).trim();
-      if ((item.startsWith('"') && item.endsWith('"')) || (item.startsWith("'") && item.endsWith("'"))) {
-        item = item.slice(1, -1);
+      if (item.startsWith("'") && item.endsWith("'") && item.length >= 2) {
+        item = unescapeSingleQuoted(item.slice(1, -1));
+      } else if (item.startsWith('"') && item.endsWith('"') && item.length >= 2) {
+        item = unescapeDoubleQuoted(item.slice(1, -1));
       }
       result[currentKey].push(item);
       continue;
     }
 
-    // Check for key-value
+    if (/^\s/.test(line)) continue;
+
     const colonIdx = line.indexOf(":");
-    if (colonIdx !== -1) {
-      const key = line.slice(0, colonIdx).trim();
-      let val = line.slice(colonIdx + 1).trim();
+    if (colonIdx === -1) continue;
 
-      if (val === "" || val === "[]") {
-        currentKey = key;
-        inArray = true;
-        result[key] = [];
-      } else {
-        inArray = false;
-        currentKey = key;
+    const key = line.slice(0, colonIdx).trim();
+    let val = line.slice(colonIdx + 1).trim();
+    currentKey = key;
 
-        if (val.startsWith("[") && val.endsWith("]")) {
-          // Inline array like [foo, bar]
-          result[key] = val
-            .slice(1, -1)
-            .split(",")
-            .map((s) => s.trim().replace(/^['"]|['"]$/g, ""))
-            .filter(Boolean);
-        } else if (val.toLowerCase() === "true") {
-          result[key] = true;
-        } else if (val.toLowerCase() === "false") {
-          result[key] = false;
-        } else if (!isNaN(val) && val !== "") {
-          result[key] = Number(val);
-        } else {
-          if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-            val = val.slice(1, -1);
-          }
-          result[key] = val;
-        }
+    if (val === "" || val === "[]") {
+      inArray = true;
+      result[key] = [];
+      continue;
+    }
+
+    inArray = false;
+
+    if (val.startsWith("'")) {
+      let buf = val;
+      let endIdx = findClosingSingleQuote(buf, 1);
+      while (endIdx === -1 && i + 1 < lines.length) {
+        i++;
+        buf += "\n" + lines[i];
+        endIdx = findClosingSingleQuote(buf, 1);
       }
+      result[key] = endIdx !== -1 ? unescapeSingleQuoted(buf.slice(1, endIdx)) : buf.slice(1);
+    } else if (val.startsWith('"')) {
+      let buf = val;
+      let endIdx = findClosingDoubleQuote(buf, 1);
+      while (endIdx === -1 && i + 1 < lines.length) {
+        i++;
+        buf += "\n" + lines[i];
+        endIdx = findClosingDoubleQuote(buf, 1);
+      }
+      result[key] = endIdx !== -1 ? unescapeDoubleQuoted(buf.slice(1, endIdx)) : buf.slice(1);
+    } else if (val.startsWith("[") && val.endsWith("]")) {
+      result[key] = val
+        .slice(1, -1)
+        .split(",")
+        .map((s) => s.trim().replace(/^['"]|['"]$/g, ""))
+        .filter(Boolean);
+    } else if (val.toLowerCase() === "true") {
+      result[key] = true;
+    } else if (val.toLowerCase() === "false") {
+      result[key] = false;
+    } else if (!isNaN(val) && val !== "") {
+      result[key] = Number(val);
+    } else {
+      result[key] = val;
     }
   }
 
   return result;
+}
+
+function parseFrontmatter(content) {
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!match) {
+    return null;
+  }
+  return {
+    data: parseYamlFrontmatter(match[1]),
+    content: match[2].trim(),
+  };
 }
 
 function cleanMarkdownText(text) {
@@ -316,18 +389,16 @@ function ingestAll() {
         continue;
       }
 
-      const parts = content.split("---");
-      if (parts.length < 3) {
-        console.log(`[!] Warning: Malformed frontmatter in ${basename}. Skipping.`);
-        continue;
-      }
-
-      const frontmatterRaw = parts[1];
-      const bodyRaw = parts.slice(2).join("---").trim();
-
       let fm;
+      let bodyRaw;
       try {
-        fm = parseYamlFrontmatter(frontmatterRaw);
+        const parsed = parseFrontmatter(content);
+        if (!parsed) {
+          console.log(`[!] Warning: Malformed frontmatter in ${basename}. Skipping.`);
+          continue;
+        }
+        fm = parsed.data;
+        bodyRaw = parsed.content;
       } catch (e) {
         console.log(`[!] YAML Error in ${basename}: ${e.message}`);
         continue;
@@ -357,7 +428,12 @@ function ingestAll() {
 
       const status = fm.status || "Published";
       const dateVal = fm.date;
-      const dateStr = dateVal !== undefined && dateVal !== null ? String(dateVal).trim() : null;
+      const dateStr =
+        dateVal instanceof Date
+          ? dateVal.toISOString().slice(0, 10)
+          : dateVal !== undefined && dateVal !== null
+            ? String(dateVal).trim()
+            : null;
       const topics = Array.isArray(fm.topics) ? fm.topics : [];
       const evidenceLevel = String(fm.evidence_level || "high").trim().toLowerCase();
       const publishable = fm.publishable !== undefined ? Boolean(fm.publishable) : true;

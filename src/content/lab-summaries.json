@@ -876,7 +876,7 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-02T17:23:19.846Z"
+    "generated_at": "2026-12-04T12:54:54.419Z"
   },
   "projects": [
     {
@@ -1235,7 +1235,7 @@
       "content_type": "POST_MORTEM",
       "content_type_display": "Post-Mortem",
       "category_group": "Post-Mortems",
-      "status": "Partial \\u2014 fixes applied, score moved to 6/10 as of Part 2 Final",
+      "status": "Partial — fixes applied, score moved to 6/10 as of Part 2 Final",
       "date": "2026-08-11",
       "topics": [
         "cognitive-systems",
@@ -1297,13 +1297,13 @@
     {
       "slug": "no-action-failure-investigation-aeon",
       "order": 4,
-      "title": "Qwen2.5-1.5B''s No-Action Ceiling: When Prompt Engineering Stops Working",
+      "title": "Qwen2.5-1.5B's No-Action Ceiling: When Prompt Engineering Stops Working",
       "project": "ÆON",
       "project_slug": "aeon",
       "content_type": "EXPERIMENT",
       "content_type_display": "Experiment",
       "category_group": "Experiments",
-      "status": "Completed \\u2014 Recommendation: Option B (execution safeguard)",
+      "status": "Completed — Recommendation: Option B (execution safeguard)",
       "date": "2026-08-08",
       "topics": [
         "llm-evaluation",
@@ -1336,7 +1336,7 @@
       "content_type": "DEBUGGING_DISCOVERY",
       "content_type_display": "Debugging Discovery",
       "category_group": "Debugging",
-      "status": "Completed \\u2014 bugs fixed, numbers corrected",
+      "status": "Completed — bugs fixed, numbers corrected",
       "date": "2026-08-07",
       "topics": [
         "benchmark-design",
@@ -1396,13 +1396,13 @@
     {
       "slug": "benchmark-hang-monitoring-gap-aeon",
       "order": 7,
-      "title": "The 12-Hour Benchmark Hang That Wasn''t: Monitoring vs. Work",
+      "title": "The 12-Hour Benchmark Hang That Wasn't: Monitoring vs. Work",
       "project": "ÆON",
       "project_slug": "aeon",
       "content_type": "DEBUGGING_DISCOVERY",
       "content_type_display": "Debugging Discovery",
       "category_group": "Debugging",
-      "status": "Closed \\u2014 progress logging added",
+      "status": "Closed — progress logging added",
       "date": "2026-08-06",
       "topics": [
         "process-supervision",
@@ -1588,13 +1588,13 @@
     {
       "slug": "learning-amplifying-noise-aeon",
       "order": 13,
-      "title": "'Learning Made Judgment Worse: Strength Reinforcement Promoted a Benchmark",
+      "title": "Learning Made Judgment Worse: Strength Reinforcement Promoted a Benchmark Fixture",
       "project": "ÆON",
       "project_slug": "aeon",
       "content_type": "DEBUGGING_DISCOVERY",
       "content_type_display": "Debugging Discovery",
       "category_group": "Debugging",
-      "status": "Identified \\u2014 remediation in progress",
+      "status": "Identified — remediation in progress",
       "date": "2026-08-11",
       "topics": [
         "machine-learning",
@@ -1621,7 +1621,7 @@
     {
       "slug": "world-perception-on-turn-path-design-aeon",
       "order": 14,
-      "title": "'World Perception at 24 Microseconds: Designing an LLM-Free Ambient Awareness",
+      "title": "World Perception at 24 Microseconds: Designing an LLM-Free Ambient Awareness Layer",
       "project": "ÆON",
       "project_slug": "aeon",
       "content_type": "TECHNICAL_DESIGN",
@@ -1655,7 +1655,7 @@
     {
       "slug": "latency-reduction-32s-to-5s-aeon",
       "order": 15,
-      "title": "'From 32 Seconds to 5.4 Seconds: Tracing and Eliminating Latency in a 28-Package",
+      "title": "From 32 Seconds to 5.4 Seconds: Tracing and Eliminating Latency in a 28-Package LLM System",
       "project": "ÆON",
       "project_slug": "aeon",
       "content_type": "EXPERIMENT",
@@ -1688,7 +1688,7 @@
     {
       "slug": "litellm-hidden-fastapi-dependency-aeon",
       "order": 16,
-      "title": "'litellm''s Undeclared fastapi Dependency: A Hidden Import That Broke Tool",
+      "title": "litellm's Undeclared fastapi Dependency: A Hidden Import That Broke Tool Calling",
       "project": "ÆON",
       "project_slug": "aeon",
       "content_type": "DEBUGGING_DISCOVERY",
@@ -1720,7 +1720,7 @@
     {
       "slug": "m5-voice-bugs-only-visible-live-aeon",
       "order": 17,
-      "title": "'SPACE BAR Does Nothing: Four Real Bugs Found Only by Actually Running the",
+      "title": "SPACE BAR Does Nothing: Four Real Bugs Found Only by Actually Running the Product",
       "project": "ÆON",
       "project_slug": "aeon",
       "content_type": "POST_MORTEM",
@@ -2305,7 +2305,7 @@
     {
       "slug": "regression-50-scenarios-fast-path-routing",
       "order": 15,
-      "title": "'50 Regression Scenarios and a 9ms Fast Path: How LEO Validated its Routing",
+      "title": "50 Regression Scenarios and a 9ms Fast Path: How LEO Validated its Routing Pipeline",
       "project": "LEO",
       "project_slug": "leo",
       "content_type": "EXPERIMENT",
@@ -2334,7 +2334,7 @@
     {
       "slug": "architecture-constitution-preventing-drift",
       "order": 16,
-      "title": "Writing an Architecture Constitution: LEO''s Approach to Preventing Drift",
+      "title": "Writing an Architecture Constitution: LEO's Approach to Preventing Drift",
       "project": "LEO",
       "project_slug": "leo",
       "content_type": "ARCHITECTURE_DECISION",
@@ -2523,7 +2523,7 @@
       "content_type": "ARCHITECTURE_DECISION",
       "content_type_display": "Architecture Decision",
       "category_group": "Architecture",
-      "status": "Active \\u2014 Phase 0 completed, Phase 1 in progress",
+      "status": "Active — Phase 0 completed, Phase 1 in progress",
       "date": "2026-07",
       "topics": [
         "cognitive-architecture",
@@ -2551,7 +2551,7 @@
     {
       "slug": "architecture-before-implementation",
       "order": 2,
-      "title": "'Architecture Before Implementation: How Phase 0 Produced No Features and Why",
+      "title": "Architecture Before Implementation: How Phase 0 Produced No Features and Why That Was Correct",
       "project": "VANI",
       "project_slug": "vani",
       "content_type": "ENGINEERING_NOTE",
@@ -2590,7 +2590,7 @@
       "content_type": "ARCHITECTURE_DECISION",
       "content_type_display": "Architecture Decision",
       "category_group": "Architecture",
-      "status": "Decided \\u2014 July 2026",
+      "status": "Decided — July 2026",
       "date": "2026-07",
       "topics": [
         "databases",
@@ -2622,7 +2622,7 @@
       "content_type": "ARCHITECTURE_DECISION",
       "content_type_display": "Architecture Decision",
       "category_group": "Architecture",
-      "status": "Canonical \\u2014 July 2026",
+      "status": "Canonical — July 2026",
       "date": "2026-07",
       "topics": [
         "ai-architecture",
@@ -2650,13 +2650,13 @@
     {
       "slug": "subsystem-layering-pattern",
       "order": 5,
-      "title": "\"The Subsystem Pattern: Foundation \\u2192 Context \\u2192 State Machine \\u2192\\",
+      "title": "The Subsystem Pattern: Foundation → Context → State Machine → Engine → Executor → Orchestrator",
       "project": "VANI",
       "project_slug": "vani",
       "content_type": "ARCHITECTURE_DECISION",
       "content_type_display": "Architecture Decision",
       "category_group": "Architecture",
-      "status": "Established \\u2014 used across all Phase 0 subsystems",
+      "status": "Established — used across all Phase 0 subsystems",
       "date": "2026",
       "topics": [
         "software-architecture",
@@ -2687,7 +2687,7 @@
       "content_type": "ENGINEERING_NOTE",
       "content_type_display": "Engineering Note",
       "category_group": "Engineering Notes",
-      "status": "Implemented \\u2014 Phase 0 certification passed",
+      "status": "Implemented — Phase 0 certification passed",
       "date": "2026",
       "topics": [
         "certification",
@@ -2720,7 +2720,7 @@
       "content_type": "ARCHITECTURE_DECISION",
       "content_type_display": "Architecture Decision",
       "category_group": "Architecture",
-      "status": "Canonical \\u2014 July 2026",
+      "status": "Canonical — July 2026",
       "date": "2026-07",
       "topics": [
         "technology-strategy",
@@ -2754,7 +2754,7 @@
       "content_type": "ARCHITECTURE_DECISION",
       "content_type_display": "Architecture Decision",
       "category_group": "Architecture",
-      "status": "Accepted \\u2014 Phase 1 in progress",
+      "status": "Accepted — Phase 1 in progress",
       "date": "2026",
       "topics": [
         "architectural-decision-records",
@@ -2787,7 +2787,7 @@
       "content_type": "ENGINEERING_NOTE",
       "content_type_display": "Engineering Note",
       "category_group": "Engineering Notes",
-      "status": "Implemented \\u2014 Phase 0",
+      "status": "Implemented — Phase 0",
       "date": "2026",
       "topics": [
         "static-analysis",
@@ -2820,7 +2820,7 @@
       "content_type": "ARCHITECTURE_DECISION",
       "content_type_display": "Architecture Decision",
       "category_group": "Architecture",
-      "status": "Canonical \\u2014 July 2026",
+      "status": "Canonical — July 2026",
       "date": "2026-07",
       "topics": [
         "local-first",
@@ -2853,7 +2853,7 @@
       "content_type": "ENGINEERING_NOTE",
       "content_type_display": "Engineering Note",
       "category_group": "Engineering Notes",
-      "status": "Completed \\u2014 Phase 0",
+      "status": "Completed — Phase 0",
       "date": "2026",
       "topics": [
         "engineering-discipline",
@@ -2883,7 +2883,7 @@
       "content_type": "ENGINEERING_NOTE",
       "content_type_display": "Engineering Note",
       "category_group": "Engineering Notes",
-      "status": "Completed \\u2014 Phase 0",
+      "status": "Completed — Phase 0",
       "date": "2026",
       "topics": [
         "refactoring",
@@ -2908,13 +2908,13 @@
     {
       "slug": "composition-root-pattern",
       "order": 13,
-      "title": "'The Composition Root Pattern: Eliminating Startup Duplication Between Production",
+      "title": "The Composition Root Pattern: Eliminating Startup Duplication Between Production and Certification",
       "project": "VANI",
       "project_slug": "vani",
       "content_type": "ENGINEERING_NOTE",
       "content_type_display": "Engineering Note",
       "category_group": "Engineering Notes",
-      "status": "Completed \\u2014 Phase 0",
+      "status": "Completed — Phase 0",
       "date": "2026",
       "topics": [
         "design-patterns",
@@ -2946,7 +2946,7 @@
       "content_type": "ARCHITECTURE_DECISION",
       "content_type_display": "Architecture Decision",
       "category_group": "Architecture",
-      "status": "Decided \\u2014 July 2026",
+      "status": "Decided — July 2026",
       "date": "2026-07",
       "topics": [
         "langchain",
@@ -2978,7 +2978,7 @@
       "content_type": "ENGINEERING_NOTE",
       "content_type_display": "Engineering Note",
       "category_group": "Engineering Notes",
-      "status": "Active principle \\u2014 enforced from project start",
+      "status": "Active principle — enforced from project start",
       "date": "2026",
       "topics": [
         "engineering-discipline",
@@ -3003,13 +3003,13 @@
     {
       "slug": "governance-hierarchy-documentation",
       "order": 16,
-      "title": "'The Governance Hierarchy: How Documentation Governs Engineering Decisions",
+      "title": "The Governance Hierarchy: How Documentation Governs Engineering Decisions in VANI",
       "project": "VANI",
       "project_slug": "vani",
       "content_type": "SYSTEM_DESIGN",
       "content_type_display": "System Design",
       "category_group": "System Design",
-      "status": "Canonical \\u2014 frozen",
+      "status": "Canonical — frozen",
       "date": "2026",
       "topics": [
         "engineering-governance",
@@ -3041,7 +3041,7 @@
       "content_type": "ARCHITECTURE_DECISION",
       "content_type_display": "Architecture Decision",
       "category_group": "Architecture",
-      "status": "Implemented \\u2014 Phase 0 (Event System)",
+      "status": "Implemented — Phase 0 (Event System)",
       "date": "2026",
       "topics": [
         "event-driven-architecture",
@@ -3073,7 +3073,7 @@
       "content_type": "ARCHITECTURE_DECISION",
       "content_type_display": "Architecture Decision",
       "category_group": "Architecture",
-      "status": "Implemented \\u2014 Phase 0",
+      "status": "Implemented — Phase 0",
       "date": "2026",
       "topics": [
         "runtime-architecture",
@@ -3103,7 +3103,7 @@
       "content_type": "ARCHITECTURE_DECISION",
       "content_type_display": "Architecture Decision",
       "category_group": "Architecture",
-      "status": "Implemented \\u2014 Phase 0",
+      "status": "Implemented — Phase 0",
       "date": "2026",
       "topics": [
         "scheduling",
@@ -3132,7 +3132,7 @@
       "content_type": "ARCHITECTURE_DECISION",
       "content_type_display": "Architecture Decision",
       "category_group": "Architecture",
-      "status": "Implemented \\u2014 Phase 0",
+      "status": "Implemented — Phase 0",
       "date": "2026",
       "topics": [
         "operating-systems",
@@ -3162,7 +3162,7 @@
       "content_type": "SYSTEM_DESIGN",
       "content_type_display": "System Design",
       "category_group": "System Design",
-      "status": "Frozen \\u2014 Design Standards",
+      "status": "Frozen — Design Standards",
       "date": "2026",
       "topics": [
         "ui-design",

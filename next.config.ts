@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
-const LAB_URL = process.env.NEXT_PUBLIC_LAB_URL || "https://labs.ashishdhankecha.com";
+const LAB_URL = process.env.NEXT_PUBLIC_LAB_URL || "https://lab.ashishdhankecha.com";
 
 const securityHeaders = [
   {
@@ -73,8 +73,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/projects/:slug",
-        destination: `${LAB_URL}/:slug`,
+        source: "/projects/:path*",
+        destination: `${LAB_URL}/:path*`,
         permanent: true,
       },
       {
@@ -83,8 +83,28 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/lab/:project/:slug([a-z0-9-]+)-ashi",
+        destination: "/blog/:slug-aeon",
+        permanent: true,
+      },
+      {
         source: "/lab/:project/:slug",
         destination: "/blog/:slug",
+        permanent: true,
+      },
+      {
+        source: "/blog/:project/:slug([a-z0-9-]+)-ashi",
+        destination: "/blog/:slug-aeon",
+        permanent: true,
+      },
+      {
+        source: "/blog/:project/:slug",
+        destination: "/blog/:slug",
+        permanent: true,
+      },
+      {
+        source: "/blog/:slug([a-z0-9-]+)-ashi",
+        destination: "/blog/:slug-aeon",
         permanent: true,
       },
       {
