@@ -131,7 +131,7 @@ export function FaqJsonLd() {
         name: "What flagship systems has Ashish Dhankecha built?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Ashish Dhankecha architected ÆON Cognitive OS, a 28-package acyclic Python AI operating system with SQLite WAL episodic memory and 5.4s local llama.cpp turn latency, and SIH26117 Sovereign Workbench, an air-gapped on-premise compliance workbench running local Qwen SLMs and pgvector inside Docker sandboxes with zero external network egress.",
+          text: "Ashish Dhankecha architected ÆON Cognitive OS, a 24-package acyclic Python cognitive operating system with a hash-chained PostgreSQL event ledger, Ed25519 constitution, bwrap-confined coding engine, and local BAAI/bge-base-en-v1.5 embeddings, and SIH26117 Sovereign Workbench, an air-gapped on-premise compliance workbench running local Qwen SLMs and pgvector inside Docker sandboxes with zero external network egress.",
         },
       },
       {

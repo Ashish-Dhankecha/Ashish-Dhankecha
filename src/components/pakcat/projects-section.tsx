@@ -48,15 +48,15 @@ export function ProjectsSection() {
                       <span className="h-2.5 w-2.5 rounded-full bg-[#059669]" />
                       <span className="font-bold text-white text-[11px]">aeon.kernel --status</span>
                     </div>
-                    <span className="text-[10px] text-[#059669] font-bold">28 PACKAGES</span>
+                    <span className="text-[10px] text-[#059669] font-bold">24 PACKAGES</span>
                   </div>
                   <div className="space-y-1.5 text-neutral-300">
-                    <p className="text-[#059669] font-semibold">✓ 28 packages acyclic (0 cycles)</p>
-                    <p className="text-neutral-200">✓ llama.cpp Q4_K_M SLM loaded</p>
-                    <p className="text-neutral-200">✓ turn latency: 5.4s (was 32.8s)</p>
-                    <p className="text-neutral-200">✓ memory gatekeeper: 0 leaks</p>
+                    <p className="text-[#059669] font-semibold">✓ 24 packages acyclic (0 cycles)</p>
+                    <p className="text-neutral-200">✓ hash-chained Postgres ledger</p>
+                    <p className="text-neutral-200">✓ unified_turn p50: 1.87s</p>
+                    <p className="text-neutral-200">✓ bwrap S2 sandbox: 0 unauthorized</p>
                     <p className="text-neutral-500 text-[10px] pt-1">
-                      [INV_01] truth boundary verified: PASS
+                      [V3_CERT] 20/20 invariants spot-checked
                     </p>
                   </div>
                 </div>
@@ -69,7 +69,7 @@ export function ProjectsSection() {
                     Flagship Monorepo
                   </span>
                   <span className="font-mono text-xs text-neutral-500 font-medium">
-                    28 Packages · 5.4s Latency
+                    24 Packages · V3 Builder-Verified
                   </span>
                 </div>
 
@@ -78,12 +78,12 @@ export function ProjectsSection() {
                 </h3>
 
                 <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-sans">
-                  A 28-package autonomous AI operating system built from first principles. Features zero-leak episodic memory management, tool sandboxes, and offline quantized SLM inference with strict AST invariant guards. Cut turn latency from 32.8s to 5.4s through systematic benchmarking.
+                  A 24-package acyclic cognitive operating system built from first principles. Features a hash-chained PostgreSQL event ledger, Ed25519 constitution, bwrap-confined coding engine, and local BAAI/bge-base-en-v1.5 embeddings behind a unified /v1 HTTP+SSE gateway.
                 </p>
 
                 {/* Tech Tags */}
                 <div className="flex flex-wrap gap-2 pt-1 font-mono text-xs">
-                  {["Python (Strict)", "llama.cpp", "uv Monorepo", "SQLite (WAL)", "Docker", "PyTorch"].map(
+                  {["Python 3.12", "uv Workspace", "PostgreSQL", "bwrap Sandbox", "llama.cpp", "Docker"].map(
                     (tag) => (
                       <span
                         key={tag}

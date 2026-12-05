@@ -15,7 +15,7 @@ export function BuildEvolutionGraph() {
         </h3>
         <p className="text-sm text-neutral-400 font-sans leading-relaxed max-w-3xl mb-10">
           ÆON did not emerge in a vacuum. It represents the realization of first-principles systems engineering—where
-          rigorous academic foundations crystallized into the 28-package monorepo discipline of ÆON, complemented by rapid hackathon execution.
+          rigorous academic foundations crystallized into the 24-package acyclic monorepo discipline of ÆON, complemented by rapid hackathon execution.
         </p>
 
         {/* Desktop / Tablet Horizontal Lineage & Mobile Vertical Flow */}
@@ -67,7 +67,7 @@ export function BuildEvolutionGraph() {
                     ÆON — Personal Cognitive Operating System
                   </h4>
                   <p className="text-xs text-neutral-400 font-sans mt-1 leading-relaxed">
-                    The active culmination: 28-package uv monorepo, local llama.cpp SLM inference (5.4s latency), append-only event ledger, empirical behavioral testing, and verified truth boundaries.
+                    The active culmination: 24-package acyclic uv monorepo, hash-chained PostgreSQL event ledger, Ed25519 constitution, bwrap-confined coding engine, and local-first embeddings.
                   </p>
                 </Link>
               </div>

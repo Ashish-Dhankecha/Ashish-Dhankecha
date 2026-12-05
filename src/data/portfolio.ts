@@ -90,8 +90,8 @@ export const PROJECTS: PortfolioProject[] = [
     repoLabel: "GitHub",
     featured: true,
     summary:
-      "A 28-package autonomous AI operating system built from first principles with zero circular dependencies. Combines episodic memory gatekeepers, sandboxed tool execution, and quantized local SLM inference with strict AST invariant checks.",
-    role: "Sole Architect & Systems Engineer — Designed the 28-package uv workspace, memory gatekeeper, and eval harness.",
+      "A 24-package acyclic cognitive operating system built from first principles with a hash-chained PostgreSQL event ledger, Ed25519 constitution, bwrap-confined coding engine, and local BAAI/bge-base-en-v1.5 embeddings.",
+    role: "Sole Architect & Systems Engineer — Designed the 24-package uv workspace, Authority Kernel, and V3 certification suite.",
     schematic: [
       {
         stage: "Edge",
