@@ -124,13 +124,13 @@ export function BackgroundSection() {
             <div className="spatial-glass rounded-3xl p-6 space-y-5">
               <div>
                 <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#10b981]">
-                  - Studio Practice
+                  - Engineering Practice
                 </span>
                 <h3 className="mt-2 font-sans text-xl font-bold text-zinc-50">
-                  {PERSON.brandName}
+                  {PERSON.practiceTitle}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-zinc-300">
-                  {PERSON.brandDescription}. Delivering production web software
+                  {PERSON.practiceSummary}. Delivering production web software
                   and local-first AI runtimes with measurable reliability.
                 </p>
               </div>
@@ -229,17 +229,17 @@ export function BackgroundSection() {
           </div>
         </article>
 
-        {/* Studio Practice (5 cols) */}
+        {/* Engineering Practice (5 cols) */}
         <article className="spatial-glass md:col-span-5 rounded-3xl p-7">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#10b981]">
             <Terminal className="h-4 w-4" aria-hidden="true" />
-            <span>Studio Practice</span>
+            <span>Engineering Practice</span>
           </span>
           <h3 className="mt-4 font-sans text-xl font-bold text-zinc-50">
-            {PERSON.brandName}
+            {PERSON.practiceTitle}
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-            {PERSON.brandDescription}. Every client and open-source build is
+            {PERSON.practiceSummary}. Every client and open-source build is
             shipped with strict TypeScript or Python typing, automated checks,
             and clean operational handoff.
           </p>

@@ -31,9 +31,6 @@ export function Navbar() {
             <span className="font-sans text-sm font-semibold tracking-tight text-zinc-50">
               {PERSON.fullName}
             </span>
-            <span className="hidden sm:inline font-mono text-[11px] text-zinc-400">
-              · {PERSON.brandName}
-            </span>
           </div>
         </Link>
 

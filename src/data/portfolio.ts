@@ -16,7 +16,7 @@ export interface PortfolioProject {
   title: string;
   classification: ProjectClassification;
   badgeLabel?: string;
-  liveUrl: string;
+  liveUrl?: string | null;
   previewImage: string;
   repoUrl: string | null;
   repoLabel: string;
@@ -46,12 +46,12 @@ export interface StackItem {
 export const PERSON = {
   fullName: "Ashish Dhankecha",
   monogram: "AD",
-  brandName: "Ashish Labs",
-  brandDescription: "Independent AI Systems & Full-Stack Engineering Lab",
+  practiceTitle: "Systems & AI Engineering",
+  practiceSummary: "Independent AI Systems & Full-Stack Software Builder",
   location: "Surat, Gujarat, India",
   statusBadge: "Computer Engineering Student · Available for Freelance & Roles",
   headline: "Architecting cognitive runtimes & production software from first principles.",
-  bio: "I'm Ashish Dhankecha, a Computer Engineering student and systems builder in Surat. Through Ashish Labs, I design and ship local SLM runtimes, autonomous agent architectures, and full-stack web applications end-to-end — with strict type safety, measured latency, and zero-bloat infrastructure.",
+  bio: "I'm Ashish Dhankecha, a Computer Engineering student and systems builder in Surat. I design and ship local SLM runtimes, autonomous agent architectures, and full-stack web applications end-to-end — with strict type safety, measured latency, and zero-bloat infrastructure.",
   education: {
     degree: "Bachelor of Engineering in Computer Engineering",
     institution: "SSASIT, Surat · Gujarat Technological University",
@@ -69,14 +69,13 @@ export const PERSON = {
     role: "Systems Architect & Technical Writer",
     startDate: "2024 — Present",
     summary:
-      "Documenting post-mortems, architectural decision records, and air-gapped AI prototypes openly across Ashish Labs and Smart India Hackathon sprints.",
+      "Documenting post-mortems, architectural decision records, and air-gapped AI prototypes openly across open-source repositories and Smart India Hackathon sprints.",
     verificationUrl: "https://github.com/Ashish-Dhankecha",
   },
   contact: {
     email: "ashishdhankecha256@gmail.com",
     github: "https://github.com/Ashish-Dhankecha",
     linkedin: "https://www.linkedin.com/in/ashish-dhankecha",
-    labs: "https://lab.ashishdhankecha.com",
   },
 };
 
@@ -85,7 +84,7 @@ export const PROJECTS: PortfolioProject[] = [
     id: "aeon-cognitive-os",
     title: "ÆON Cognitive OS",
     classification: "Open-Source",
-    liveUrl: "https://lab.ashishdhankecha.com/aeon",
+    liveUrl: "/projects/aeon",
     previewImage: "/previews/aeon.png",
     repoUrl: "https://github.com/Ashish-Dhankecha",
     repoLabel: "GitHub",
@@ -140,7 +139,7 @@ export const PROJECTS: PortfolioProject[] = [
     id: "sih26117-workbench",
     title: "SIH26117 Sovereign Workbench",
     classification: "Prototype",
-    liveUrl: "https://lab.ashishdhankecha.com/sih",
+    liveUrl: "/projects/sih",
     previewImage: "/previews/sih.png",
     repoUrl: null,
     repoLabel: "Private Sprint Repo",

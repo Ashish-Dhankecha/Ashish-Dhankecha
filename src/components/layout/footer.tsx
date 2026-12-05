@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
 
 export function Footer() {
   const [localTime, setLocalTime] = useState("");
@@ -91,9 +90,7 @@ export function Footer() {
                 { label: "Writing", href: "/#writing" },
                 { label: "Education", href: "/#education" },
                 { label: "Contact", href: "/#contact" },
-                { label: "Blog ↗", href: `${siteConfig.labUrl}/blog`, external: true },
-                { label: "Labs ↗", href: siteConfig.labUrl, external: true },
-              ].map((item) => (
+              ].map((item: { label: string; href: string; external?: boolean }) => (
                 <li key={item.label}>
                   {item.external ? (
                     <a

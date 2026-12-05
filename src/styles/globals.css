@@ -83,12 +83,28 @@
 }
 
 /* Raised Extruded Neumorphic Card (#292D32 + #1e2126 / #30343A) */
-.spatial-glass {
+.spatial-glass,
+.glass-card {
   background: #292d32;
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.04);
   box-shadow:
     12px 12px 24px var(--neu-dark),
     -12px -12px 24px var(--neu-light);
+}
+
+.section-container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 72rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .section-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
 }
 
 /* Floating Neumorphic Capsule Navbar */

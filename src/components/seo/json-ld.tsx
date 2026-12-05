@@ -1,6 +1,7 @@
 import React from "react";
 import { siteConfig } from "@/config/site";
 import { PERSON, PROJECTS } from "@/data/portfolio";
+import { ProjectCaseStudy } from "@/types/project-case-study";
 
 /**
  * Global Person, WebSite, ProfilePage, and Featured Systems JSON-LD Schema.org graph.
@@ -22,16 +23,9 @@ export function PersonAndWebSiteJsonLd() {
         url: siteConfig.url,
         image: `${siteConfig.url}/opengraph-image`,
         email: `mailto:${PERSON.contact.email}`,
-        worksFor: {
-          "@type": "Organization",
-          name: PERSON.brandName,
-          url: siteConfig.labUrl,
-          description: PERSON.brandDescription,
-        },
         sameAs: [
           PERSON.contact.github,
           PERSON.contact.linkedin,
-          siteConfig.labUrl,
           "https://twitter.com/Ashishdhankecha",
         ],
         address: {
@@ -95,23 +89,13 @@ export function PersonAndWebSiteJsonLd() {
         "@type": "ItemList",
         "@id": `${siteConfig.url}/#selected-work`,
         name: "Selected Systems & Projects by Ashish Dhankecha",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Ashish Labs",
-            url: siteConfig.labUrl,
-            description:
-              "Empirical AI and systems engineering lab publishing 62+ verified engineering notes, ADRs, and post-mortems across ÆON, Leo, and VANI.",
-          },
-          ...PROJECTS.map((project, idx) => ({
-            "@type": "ListItem",
-            position: idx + 2,
-            name: project.title,
-            url: project.liveUrl,
-            description: project.summary,
-          })),
-        ],
+        itemListElement: PROJECTS.map((project, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: project.title,
+          url: project.liveUrl || project.repoUrl || `${siteConfig.url}/#work`,
+          description: project.summary,
+        })),
       },
     ],
   };
@@ -127,7 +111,7 @@ export function PersonAndWebSiteJsonLd() {
 /**
  * FAQ Schema for AI Answer Engine Optimization (AEO).
  * Answers common queries AI search engines receive about Ashish Dhankecha,
- * Ashish Labs, his shipped systems, engineering process, and availability.
+ * his shipped systems, engineering process, and availability.
  */
 export function FaqJsonLd() {
   const faqSchema = {
@@ -139,15 +123,7 @@ export function FaqJsonLd() {
         name: "Who is Ashish Dhankecha?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Ashish Dhankecha is an AI Developer, Systems Builder, and Computer Engineering student (SSASIT Surat, 2024–2028) based in Surat, Gujarat, India. Through Ashish Labs, he builds local SLM runtimes, autonomous agent architectures, and full-stack Next.js and TypeScript software.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is Ashish Labs?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Ashish Labs (https://lab.ashishdhankecha.com) is Ashish Dhankecha's independent AI systems and software engineering lab. It publishes 62+ verified engineering notes, architectural decision records (ADRs), latency benchmarks, and failure post-mortems across ÆON, Leo, and VANI.",
+          text: "Ashish Dhankecha is an AI Developer, Systems Builder, and Computer Engineering student (SSASIT Surat, 2024–2028) based in Surat, Gujarat, India. He builds local SLM runtimes, autonomous agent architectures, and full-stack Next.js and TypeScript software.",
         },
       },
       {
@@ -155,7 +131,7 @@ export function FaqJsonLd() {
         name: "What flagship systems has Ashish Dhankecha built?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Ashish Dhankecha architected ÆON Cognitive OS (https://lab.ashishdhankecha.com/aeon), a 28-package acyclic Python AI operating system with SQLite WAL episodic memory and 5.4s local llama.cpp turn latency, and SIH26117 Sovereign Workbench (https://lab.ashishdhankecha.com/sih), an air-gapped on-premise compliance workbench running local Qwen SLMs and pgvector inside Docker sandboxes with zero external network egress.",
+          text: "Ashish Dhankecha architected ÆON Cognitive OS, a 28-package acyclic Python AI operating system with SQLite WAL episodic memory and 5.4s local llama.cpp turn latency, and SIH26117 Sovereign Workbench, an air-gapped on-premise compliance workbench running local Qwen SLMs and pgvector inside Docker sandboxes with zero external network egress.",
         },
       },
       {
@@ -189,6 +165,33 @@ export function FaqJsonLd() {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+    />
+  );
+}
+
+/**
+ * SoftwareApplication JSON-LD for project case studies at /projects/[slug]
+ */
+export function ProjectJsonLd({ project }: { project: ProjectCaseStudy }) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: project.title,
+    headline: project.tagline,
+    description: project.summary,
+    url: `${siteConfig.url}/projects/${project.slug}`,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Linux",
+    author: {
+      "@id": `${siteConfig.url}/#person`,
+    },
+    featureList: project.verification?.metrics?.map((m) => `${m.label}: ${m.value}`) || [],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
   );
 }

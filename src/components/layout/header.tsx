@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { siteConfig } from "@/config/site";
 
 const NAV_LINKS = [
   { id: "about", label: "About", href: "/#about" },
@@ -108,23 +107,6 @@ export function Header() {
         {/* Right: Technical action badges */}
         <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs">
           <a
-            href={siteConfig.labUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-neutral-900 bg-[#f3ede2] border border-[#e8dfd1] hover:border-[#d9ccb9] px-3 py-1.5 rounded-md flex items-center gap-1.5 transition-all"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#059669] animate-pulse" />
-            <span>Labs [24]</span>
-          </a>
-
-          <Link
-            href={`${siteConfig.labUrl}/blog`}
-            className="hidden sm:inline-flex text-neutral-600 hover:text-neutral-900 px-2 py-1.5 transition-colors"
-          >
-            Blog ↗
-          </Link>
-
-          <a
             href="https://github.com/Ashish-Dhankecha"
             target="_blank"
             rel="noopener noreferrer"
@@ -177,26 +159,6 @@ export function Header() {
               <span className="text-neutral-400">→</span>
             </Link>
           ))}
-
-          <div className="pt-2 border-t border-[#e8dfd1] flex items-center justify-between gap-2 mt-1">
-            <a
-              href={siteConfig.labUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-1.5 rounded-md bg-[#f3ede2] border border-[#e8dfd1] text-neutral-900 flex items-center gap-1.5"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
-              <span>Labs [24]</span>
-            </a>
-            <Link
-              href={`${siteConfig.labUrl}/blog`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-1.5 rounded-md bg-[#f3ede2] border border-[#e8dfd1] text-neutral-700"
-            >
-              Blog ↗
-            </Link>
-          </div>
         </div>
       )}
     </header>

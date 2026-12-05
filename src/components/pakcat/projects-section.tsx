@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { siteConfig } from "@/config/site";
 
 export function ProjectsSection() {
   return (
@@ -38,15 +37,7 @@ export function ProjectsSection() {
         {/* Projects Showcase Container */}
         <div className="space-y-12 sm:space-y-16">
           {/* Project 1: ÆON Cognitive OS */}
-          <div className="group relative rounded-3xl border border-[#e8dfd1] bg-white p-6 sm:p-10 shadow-md hover:border-[#059669]/60 hover:shadow-lg transition-all duration-300 cursor-pointer">
-            {/* Stretched link so clicking anywhere on the card opens the full project page */}
-            <a
-              href={`${siteConfig.labUrl}/aeon`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute inset-0 z-10 rounded-3xl"
-              aria-label="Open ÆON Cognitive OS project case study"
-            />
+          <div className="group relative rounded-3xl border border-[#e8dfd1] bg-white p-6 sm:p-10 shadow-md hover:border-[#059669]/60 hover:shadow-lg transition-all duration-300">
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Terminal / System Telemetry View */}
@@ -129,15 +120,7 @@ export function ProjectsSection() {
           </div>
 
           {/* Project 2: SIH26117 Sovereign Workbench */}
-          <div className="group relative rounded-3xl border border-[#e8dfd1] bg-white p-6 sm:p-10 shadow-md hover:border-[#059669]/60 hover:shadow-lg transition-all duration-300 cursor-pointer">
-            {/* Stretched link so clicking anywhere on the card opens the full project page */}
-            <a
-              href={`${siteConfig.labUrl}/sih`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute inset-0 z-10 rounded-3xl"
-              aria-label="Open SIH26117 Sovereign Workbench project case study"
-            />
+          <div className="group relative rounded-3xl border border-[#e8dfd1] bg-white p-6 sm:p-10 shadow-md hover:border-[#059669]/60 hover:shadow-lg transition-all duration-300">
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Text & Architecture Details */}
@@ -232,12 +215,12 @@ export function ProjectsSection() {
           </div>
 
           <a
-            href={`${siteConfig.labUrl}#projects`}
+            href="https://github.com/Ashish-Dhankecha"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-mono font-medium px-6 py-2.5 text-sm shadow-xs transition-all shrink-0"
           >
-            <span>Read deep case studies</span>
+            <span>Explore on GitHub</span>
             <span>→</span>
           </a>
         </div>

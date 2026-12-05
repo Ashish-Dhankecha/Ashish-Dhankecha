@@ -31,8 +31,6 @@ const DEFAULT_KEYWORDS = [
   "ÆON OS",
   "ÆON Cognitive OS",
   "SIH26117",
-  "Ashish Labs",
-  "lab.ashishdhankecha.com",
   "Next.js",
   "TypeScript",
   "Full-Stack Engineering",

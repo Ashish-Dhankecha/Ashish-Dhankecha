@@ -64,7 +64,7 @@ export default async function Image() {
                 backgroundColor: "#10b981",
               }}
             />
-            Ashish Labs · Systems &amp; AI Portfolio
+            Systems &amp; AI Portfolio
           </div>
         </div>
 
@@ -102,7 +102,7 @@ export default async function Image() {
               lineHeight: 1.4,
             }}
           >
-            ÆON Cognitive OS · SIH26117 Sovereign Workbench · Ashish Labs (lab.ashishdhankecha.com)
+            ÆON Cognitive OS · SIH26117 Sovereign Workbench · Full-Stack &amp; Local AI
           </p>
         </div>
 

@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
 
 const ROLES = [
   "building cognitive OS kernels",
@@ -87,17 +86,6 @@ export function HeroSection() {
             <span>View My Work</span>
             <span className="text-sm font-semibold">↓</span>
           </Link>
-
-          <a
-            href={siteConfig.labUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-[#e8dfd1] bg-[#f3ede2] hover:bg-[#ece5d8] text-neutral-900 font-mono font-medium px-7 sm:px-8 py-3 text-sm sm:text-base shadow-xs active:translate-y-[1px] transition-all"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
-            <span>Ashish Labs</span>
-            <span className="text-xs text-neutral-500">[24]</span>
-          </a>
         </div>
       </div>
     </section>

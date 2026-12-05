@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import Link from "next/link";
 import { X, ArrowUpRight, Lock } from "lucide-react";
 import { PortfolioProject } from "@/data/portfolio";
 
@@ -188,15 +189,27 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </span>
           )}
 
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="clay-pill-accent inline-flex items-center gap-1.5 rounded-full px-5 py-2 font-mono text-xs font-medium text-white"
-          >
-            <span>Live Site</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          {project.liveUrl &&
+            (project.liveUrl.startsWith("/") ? (
+              <Link
+                href={project.liveUrl}
+                onClick={onClose}
+                className="clay-pill-accent inline-flex items-center gap-1.5 rounded-full px-5 py-2 font-mono text-xs font-medium text-white"
+              >
+                <span>Open Case Study</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            ) : (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="clay-pill-accent inline-flex items-center gap-1.5 rounded-full px-5 py-2 font-mono text-xs font-medium text-white"
+              >
+                <span>Live Site</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ))}
         </div>
       </div>
     </div>

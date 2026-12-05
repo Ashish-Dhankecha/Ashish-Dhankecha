@@ -1,29 +1,21 @@
 # Ashish Dhankecha — AI Developer & Systems Builder
 
-> Portfolio and engineering index of Ashish Dhankecha (Ashish Labs). Specializing in cognitive runtimes, sovereign local SLM inference, autonomous agent architectures, and full-stack Next.js & TypeScript software.
+> Portfolio and engineering index of Ashish Dhankecha. Specializing in cognitive runtimes, sovereign local SLM inference, autonomous agent architectures, and full-stack Next.js & TypeScript software.
 
 ## Canonical Identity
 - **Name:** Ashish Dhankecha
-- **Studio:** Ashish Labs — Independent AI Systems & Full-Stack Engineering Lab
 - **Role:** AI Developer & Systems Builder · Computer Engineering Student (2024–2028)
 - **Education:** Bachelor of Engineering in Computer Engineering, SSASIT, Surat · Gujarat Technological University
 - **Location:** Surat, Gujarat, India
 - **Email:** ashishdhankecha256@gmail.com
 - **Website:** https://www.ashishdhankecha.com
-- **Research Lab:** https://lab.ashishdhankecha.com
 - **GitHub:** https://github.com/Ashish-Dhankecha
 - **LinkedIn:** https://www.linkedin.com/in/ashish-dhankecha
 
-## Ashish Labs (Empirical Research & Engineering)
-- **Live Lab:** https://lab.ashishdhankecha.com
-- **Scope:** 62+ verified engineering notes, architectural decision records (ADRs), latency benchmarks, and failure post-mortems across ÆON, Leo, and VANI, with verbatim reproduction commands and invariant audits.
-
 ## Selected Systems
 - **ÆON Cognitive OS:** A 28-package autonomous AI operating system built from first principles with zero circular dependencies, episodic memory gatekeepers, SQLite WAL persistence, and quantized local llama.cpp inference (5.4s turn latency).
-  - Live Case Study: https://lab.ashishdhankecha.com/aeon
   - Source: https://github.com/Ashish-Dhankecha
 - **SIH26117 Sovereign Workbench:** Confidential on-premise AI developer workbench engineered during a 1-day Smart India Hackathon sprint. Executes local Qwen 2.5 SLMs with pgvector hybrid retrieval inside isolated Docker sandboxes with 0 bytes of external network egress.
-  - Live Case Study: https://lab.ashishdhankecha.com/sih
 
 ## How I Work (6-Step Engineering Loop)
 1. **Understand:** Break the problem down from first principles; define mathematical bounds and constraints.

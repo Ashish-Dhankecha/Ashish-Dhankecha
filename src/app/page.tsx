@@ -2,7 +2,6 @@
 
 import React from "react";
 import { HeroSection } from "@/components/portfolio/hero-section";
-import { LabsSpotlight } from "@/components/portfolio/labs-spotlight";
 import { AboutSection } from "@/components/portfolio/about-section";
 import { ProjectsSection } from "@/components/portfolio/projects-section";
 import { TechStackHelix } from "@/components/portfolio/tech-stack-helix";
@@ -14,7 +13,6 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       <HeroSection />
-      <LabsSpotlight />
       <AboutSection />
       <ProjectsSection />
       <TechStackHelix />

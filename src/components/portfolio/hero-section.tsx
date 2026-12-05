@@ -16,7 +16,7 @@ export function HeroSection() {
         <div className="spatial-glass lg:col-span-8 flex flex-col justify-between rounded-3xl p-6 sm:p-9">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#10b981]">
-              - {PERSON.brandName} · Systems &amp; AI Engineering
+              - Systems &amp; AI Engineering
             </p>
 
             <h1 className="mt-4 font-sans text-3xl font-bold tracking-tight text-zinc-50 sm:text-5xl sm:leading-[1.08]">
@@ -133,13 +133,13 @@ export function HeroSection() {
 
               <div className="border-t border-white/[0.06] pt-3">
                 <dt className="font-mono uppercase tracking-wider text-zinc-500">
-                  Studio
+                  Focus
                 </dt>
                 <dd className="mt-0.5 font-sans text-sm font-semibold text-zinc-100">
-                  {PERSON.brandName}
+                  {PERSON.practiceTitle}
                 </dd>
                 <dd className="font-mono text-[11px] text-zinc-400">
-                  {PERSON.brandDescription}
+                  {PERSON.practiceSummary}
                 </dd>
               </div>
 

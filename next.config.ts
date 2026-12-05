@@ -64,18 +64,23 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/projects/ashi",
-        destination: `${LAB_URL}/aeon`,
+        destination: "/projects/aeon",
         permanent: true,
       },
       {
         source: "/projects",
-        destination: `${LAB_URL}#projects`,
-        permanent: true,
+        destination: "/#work",
+        permanent: false,
       },
       {
-        source: "/projects/:path*",
-        destination: `${LAB_URL}/:path*`,
-        permanent: true,
+        source: "/aeon",
+        destination: "/projects/aeon",
+        permanent: false,
+      },
+      {
+        source: "/sih",
+        destination: "/projects/sih",
+        permanent: false,
       },
       {
         source: "/lab/ashi",
@@ -135,15 +140,19 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
-      {
-        source: "/_next/static/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
+      ...(isProd
+        ? [
+            {
+              source: "/_next/static/:path*",
+              headers: [
+                {
+                  key: "Cache-Control",
+                  value: "public, max-age=31536000, immutable",
+                },
+              ],
+            },
+          ]
+        : []),
       {
         source: "/fonts/:path*",
         headers: [

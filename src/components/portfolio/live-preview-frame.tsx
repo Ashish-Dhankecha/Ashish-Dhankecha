@@ -9,7 +9,13 @@ interface LivePreviewFrameProps {
 }
 
 export function LivePreviewFrame({ project }: LivePreviewFrameProps) {
-  const displayHost = project.liveUrl.replace(/^https?:\/\//, "");
+  const displayHost = project.liveUrl
+    ? project.liveUrl.startsWith("/")
+      ? `ashishdhankecha.com${project.liveUrl}`
+      : project.liveUrl.replace(/^https?:\/\//, "")
+    : project.repoUrl
+      ? project.repoUrl.replace(/^https?:\/\//, "")
+      : project.id;
 
   return (
     <div className="neu-inset overflow-hidden rounded-2xl transition-all duration-200">
