@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Monogram } from "@/components/portfolio/monogram";
 import { PERSON } from "@/data/portfolio";
+import { siteConfig } from "@/config/site";
 
 export function Footer() {
   return (
@@ -38,9 +39,9 @@ export function Footer() {
           <Link href="/#contact" className="hover:text-[#10b981] transition-colors">
             Contact
           </Link>
-          <Link href="/blog" className="hover:text-[#10b981] transition-colors">
-            Notes
-          </Link>
+          <a href={`${siteConfig.labUrl}/blog`} className="hover:text-[#10b981] transition-colors">
+            Notes ↗
+          </a>
         </nav>
 
         <p className="font-mono text-[11px] text-zinc-500">

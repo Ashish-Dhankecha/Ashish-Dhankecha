@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 interface FeaturedArticle {
   slug: string;
@@ -98,10 +98,10 @@ export function WritingSection() {
 
                 {/* Title */}
                 <h3 className="font-sans text-lg font-bold text-neutral-900 group-hover:text-[#059669] transition-colors leading-snug">
-                  <Link href={`/blog/${article.slug}`}>
+                  <a href={`${siteConfig.labUrl}/blog/${article.slug}`}>
                     <span className="absolute inset-0" aria-hidden="true" />
                     {article.title}
-                  </Link>
+                  </a>
                 </h3>
 
                 {/* Excerpt */}
@@ -123,13 +123,13 @@ export function WritingSection() {
 
         {/* Explore all in Blog CTA */}
         <div className="mt-12 text-center">
-          <Link
-            href="/blog"
+          <a
+            href={`${siteConfig.labUrl}/blog`}
             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-[#e8dfd1] bg-[#f3ede2] hover:bg-[#ece5d8] hover:border-[#d9ccb9] text-neutral-900 font-mono font-medium px-7 py-3 text-sm shadow-xs transition-all"
           >
-            <span>Explore all 62 articles in the Blog</span>
+            <span>Explore all 62 dispatches in Ashish Labs</span>
             <span className="text-[#059669] font-bold">↗</span>
-          </Link>
+          </a>
         </div>
       </div>
     </section>

@@ -91,7 +91,7 @@ export function Footer() {
                 { label: "Writing", href: "/#writing" },
                 { label: "Education", href: "/#education" },
                 { label: "Contact", href: "/#contact" },
-                { label: "Blog", href: "/blog" },
+                { label: "Blog ↗", href: `${siteConfig.labUrl}/blog`, external: true },
                 { label: "Labs ↗", href: siteConfig.labUrl, external: true },
               ].map((item) => (
                 <li key={item.label}>

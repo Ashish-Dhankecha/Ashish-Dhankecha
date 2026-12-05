@@ -118,7 +118,7 @@ export function Header() {
           </a>
 
           <Link
-            href="/blog"
+            href={`${siteConfig.labUrl}/blog`}
             className="hidden sm:inline-flex text-neutral-600 hover:text-neutral-900 px-2 py-1.5 transition-colors"
           >
             Blog ↗
@@ -190,7 +190,7 @@ export function Header() {
               <span>Labs [24]</span>
             </a>
             <Link
-              href="/blog"
+              href={`${siteConfig.labUrl}/blog`}
               onClick={() => setMobileMenuOpen(false)}
               className="px-3 py-1.5 rounded-md bg-[#f3ede2] border border-[#e8dfd1] text-neutral-700"
             >
